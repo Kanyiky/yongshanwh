@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../../css/collection-list.css" />
 
   <link rel="stylesheet" href="../../css/mobile.css" />
+  <link rel="stylesheet" href="../../css/catalog.css" />
 </head>
 <body>
   <div class="app">
@@ -30,14 +31,16 @@
       </nav>
     </aside>
 
-    <main class="main">
+    <main class="main sheet">
       <div class="page-header" style="position:relative;">
-        <div class="category-icon">
-          <img src="../../images/bu.png" alt="卜" />
+        <div class="category-icon" aria-hidden="true">
+          <img src="../../images/bu.png" alt="" />
         </div>
         <h1>卜</h1>
         <p class="subtitle">易经 · 占卜 · 起卦 · 奇门</p>
+        <input class="more-toggle" id="intro-more" type="checkbox">
         <p class="intro">卜者，决疑之术也。事有未决，心有所惑，则揲蓍起卦，观象玩辞，以占吉凶悔吝。卦非前定，贵在审时度势，趋吉避凶，知几而动。</p>
+        <label class="more-label" for="intro-more">说明</label>
       </div>
 
       <div class="search-box">

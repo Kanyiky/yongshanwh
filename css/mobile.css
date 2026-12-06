@@ -268,8 +268,8 @@
   }
 
   .sidebar .nav-item:focus-visible {
-    outline: 1px solid rgba(73, 55, 42, 0.55);
-    outline-offset: 4px;
+    outline: 1px solid rgba(73, 55, 42, 0.7);
+    outline-offset: 3px;
   }
 
   .main {
@@ -278,7 +278,7 @@
     min-width: 0;
     max-width: 100%;
     margin-left: 0;
-    padding: calc(var(--bar-h) + 28px) 20px 64px;
+    padding: calc(var(--bar-h) + 40px) 28px 80px;
   }
 
   img {
@@ -286,42 +286,41 @@
     height: auto;
   }
 
-  /* 栏目标题竖排，像书脊。 */
+  /* 手机标题、副题、导语横排。桌面刊头不经过这条。 */
   .page-header {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 18px;
-    row-gap: 18px;
-    align-items: center;
-    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .page-header h1,
+  .page-header .subtitle,
+  .page-header .intro {
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    max-width: 100%;
   }
 
   .page-header h1 {
-    grid-column: 1;
-    grid-row: 1;
     margin: 0;
-    writing-mode: vertical-rl;
-    font-size: 34px;
+    font-size: 32px;
     font-weight: 400;
-    letter-spacing: 0.28em;
-    line-height: 1;
+    letter-spacing: 0.12em;
+    line-height: 1.35;
   }
 
   .page-header .subtitle {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
     margin: 0;
     font-size: 15px;
-    letter-spacing: 0.12em;
-    line-height: 1.8;
+    letter-spacing: 0.08em;
+    line-height: 1.7;
   }
 
   .page-header .intro {
-    grid-column: 1 / -1;
-    grid-row: 2;
     max-width: none;
-    margin: 0;
+    margin: 4px 0 0;
     font-size: 15px;
     line-height: 1.9;
   }
@@ -392,7 +391,7 @@
 
   .visual-tile {
     min-height: 0;
-    padding: 22px 14px 18px;
+    padding: 24px 16px 16px;
     background: rgba(251, 247, 239, 0.5);
     border: 1px solid rgba(73, 55, 42, 0.14);
   }
@@ -417,7 +416,7 @@
 
   .search-box {
     max-width: none;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
   }
 
   .search-box input {
@@ -454,7 +453,7 @@
 
   .category-card {
     min-height: 124px;
-    padding: 16px 14px;
+    padding: 16px;
   }
 
   .category-name {
@@ -473,7 +472,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
-    padding: 18px 0;
+    padding: 16px 0;
   }
 
   .resource-card h3 {
@@ -537,7 +536,7 @@
 
   label.field input,
   label.field select,
-  .tool-form input,
+  .tool-form input:not([type="checkbox"]),
   .tool-form select,
   .search-box input {
     width: 100%;
@@ -804,10 +803,11 @@
   .chart-scroll:has(.data-table) {
     overflow-x: auto;
     max-width: 100%;
+    overscroll-behavior-x: contain;
     border-top: 1px solid rgba(73, 55, 42, 0.16);
     border-bottom: 1px solid rgba(73, 55, 42, 0.16);
     background:
-      linear-gradient(270deg, rgba(246, 240, 229, 0.96), rgba(246, 240, 229, 0)) right center / 28px 100% no-repeat;
+      linear-gradient(270deg, rgba(246, 240, 229, 0.96), rgba(246, 240, 229, 0)) right center / 32px 100% no-repeat;
   }
 
   .chart-scroll .data-table {
@@ -955,12 +955,12 @@
     width: min(100%, calc(100dvh - 300px));
     max-width: 100%;
     margin: 0 auto;
-    overflow: hidden;
+    overflow: visible;
   }
 
   body:has(#compass) .footer-idea {
-    margin-top: 12px;
-    padding-top: 14px;
+    margin-top: 16px;
+    padding-top: 16px;
   }
 
   body:has(#compass) .footer-idea p {
@@ -973,7 +973,7 @@
   .visual-grid,
   .visual-grid.five {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 16px;
   }
 
   .visual-tile {

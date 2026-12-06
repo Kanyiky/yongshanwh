@@ -85,6 +85,7 @@
   grid-template-columns: 2.6em 1fr;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -321,10 +322,10 @@
 }
 
 .wang-cell {
-  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
+  transition: opacity 0.22s var(--ease), border-color 0.22s var(--ease);
 }
 
-.wang-cell.wang { border-color: var(--accent); transform: translateY(-3px); }
+.wang-cell.wang { border-color: var(--accent); }
 .wang-cell.xiang { border-color: var(--text); }
 .wang-cell.xiu { opacity: 0.72; }
 .wang-cell.qiu { opacity: 0.55; }
@@ -448,12 +449,13 @@
 
 .pair-build {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   justify-content: safe center;
-  max-width: 720px;
-  margin: 12px auto 0;
-  padding-bottom: 4px;
+  max-width: min(720px, 100%);
+  margin: 16px auto 0;
+  padding-bottom: 8px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
 }
 
 .pair-chip {
@@ -551,7 +553,10 @@
 
 .path-node.lit { border-color: var(--text); }
 .path-node.done { background: var(--text); color: var(--bg); }
-.path-node.current { box-shadow: 0 0 0 4px rgba(184, 91, 50, 0.2); }
+.path-node.current {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
 .path-node.locked { opacity: 0.4; cursor: default; }
 
 .path-item small {
@@ -700,16 +705,16 @@
   to { opacity: 1; transform: none; }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 768px) {
   .xiang-board { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .qcard-inner { min-height: 360px; }
-  .learn-path { flex-direction: column; gap: 14px; align-items: flex-start; }
+  .learn-path { flex-direction: column; gap: 16px; align-items: flex-start; }
   .learn-path .path-line,
   .learn-path .path-fill { display: none; }
-  .path-item { flex-direction: row; width: auto; gap: 10px; }
+  .path-item { flex-direction: row; width: auto; gap: 8px; }
   .qcard-opts { grid-template-columns: 1fr; }
   .gua-now { letter-spacing: 4px; }
 }

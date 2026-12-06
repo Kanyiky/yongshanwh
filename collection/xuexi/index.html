@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../../css/collection-list.css" />
 
   <link rel="stylesheet" href="../../css/mobile.css" />
+  <link rel="stylesheet" href="../../css/catalog.css" />
 </head>
 <body>
   <div class="app">
@@ -30,14 +31,16 @@
       </nav>
     </aside>
 
-    <main class="main">
+    <main class="main sheet">
       <div class="page-header" style="position:relative;">
-        <div class="category-icon">
-          <img src="../../images/xuexi.png" alt="学习资料" />
+        <div class="category-icon" aria-hidden="true">
+          <img src="../../images/xuexi.png" alt="" />
         </div>
         <h1>学习资料</h1>
         <p class="subtitle">备考 · 教材 · 考研 · 考公</p>
+        <input class="more-toggle" id="intro-more" type="checkbox">
         <p class="intro">学者, 觉也, 效也。自蒙童入学, 以至登科应试, 皆有章程可循。小学初高, 循序而进；考研应公, 职称资格, 各有门径。积跬步以至千里, 聚细流以成江海, 勤学为本, 法门为用。</p>
+        <label class="more-label" for="intro-more">说明</label>
       </div>
 
       <div class="search-box">

@@ -20,10 +20,10 @@
     .home-hero {
       display: grid;
       grid-template-columns: minmax(300px, 0.86fr) minmax(440px, 1.14fr);
-      gap: 36px 48px;
+      gap: 32px 48px;
       align-items: center;
       min-height: calc(100dvh - var(--bar-h) - 120px);
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
     .hero-text { padding: 0 0 4vh; position: relative; z-index: 2; }
     .hero-title {
@@ -33,12 +33,12 @@
       font-weight: 400;
       letter-spacing: 0.12em;
       line-height: 1.35;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
       color: var(--text);
     }
     .hero-title span { display: block; white-space: nowrap; }
     .hero-title span + span { padding-left: 1em; }
-    .hero-line { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+    .hero-line { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
     .hero-line::after { content: ""; width: 72px; height: 1px; background: var(--text); opacity: .45; }
     .hero-subtitle {
       font-family: "FZFangSong", "Songti SC", "SimSun", "Noto Serif SC", serif;
@@ -64,18 +64,18 @@
       text-rendering: geometricPrecision;
     }
     .gz {
-      display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 12px;
+      display: flex; justify-content: center; align-items: center; gap: 24px; margin-bottom: 8px;
       font-size: 18px; font-weight: 400; letter-spacing: 0.42em; text-indent: 0.42em;
       font-family: "FZFangSong", "Songti SC", "Noto Serif SC", serif;
       color: var(--text);
       opacity: .8;
     }
-    .gz i { display: block; width: 1px; height: 14px; background: var(--text); opacity: .35; }
-    .footer-idea { margin-top: 12px; text-align: center; padding-top: 28px; border-top: 1px solid rgba(73, 55, 42, 0.18); }
+    .gz i { display: block; width: 1px; height: 16px; background: var(--text); opacity: .35; }
+    .footer-idea { margin-top: 16px; text-align: center; padding-top: 32px; border-top: 1px solid rgba(73, 55, 42, 0.18); }
     .footer-idea p { font-size: 16px; letter-spacing: 0.32em; color: var(--text-secondary); }
 
     @media (max-width: 980px) {
-      .home-hero { grid-template-columns: 1fr; min-height: 0; gap: 12px; }
+      .home-hero { grid-template-columns: 1fr; min-height: 0; gap: 16px; }
       .hero-text { padding-bottom: 0; text-align: center; }
       .hero-title span { width: max-content; max-width: 100%; margin-inline: auto; }
       .hero-title span + span, .hero-subtitle span + span { padding-left: 0; }
@@ -156,11 +156,11 @@
 
       const RINGS = [
         { n: 8,  step: 45,    r: 98,  fs: 15,   op: .9,  txt: i => BAGUA[i][1] },
-        { n: 64, step: 5.625, r: 240, fs: 11.5, op: .55, txt: i => NAMES[i] },
+        { n: 64, step: 5.625, r: 240, fs: 11,   fsLong: 9, op: .55, txt: i => NAMES[i] },
         { n: 12, step: 30,    r: 132, fs: 23,   op: .9,  txt: i => SHICHEN[i] },
-        { n: 24, step: 15,    r: 280, fs: 15,   op: .72, txt: cn },
-        { n: 60, step: 6,     r: 326, fs: 13.5, op: .56, txt: JZ },
-        { n: 60, step: 6,     r: 368, fs: 13,   op: .42, txt: JZ }
+        { n: 24, step: 15,    r: 280, fs: 14,   fsLong: 11.5, op: .7, txt: cn },
+        { n: 60, step: 6,     r: 326, fs: 12,   op: .52, txt: JZ },
+        { n: 60, step: 6,     r: 368, fs: 11.5, op: .4,  txt: JZ }
       ];
 
       let bgG = '', hxG = '';
@@ -176,14 +176,17 @@
       let ticks = '';
       for (let i = 0; i < 60; i++) {
         const long = i % 5 === 0;
-        ticks += rot(i * 6, `<line y1="-397" y2="${long ? -388 : -392}" stroke-width="${long ? .9 : .6}"/>`);
+        ticks += rot(i * 6, `<line y1="-397" y2="${long ? -386 : -392}" stroke-width="${long ? 1 : .55}" opacity="${long ? .7 : .36}"/>`);
       }
 
-      let s = `<defs><radialGradient id="wash"><stop offset="0" style="stop-color:var(--text);stop-opacity:.07"/>` +
-        `<stop offset=".75" style="stop-color:var(--text);stop-opacity:.025"/>` +
+      let s = `<defs><radialGradient id="wash"><stop offset="0" style="stop-color:var(--text);stop-opacity:.045"/>` +
+        `<stop offset=".4" style="stop-color:var(--text);stop-opacity:.032"/>` +
+        `<stop offset=".72" style="stop-color:var(--text);stop-opacity:.016"/>` +
         `<stop offset="1" style="stop-color:var(--text);stop-opacity:0"/></radialGradient></defs>` +
         `<circle r="398" style="fill:url(#wash);stroke:none"/>` +
-        `<g stroke="var(--text)" opacity=".5">${ticks}</g>`;
+        `<g fill="none" stroke="var(--text)" stroke-width=".55" opacity=".22">` +
+        `<circle r="222"/><circle r="262"/><circle r="380"/></g>` +
+        `<g stroke="var(--text)">${ticks}</g>`;
 
       RINGS.forEach((R, k) => {
         let g = '';
@@ -191,8 +194,10 @@
         if (k === 1) g += `<g opacity=".7">${hxG}</g>`;
         for (let i = 0; i < R.n; i++) {
           const b = +(i * R.step).toFixed(4);
-          g += `<g transform="rotate(${b}) translate(0,${-R.r})"><text font-size="${R.fs}" fill="var(--text)" fill-opacity="${R.op}" ` +
-            `style="transform:rotate(calc(var(--nt) - ${b}deg))">${R.txt(i)}</text></g>`;
+          const label = R.txt(i);
+          const fs = (R.fsLong && String(label).length > 1) ? R.fsLong : R.fs;
+          g += `<g transform="rotate(${b}) translate(0,${-R.r})"><text font-size="${fs}" fill="var(--text)" fill-opacity="${R.op}" ` +
+            `style="transform:rotate(calc(var(--nt) - ${b}deg))">${label}</text></g>`;
         }
         s += `<g id="ring${k}">${g}</g>`;
       });
@@ -211,8 +216,8 @@
         `<stop offset="0" style="stop-color:var(--text);stop-opacity:0"/>` +
         `<stop offset=".3" style="stop-color:var(--text);stop-opacity:.09"/>` +
         `<stop offset="1" style="stop-color:var(--text);stop-opacity:0"/></linearGradient></defs>` +
-        `<line x1="0" x2="355" y1="0" y2="0" stroke="url(#ptr-b)" stroke-width="7"/>` +
-        `<line x1="0" x2="355" y1="0" y2="0" stroke="url(#ptr-g)" stroke-width=".8"/>`;
+        `<line x1="38" x2="355" y1="0" y2="0" stroke="url(#ptr-b)" stroke-width="7"/>` +
+        `<line x1="38" x2="355" y1="0" y2="0" stroke="url(#ptr-g)" stroke-width=".8"/>`;
 
       const svg = document.getElementById('compass');
       svg.innerHTML = s;

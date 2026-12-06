@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../css/nav-transition.css" />
   <link rel="stylesheet" href="../../css/modules.css" />
   <link rel="stylesheet" href="../../css/mobile.css" />
+  <link rel="stylesheet" href="../../css/catalog.css" />
 </head>
 <body>
   <div class="app">
@@ -28,7 +29,7 @@
         <a class="nav-item active" href="../../xuanji/">五术玄机</a>
       </nav>
     </aside>
-    <main class="main">
+    <main class="main sheet">
       <header class="page-header">
         <h1>六壬明辨</h1>
         <p class="subtitle">天地盘 · 四课 · 三传</p>
@@ -40,13 +41,15 @@
         <p>课体按上面的九宗门定名。六十四课里另有的吉凶课格，这一页没有展开。教材里的甲子、甲辰等例，写在核对用例页。</p>
       </details>
       <form id="lr-form" class="tool-form">
-        <label class="field">年<input id="y" type="number" required></label>
-        <label class="field">月<input id="m" type="number" required></label>
-        <label class="field">日<input id="d" type="number" required></label>
-        <label class="field">时<input id="h" type="number" min="0" max="23" required></label>
-        <label class="field">分<input id="min" type="number" min="0" max="59" required></label>
-        <button class="btn" type="submit">起课</button>
-        <button class="btn" type="button" id="sample-1">填入 2024-02-10 12:00</button>
+        <label class="field">年<input id="y" type="number" inputmode="numeric" required></label>
+        <label class="field">月<input id="m" type="number" inputmode="numeric" required></label>
+        <label class="field">日<input id="d" type="number" inputmode="numeric" required></label>
+        <label class="field">时<input id="h" type="number" inputmode="numeric" min="0" max="23" required></label>
+        <label class="field">分<input id="min" type="number" inputmode="numeric" min="0" max="59" required></label>
+        <div class="form-actions">
+          <button class="btn" type="submit">起课</button>
+          <button class="btn" type="button" id="sample-1">填入 2024-02-10 12:00</button>
+        </div>
       </form>
       <div id="lr-out"></div>
       <a class="back-link" href="../">← 返回五术玄机</a>

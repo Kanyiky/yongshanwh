@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../css/nav-transition.css" />
   <link rel="stylesheet" href="../css/modules.css" />
   <link rel="stylesheet" href="../css/mobile.css" />
+  <link rel="stylesheet" href="../css/catalog.css" />
 </head>
 <body>
   <div class="app">
@@ -28,103 +29,112 @@
         <a class="nav-item" href="../xuanji/">五术玄机</a>
       </nav>
     </aside>
-    <main class="main">
-      <header class="page-header">
+    <main class="main sheet dir-page">
+      <header class="dir-head">
         <h1>易理明辨</h1>
-        <p class="subtitle">探易理之本，明五术之源</p>
+        <p class="dir-sub">探易理之本，明五术之源</p>
       </header>
-      <details class="fold">
+      <nav class="lesson-list" aria-label="课目">
+        <a class="lesson lesson-start" href="gua/">
+          <span class="lesson-no">01</span>
+          <span>
+            <span class="lesson-name">六十四卦</span>
+            <span class="lesson-line">卦画 · 经文 · 错综互变</span>
+          </span>
+          <span class="lesson-fig" aria-hidden="true">
+            <figure>
+              <svg viewBox="0 0 72 46">
+                <g stroke="currentColor" stroke-width="3" fill="none">
+                  <line x1="4" x2="68" y1="4" y2="4"/>
+                  <line x1="4" x2="68" y1="12" y2="12"/>
+                  <line x1="4" x2="68" y1="20" y2="20"/>
+                  <line x1="4" x2="68" y1="28" y2="28"/>
+                  <line x1="4" x2="68" y1="36" y2="36"/>
+                  <line x1="4" x2="68" y1="44" y2="44"/>
+                </g>
+              </svg>
+              <figcaption>乾</figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 72 46">
+                <g stroke="currentColor" stroke-width="3" fill="none">
+                  <line x1="4" x2="30" y1="4" y2="4"/><line x1="42" x2="68" y1="4" y2="4"/>
+                  <line x1="4" x2="30" y1="12" y2="12"/><line x1="42" x2="68" y1="12" y2="12"/>
+                  <line x1="4" x2="30" y1="20" y2="20"/><line x1="42" x2="68" y1="20" y2="20"/>
+                  <line x1="4" x2="30" y1="28" y2="28"/><line x1="42" x2="68" y1="28" y2="28"/>
+                  <line x1="4" x2="30" y1="36" y2="36"/><line x1="42" x2="68" y1="36" y2="36"/>
+                  <line x1="4" x2="30" y1="44" y2="44"/><line x1="42" x2="68" y1="44" y2="44"/>
+                </g>
+              </svg>
+              <figcaption>坤</figcaption>
+            </figure>
+          </span>
+          <span class="lesson-go">进入本课 →</span>
+        </a>
+        <a class="lesson" href="wuxing/">
+          <span class="lesson-no">02</span>
+          <span>
+            <span class="lesson-name">五行解析</span>
+            <span class="lesson-line">生克 · 对应 · 旺相休囚死</span>
+          </span>
+          <span class="lesson-fig" aria-hidden="true">
+            <svg class="wx-mini" viewBox="0 0 220 168">
+              <g fill="none" stroke="currentColor" stroke-width="1.2">
+                <line x1="110" y1="28" x2="168" y2="70"/>
+                <line x1="168" y1="70" x2="146" y2="132"/>
+                <line x1="146" y1="132" x2="74" y2="132"/>
+                <line x1="74" y1="132" x2="52" y2="70"/>
+                <line x1="52" y1="70" x2="110" y2="28"/>
+              </g>
+              <g fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.7">
+                <line x1="110" y1="28" x2="146" y2="132"/>
+                <line x1="146" y1="132" x2="52" y2="70"/>
+                <line x1="52" y1="70" x2="168" y2="70"/>
+                <line x1="168" y1="70" x2="74" y2="132"/>
+                <line x1="74" y1="132" x2="110" y2="28"/>
+              </g>
+              <g text-anchor="middle" dominant-baseline="central">
+                <g transform="translate(110,28)"><circle r="16" fill="#E7EFE4" stroke="currentColor"/><text>木</text></g>
+                <g transform="translate(168,70)"><circle r="16" fill="#F8E7E0" stroke="currentColor"/><text>火</text></g>
+                <g transform="translate(146,132)"><circle r="16" fill="#F3EAD4" stroke="currentColor"/><text>土</text></g>
+                <g transform="translate(74,132)"><circle r="16" fill="#F7F3EA" stroke="currentColor"/><text>金</text></g>
+                <g transform="translate(52,70)"><circle r="16" fill="#E7EEF2" stroke="currentColor"/><text>水</text></g>
+              </g>
+            </svg>
+          </span>
+          <span class="lesson-go">进入本课 →</span>
+        </a>
+        <a class="lesson" href="ganzhi/">
+          <span class="lesson-no">03</span>
+          <span>
+            <span class="lesson-name">天干地支</span>
+            <span class="lesson-line">十干 · 十二支 · 六十甲子</span>
+          </span>
+          <span class="lesson-fig gz-mini" aria-hidden="true">
+            <span>甲乙丙丁戊己庚辛壬癸</span>
+            <span>子丑寅卯辰巳午未申酉戌亥</span>
+          </span>
+          <span class="lesson-go">进入本课 →</span>
+        </a>
+        <a class="lesson" href="dianji/">
+          <span class="lesson-no">04</span>
+          <span>
+            <span class="lesson-name">典籍进阶</span>
+            <span class="lesson-line">入门 · 基础 · 进阶 · 深入</span>
+          </span>
+          <ul class="lesson-fig stage-mini">
+            <li><b>入门</b> 五行生克</li>
+            <li><b>基础</b> 六十四卦</li>
+            <li><b>进阶</b> 六十四卦</li>
+            <li><b>深入</b> 五行解析</li>
+          </ul>
+          <span class="lesson-go">进入本课 →</span>
+        </a>
+      </nav>
+      <details class="fold dir-note">
         <summary>说明</summary>
         <p>知其理，明其源。这一栏只讲原理：卦怎么来、五行怎么生克、干支怎么配。不在这里排八字，也不把工具再做一遍。</p>
       </details>
-      <div class="visual-grid">
-        <a class="visual-tile" href="gua/">
-          <span class="tile-art" aria-hidden="true">
-            <svg viewBox="0 0 200 160">
-              <circle cx="100" cy="80" r="68" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
-              <g stroke="currentColor" stroke-width="4">
-                <line x1="64" x2="136" y1="42" y2="42"/>
-                <line x1="64" x2="92" y1="58" y2="58"/>
-                <line x1="108" x2="136" y1="58" y2="58"/>
-                <line x1="64" x2="136" y1="74" y2="74"/>
-                <line x1="64" x2="92" y1="90" y2="90"/>
-                <line x1="108" x2="136" y1="90" y2="90"/>
-                <line x1="64" x2="136" y1="106" y2="106"/>
-                <line x1="64" x2="136" y1="122" y2="122"/>
-              </g>
-            </svg>
-          </span>
-          <span class="tile-title">六十四卦</span>
-          <span class="tile-line">卦画 · 经文 · 错综互变</span>
-        </a>
-        <a class="visual-tile" href="wuxing/">
-          <span class="tile-art" aria-hidden="true">
-            <svg viewBox="0 0 200 160">
-              <polygon points="100,24 150,58 132,124 68,124 50,58" fill="none" stroke="currentColor" stroke-width="1.2"/>
-              <g stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" opacity="0.8">
-                <line x1="100" y1="24" x2="132" y2="124"/>
-                <line x1="132" y1="124" x2="50" y2="58"/>
-                <line x1="50" y1="58" x2="150" y2="58"/>
-                <line x1="150" y1="58" x2="68" y2="124"/>
-                <line x1="68" y1="124" x2="100" y2="24"/>
-              </g>
-              <g fill="currentColor" font-size="16" text-anchor="middle" dominant-baseline="central">
-                <text x="100" y="24">火</text>
-                <text x="156" y="60">土</text>
-                <text x="136" y="132">金</text>
-                <text x="64" y="132">水</text>
-                <text x="42" y="60">木</text>
-              </g>
-            </svg>
-          </span>
-          <span class="tile-title">五行解析</span>
-          <span class="tile-line">生克 · 对应 · 旺相休囚死</span>
-        </a>
-        <a class="visual-tile" href="ganzhi/">
-          <span class="tile-art" aria-hidden="true">
-            <svg viewBox="0 0 200 160">
-              <circle cx="100" cy="80" r="28" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35"/>
-              <circle cx="100" cy="80" r="46" fill="none" stroke="currentColor" stroke-width="1"/>
-              <g fill="currentColor" font-size="14" text-anchor="middle" dominant-baseline="central">
-                <text x="100" y="22">子</text>
-                <text x="129" y="30">丑</text>
-                <text x="151" y="51">寅</text>
-                <text x="158" y="80">卯</text>
-                <text x="151" y="109">辰</text>
-                <text x="129" y="130">巳</text>
-                <text x="100" y="138">午</text>
-                <text x="71" y="130">未</text>
-                <text x="49" y="109">申</text>
-                <text x="42" y="80">酉</text>
-                <text x="49" y="51">戌</text>
-                <text x="71" y="30">亥</text>
-              </g>
-            </svg>
-          </span>
-          <span class="tile-title">天干地支</span>
-          <span class="tile-line">十干 · 十二支 · 六十甲子</span>
-        </a>
-        <a class="visual-tile" href="dianji/">
-          <span class="tile-art" aria-hidden="true">
-            <svg viewBox="0 0 200 160">
-              <g fill="none" stroke="currentColor" stroke-width="1.2">
-                <rect x="28" y="78" width="30" height="52"/>
-                <rect x="66" y="58" width="30" height="72"/>
-                <rect x="104" y="40" width="30" height="90"/>
-                <rect x="142" y="22" width="30" height="108"/>
-              </g>
-              <g fill="currentColor" font-size="14" text-anchor="middle">
-                <text x="43" y="110">壹</text>
-                <text x="81" y="102">贰</text>
-                <text x="119" y="94">叁</text>
-                <text x="157" y="86" fill="var(--accent)">肆</text>
-              </g>
-            </svg>
-          </span>
-          <span class="tile-title">典籍进阶</span>
-          <span class="tile-line">入门 · 基础 · 进阶 · 深入</span>
-        </a>
-      </div>
       <a class="back-link" href="../">← 返回首页</a>
     </main>
   </div>

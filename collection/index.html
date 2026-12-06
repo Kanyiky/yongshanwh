@@ -25,7 +25,7 @@
     }
 
     .page-header {
-      margin-bottom: 34px;
+      margin-bottom: 32px;
     }
 
     .page-header h1 {
@@ -40,7 +40,7 @@
       font-size: 15px;
       letter-spacing: 0.28em;
       color: var(--text-secondary);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .page-header .intro {
@@ -56,7 +56,7 @@
 
     .search-box {
       position: relative;
-      margin: 30px 0 46px;
+      margin: 32px 0 48px;
     }
 
     .search-box input {
@@ -66,7 +66,6 @@
       padding: 0 18px 0 48px;
       border: 1px solid rgba(73,55,42,0.18);
       border-radius: 0;
-      outline: none;
       background: rgba(251, 247, 239, 0.55);
       color: var(--text);
       font-family: inherit;
@@ -101,14 +100,14 @@
     ============================== */
 
     .category-section {
-      margin-bottom: 58px;
+      margin-bottom: 64px;
     }
 
     .section-heading {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .section-heading h2 {
@@ -126,109 +125,14 @@
       opacity: .65;
     }
 
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    /* 分类卡片 */
-
-    .category-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 148px;
-      box-sizing: border-box;
-      padding: 22px 22px 20px;
-      overflow: hidden;
-
-      color: var(--text);
-      text-decoration: none;
-
-      background: transparent;
-      border: 1px solid rgba(73,55,42,0.16);
-      border-radius: 0;
-
-      transition: background .22s ease, border-color .22s ease;
-    }
-
-    .category-card:hover {
-      background: rgba(251, 247, 239, 0.7);
-      border-color: rgba(73,55,42,0.4);
-    }
-
-    .category-card:focus-visible {
-      outline: 2px solid var(--text-secondary);
-      outline-offset: 3px;
-    }
-
-    .category-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .category-number {
-      font-family: inherit;
-      font-size: 13px;
-      letter-spacing: 0.16em;
-      color: var(--text-secondary);
-    }
-
-    .category-symbol {
-      font-family: inherit;
-      font-size: 13px;
-      letter-spacing: 0.2em;
-      color: var(--text-secondary);
-    }
-
-    .category-bottom {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 15px;
-    }
-
-    .category-name {
-      font-family: inherit;
-      font-size: 24px;
-      font-weight: 400;
-      letter-spacing: 0.2em;
-      line-height: 1.4;
-    }
-
-    .category-desc {
-      display: block;
-      margin-top: 8px;
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .category-arrow {
-      font-family: Georgia, serif;
-      font-size: 19px;
-      line-height: 1;
-      color: var(--text-secondary);
-      opacity: .55;
-      transition: transform .25s, opacity .25s;
-    }
-
-    .category-card:hover .category-arrow {
-      transform: translateX(4px);
-      opacity: 1;
-    }
+    /* 分类索引用 css/catalog.css，不再用等大卡片。 */
 
     /* ==============================
        资源列表
     ============================== */
 
     .resource-section {
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .resource-section-title {
@@ -236,7 +140,7 @@
       justify-content: space-between;
       align-items: center;
       padding-bottom: 16px;
-      margin-bottom: 5px;
+      margin-bottom: 8px;
       border-bottom: 1px solid rgba(73,55,42,0.18);
       font-size: 18px;
       letter-spacing: 0.28em;
@@ -257,7 +161,7 @@
       justify-content: space-between;
       gap: 24px;
 
-      padding: 23px 10px;
+      padding: 24px 8px;
       border-bottom: 1px solid rgba(73,55,42,0.09);
 
       background: transparent;
@@ -291,8 +195,12 @@
 
     .resource-card .desc {
       font-size: 15px;
-      line-height: 1.8;
+      line-height: 1.85;
       color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .resource-actions {
@@ -324,108 +232,16 @@
     }
 
     .empty-state {
-      padding: 50px 10px;
+      padding: 48px 8px;
       text-align: center;
       font-size: 13px;
       color: var(--text-secondary);
       opacity: .75;
     }
 
-    /* ==============================
-       平板适配
-    ============================== */
-
-    @media (max-width: 900px) {
-      .category-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 11px;
-      }
-
-      .category-card {
-        min-height: 108px;
-        padding: 15px;
-      }
-    }
-
-    /* ==============================
-       手机适配
-    ============================== */
-
-    @media (max-width: 600px) {
-      .page-header h1 {
-        font-size: 34px;
-        letter-spacing: 0.16em;
-      }
-
-      .page-header .intro {
-        font-size: 13px;
-      }
-
-      .search-box {
-        margin: 25px 0 35px;
-      }
-
-      .category-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
-      }
-
-      .category-card {
-        min-height: 105px;
-        padding: 13px 14px;
-      }
-
-      .category-name {
-        font-size: 18px;
-        letter-spacing: 3px;
-      }
-
-      .category-desc {
-        font-size: 10px;
-      }
-
-      .category-section {
-        margin-bottom: 42px;
-      }
-
-      .resource-card {
-        align-items: flex-start;
-        gap: 10px;
-        padding: 19px 2px;
-      }
-
-      .resource-card h3 {
-        font-size: 14px;
-      }
-
-      .resource-card .desc {
-        font-size: 12px;
-      }
-
-      .resource-actions {
-        padding-top: 2px;
-      }
-
-      .btn-primary {
-        min-height: 44px;
-        padding: 10px 14px;
-        font-size: 15px;
-        white-space: nowrap;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .category-card {
-        padding: 11px;
-      }
-
-      .category-name {
-        font-size: 16px;
-        letter-spacing: 2px;
-      }
-    }
   </style>
   <link rel="stylesheet" href="../css/mobile.css" />
+  <link rel="stylesheet" href="../css/catalog.css" />
 </head>
 
 <body>
@@ -447,41 +263,26 @@
       </nav>
     </aside>
 
-    <main class="main">
-
-      <!-- 页面介绍 -->
-      <div class="page-header">
+    <main class="main sheet dir-page">
+      <header class="dir-head">
         <h1>五术典藏</h1>
-        <p class="subtitle">汇古籍典藏，集百家之学</p>
-        <p class="intro">
-          天地之间，学问万端。上穷玄理，下及百工，近察己身，远图生计。
-          今分九类，以便采撷，各有所归，各有所用。
-        </p>
-      </div>
-
-      <!-- 搜索 -->
-      <div class="search-box with-icon">
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="搜索资源名称或简介关键词..."
-          aria-label="搜索资源"
-        />
-      </div>
-
-      <!-- 分类 -->
-      <section class="category-section">
-
-        <div class="section-heading">
-          <h2>资源分类</h2>
-          <span>COLLECTION · 09</span>
+        <p class="dir-sub">汇古籍典藏，集百家之学</p>
+        <input class="more-toggle" id="intro-more" type="checkbox">
+        <p class="dir-intro">天地之间，学问万端。上穷玄理，下及百工，近察己身，远图生计。今分九类，以便采撷，各有所归，各有所用。</p>
+        <label class="more-label" for="intro-more">说明</label>
+      </header>
+      <div class="dir-find">
+        <div class="search-box with-icon">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="搜索资源名称或简介关键词..."
+            aria-label="搜索资源"
+          />
         </div>
-
-        <div class="category-grid" id="categoryGrid"></div>
-
-      </section>
-
-      <!-- 全部资源 -->
+        <p class="dir-sum" id="catSum">九类</p>
+      </div>
+      <div class="shelf" id="categoryGrid"></div>
       <section class="resource-section">
 
         <div class="resource-section-title">
@@ -490,9 +291,7 @@
         </div>
 
         <div class="resource-list" id="resourceList"></div>
-
       </section>
-
     </main>
   </div>
 
@@ -500,18 +299,41 @@
   <script src="../js/data.js"></script>
 
   <script>
-    // 分类辅助说明
-    const categoryDescriptions = {
-      shan: "修身养性 · 传统修习",
-      yi: "中医典籍 · 养生医理",
-      ming: "生辰命理 · 五行术数",
-      xiang: "人相手相 · 堪舆地理",
-      bu: "卦象占筮 · 趋吉避凶",
-      qiyi: "奇闻异录 · 百家博览",
-      chuangye: "轻资创业 · 副业经营",
-      jiaocheng: "实用技能 · AI教程",
-      xuexi: "考试资料 · 学习提升"
+    // 分类页已有的副题，入口只复用这一句，不另写导语。
+    const categorySubtitles = {
+      shan: "气功 · 丹道 · 武术 · 符咒",
+      yi: "诊法 · 方药 · 针砭 · 养生",
+      ming: "八字 · 命理 · 紫微 · 斗数",
+      xiang: "人相 · 面相 · 地相 · 风水",
+      bu: "易经 · 占卜 · 起卦 · 奇门",
+      qiyi: "奇文 · 异籍 · 志怪 · 博物",
+      chuangye: "商道 · 经营 · 顺势 · 轻创",
+      jiaocheng: "技艺 · 木作 · 烹调 · 编程",
+      xuexi: "备考 · 教材 · 考研 · 考公"
     };
+
+    function zhCount(n) {
+      const d = "零一二三四五六七八九";
+      if (n < 10) return d[n];
+      if (n < 20) return "十" + (n % 10 ? d[n % 10] : "");
+      if (n < 100) {
+        const tens = Math.floor(n / 10);
+        const ones = n % 10;
+        return d[tens] + "十" + (ones ? d[ones] : "");
+      }
+      const hundreds = Math.floor(n / 100);
+      const rest = n % 100;
+      let text = d[hundreds] + "百";
+      if (!rest) return text;
+      if (rest < 10) return text + "零" + d[rest];
+      return text + zhCount(rest);
+    }
+
+    function esc(text) {
+      return String(text).replace(/[&<>"]/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch];
+      });
+    }
 
     // 分类顺序
     const categoryOrder = [
@@ -544,27 +366,40 @@
         .map(key => categories.find(cat => cat.key === key))
         .filter(Boolean);
 
+      const grouped = {};
+      resources.forEach(item => {
+        if (!grouped[item.category]) grouped[item.category] = [];
+        grouped[item.category].push(item);
+      });
+
+      const total = resources.length;
+      const sum = document.getElementById("catSum");
+      if (sum) sum.textContent = zhCount(sortedCategories.length) + "类 · " + zhCount(total) + "项";
+
       container.innerHTML = sortedCategories.map((cat, index) => {
         const number = String(index + 1).padStart(2, "0");
-        const description =
-          categoryDescriptions[cat.key] || "典藏资源 · 分类浏览";
+        const list = grouped[cat.key] || [];
+        const count = list.length;
+        const shown = list.slice(0, 3);
+        const rest = count - shown.length;
+        const books = shown.map(item =>
+          `<li><a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${esc(item.title.trim())}</a></li>`
+        ).join("");
+        const more = rest > 0 ? `其余 ${rest} 项 →` : `查看此类 →`;
+        const sub = categorySubtitles[cat.key] || "";
 
         return `
-          <a href="${cat.key}/" class="category-card">
-            <div class="category-top">
-              <span class="category-number">${number}</span>
-              <span class="category-symbol">典藏</span>
-            </div>
-
-            <div class="category-bottom">
-              <div>
-                <div class="category-name">${cat.name}</div>
-                <span class="category-desc">${description}</span>
-              </div>
-
-              <span class="category-arrow">→</span>
-            </div>
-          </a>
+          <article class="shelf-cell">
+            <a class="shelf-cover" href="${cat.key}/">
+              <span class="shelf-top">
+                <span class="shelf-name">${esc(cat.name)}</span>
+                <span class="shelf-count">${number} · ${count}</span>
+              </span>
+              <span class="shelf-sub">${esc(sub)}</span>
+            </a>
+            <ul class="shelf-books">${books}</ul>
+            <a class="shelf-more" href="${cat.key}/">${more}</a>
+          </article>
         `;
       }).join("");
 

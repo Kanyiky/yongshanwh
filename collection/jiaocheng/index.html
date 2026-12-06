@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../../css/collection-list.css" />
 
   <link rel="stylesheet" href="../../css/mobile.css" />
+  <link rel="stylesheet" href="../../css/catalog.css" />
 </head>
 <body>
   <div class="app">
@@ -30,14 +31,16 @@
       </nav>
     </aside>
 
-    <main class="main">
+    <main class="main sheet">
       <div class="page-header" style="position:relative;">
-        <div class="category-icon">
-          <img src="../../images/jiaocheng.png" alt="技能教程" />
+        <div class="category-icon" aria-hidden="true">
+          <img src="../../images/jiaocheng.png" alt="" />
         </div>
         <h1>技能教程</h1>
         <p class="subtitle">技艺 · 木作 · 烹调 · 编程</p>
+        <input class="more-toggle" id="intro-more" type="checkbox">
         <p class="intro">技艺者，立身之具也。弦歌可以养性，木作可以成器，电工通其理，手语达其意，烹调存其味，编程见其巧。百工各有所长，不必成系，但取其实用，日习一技，日增一能，所谓艺不压身，有备无患。</p>
+        <label class="more-label" for="intro-more">说明</label>
       </div>
 
       <div class="search-box">

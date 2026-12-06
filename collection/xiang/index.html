@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../../css/collection-list.css" />
 
   <link rel="stylesheet" href="../../css/mobile.css" />
+  <link rel="stylesheet" href="../../css/catalog.css" />
 </head>
 <body>
   <div class="app">
@@ -30,14 +31,16 @@
       </nav>
     </aside>
 
-    <main class="main">
+    <main class="main sheet">
       <div class="page-header" style="position:relative;">
-        <div class="category-icon">
-          <img src="../../images/xiang.png" alt="相" />
+        <div class="category-icon" aria-hidden="true">
+          <img src="../../images/xiang.png" alt="" />
         </div>
         <h1>相</h1>
         <p class="subtitle">人相 · 面相 · 地相 · 风水</p>
+        <input class="more-toggle" id="intro-more" type="checkbox">
         <p class="intro">相者，察形观势之学也，分人相、地相二端。人相观面貌骨骼，相由心生，德厚则相随而转。地相察山川形势，宅墓之向背，贵在藏风聚气，天人相应。</p>
+        <label class="more-label" for="intro-more">说明</label>
       </div>
 
       <div class="search-box">
