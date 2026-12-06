@@ -42,13 +42,13 @@
       </details>
       <form id="bazi-form" class="tool-form">
         <label class="field">历法<select id="cal"><option value="solar">公历</option><option value="lunar">农历</option></select></label>
-        <label class="field">年<input id="y" type="number" required></label>
-        <label class="field">月<input id="m" type="number" min="1" max="12" required></label>
-        <label class="field">日<input id="d" type="number" min="1" max="31" required></label>
-        <label class="field">时<input id="h" type="number" min="0" max="23" required></label>
-        <label class="field">分<input id="min" type="number" min="0" max="59" required></label>
+        <label class="field">年<input id="y" type="number" inputmode="numeric" required></label>
+        <label class="field">月<input id="m" type="number" inputmode="numeric" min="1" max="12" required></label>
+        <label class="field">日<input id="d" type="number" inputmode="numeric" min="1" max="31" required></label>
+        <label class="field">时<input id="h" type="number" inputmode="numeric" min="0" max="23" required></label>
+        <label class="field">分<input id="min" type="number" inputmode="numeric" min="0" max="59" required></label>
         <label class="field">性别<select id="gender"><option value="male">男</option><option value="female">女</option></select></label>
-        <label class="field">东经<input id="lon" type="number" step="0.1" value="120"></label>
+        <label class="field">东经<input id="lon" type="number" inputmode="decimal" step="0.1" value="120"></label>
         <label class="check"><input id="leap" type="checkbox"> 农历闰月</label>
         <label class="check"><input id="sect" type="checkbox"> 23 点仍算当日</label>
         <label class="check"><input id="true-sun" type="checkbox"> 用真太阳时</label>
