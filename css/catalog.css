@@ -1,0 +1,287 @@
+/* 典藏、明辨、玄机的目录。发丝线与字，不是等大卡片。 */
+
+.cat-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(73, 55, 42, 0.18);
+}
+
+.cat-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 8px 16px;
+  border-right: 1px solid rgba(73, 55, 42, 0.12);
+  border-bottom: 1px solid rgba(73, 55, 42, 0.16);
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: inset 0 0 0 transparent;
+  transition: box-shadow 0.22s var(--ease), color 0.22s var(--ease);
+}
+
+.cat-row:nth-child(3n) {
+  border-right: 0;
+}
+
+.cat-row:hover,
+.cat-row:focus-visible {
+  box-shadow: inset 2px 0 0 var(--text);
+}
+
+.cat-row:hover .cat-name,
+.cat-row:focus-visible .cat-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.cat-no {
+  flex: none;
+  width: 2em;
+  color: var(--text-aux);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.cat-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+}
+
+.cat-count {
+  flex: none;
+  color: var(--text-aux);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+/* 易理明辨：书前目录。第一课作起点，其余顺着列。 */
+.syllabus {
+  margin-top: 8px;
+  border-top: 1px solid rgba(73, 55, 42, 0.18);
+}
+
+.syl-lead,
+.syl-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 24px;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(73, 55, 42, 0.16);
+  transition: box-shadow 0.22s var(--ease);
+}
+
+.syl-lead {
+  min-height: 128px;
+  padding: 24px 8px;
+}
+
+.syl-item {
+  min-height: 72px;
+  padding: 12px 8px;
+}
+
+.syl-lead:hover,
+.syl-item:hover,
+.syl-lead:focus-visible,
+.syl-item:focus-visible {
+  box-shadow: inset 2px 0 0 var(--text);
+}
+
+.syl-lead:hover .syl-title,
+.syl-item:hover .syl-title,
+.syl-lead:focus-visible .syl-title,
+.syl-item:focus-visible .syl-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.syl-no {
+  color: var(--text-aux);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+
+.syl-title {
+  display: block;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.syl-lead .syl-title {
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: 0.2em;
+}
+
+.syl-item .syl-title {
+  font-size: 22px;
+  letter-spacing: 0.18em;
+}
+
+.syl-line {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+}
+
+.syl-go,
+.tool-go {
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* 五术玄机：两列文字器具目录。 */
+.tool-index {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 48px;
+  border-top: 1px solid rgba(73, 55, 42, 0.18);
+}
+
+.tool-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 16px;
+  min-height: 88px;
+  padding: 16px 8px;
+  border-bottom: 1px solid rgba(73, 55, 42, 0.16);
+  color: var(--text);
+  text-decoration: none;
+  transition: box-shadow 0.22s var(--ease);
+}
+
+.tool-row:hover,
+.tool-row:focus-visible {
+  box-shadow: inset 2px 0 0 var(--text);
+}
+
+.tool-row:hover .tool-name,
+.tool-row:focus-visible .tool-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.tool-name {
+  grid-column: 1;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+}
+
+.tool-line {
+  grid-column: 1;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+}
+
+.tool-go {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+/* 内页页眉：一条发丝，像写在纸上的题目，不是设置页标题。 */
+.sheet > .page-header {
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(73, 55, 42, 0.18);
+}
+
+@media (max-width: 768px) {
+  .cat-index {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-row,
+  .cat-row:nth-child(3n) {
+    border-right: 0;
+    min-height: 48px;
+    padding: 8px 0;
+  }
+
+  .cat-name {
+    font-size: 18px;
+    letter-spacing: 0.12em;
+  }
+
+  .syl-lead,
+  .syl-item {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    column-gap: 12px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .syl-lead {
+    min-height: 96px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .syl-item {
+    min-height: 64px;
+  }
+
+  .syl-lead .syl-title {
+    font-size: 28px;
+    letter-spacing: 0.14em;
+  }
+
+  .syl-item .syl-title {
+    font-size: 20px;
+    letter-spacing: 0.12em;
+  }
+
+  .syl-line {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  .tool-index {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .tool-row {
+    min-height: 72px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .tool-name {
+    font-size: 22px;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (max-width: 560px) {
+  .syl-lead .syl-title {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-row,
+  .syl-lead,
+  .syl-item,
+  .tool-row {
+    transition: none;
+  }
+}

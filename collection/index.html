@@ -125,101 +125,7 @@
       opacity: .65;
     }
 
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    /* 分类卡片 */
-
-    .category-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 148px;
-      box-sizing: border-box;
-      padding: 24px;
-
-      color: var(--text);
-      text-decoration: none;
-
-      background: transparent;
-      border: 1px solid rgba(73,55,42,0.16);
-      border-radius: 0;
-
-      transition: background .22s ease, border-color .22s ease;
-    }
-
-    .category-card:hover {
-      background: rgba(251, 247, 239, 0.7);
-      border-color: rgba(73,55,42,0.4);
-    }
-
-    .category-card:focus-visible {
-      outline: 1px solid rgba(73, 55, 42, 0.7);
-      outline-offset: 3px;
-    }
-
-    .category-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .category-number {
-      font-family: inherit;
-      font-size: 13px;
-      letter-spacing: 0.16em;
-      color: var(--text-secondary);
-    }
-
-    .category-symbol {
-      font-family: inherit;
-      font-size: 13px;
-      letter-spacing: 0.2em;
-      color: var(--text-secondary);
-    }
-
-    .category-bottom {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .category-name {
-      font-family: inherit;
-      font-size: 24px;
-      font-weight: 400;
-      letter-spacing: 0.2em;
-      line-height: 1.4;
-    }
-
-    .category-desc {
-      display: block;
-      margin-top: 8px;
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .category-arrow {
-      font-family: inherit;
-      font-size: 18px;
-      line-height: 1;
-      color: var(--text-secondary);
-      opacity: .55;
-      transition: transform .25s, opacity .25s;
-    }
-
-    .category-card:hover .category-arrow {
-      transform: translateX(4px);
-      opacity: 1;
-    }
+    /* 分类索引用 css/catalog.css，不再用等大卡片。 */
 
     /* ==============================
        资源列表
@@ -333,24 +239,9 @@
       opacity: .75;
     }
 
-    /* ==============================
-       平板适配
-    ============================== */
-
-    /* 窄桌面仍是三列，只把内距收到 8px 档，不把卡片压扁。手机两列交给 mobile.css。 */
-    @media (max-width: 900px) {
-      .category-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-      }
-
-      .category-card {
-        min-height: 128px;
-        padding: 16px;
-      }
-    }
   </style>
   <link rel="stylesheet" href="../css/mobile.css" />
+  <link rel="stylesheet" href="../css/catalog.css" />
 </head>
 
 <body>
@@ -372,7 +263,7 @@
       </nav>
     </aside>
 
-    <main class="main">
+    <main class="main sheet">
 
       <!-- 页面介绍 -->
       <div class="page-header">
@@ -402,7 +293,7 @@
           <span>COLLECTION · 09</span>
         </div>
 
-        <div class="category-grid" id="categoryGrid"></div>
+        <div class="cat-index" id="categoryGrid"></div>
 
       </section>
 
@@ -425,19 +316,6 @@
   <script src="../js/data.js"></script>
 
   <script>
-    // 分类辅助说明
-    const categoryDescriptions = {
-      shan: "修身养性 · 传统修习",
-      yi: "中医典籍 · 养生医理",
-      ming: "生辰命理 · 五行术数",
-      xiang: "人相手相 · 堪舆地理",
-      bu: "卦象占筮 · 趋吉避凶",
-      qiyi: "奇闻异录 · 百家博览",
-      chuangye: "轻资创业 · 副业经营",
-      jiaocheng: "实用技能 · AI教程",
-      xuexi: "考试资料 · 学习提升"
-    };
-
     // 分类顺序
     const categoryOrder = [
       "shan",
@@ -469,26 +347,21 @@
         .map(key => categories.find(cat => cat.key === key))
         .filter(Boolean);
 
+      const counts = {};
+      resources.forEach(item => {
+        const key = item.category;
+        counts[key] = (counts[key] || 0) + 1;
+      });
+
       container.innerHTML = sortedCategories.map((cat, index) => {
         const number = String(index + 1).padStart(2, "0");
-        const description =
-          categoryDescriptions[cat.key] || "典藏资源 · 分类浏览";
+        const count = counts[cat.key] || 0;
 
         return `
-          <a href="${cat.key}/" class="category-card">
-            <div class="category-top">
-              <span class="category-number">${number}</span>
-              <span class="category-symbol">典藏</span>
-            </div>
-
-            <div class="category-bottom">
-              <div>
-                <div class="category-name">${cat.name}</div>
-                <span class="category-desc">${description}</span>
-              </div>
-
-              <span class="category-arrow">→</span>
-            </div>
+          <a href="${cat.key}/" class="cat-row">
+            <span class="cat-no">${number}</span>
+            <span class="cat-name">${cat.name}</span>
+            <span class="cat-count">${count}</span>
           </a>
         `;
       }).join("");
