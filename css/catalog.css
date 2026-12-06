@@ -1,67 +1,103 @@
-/* 典藏、明辨、玄机的目录。发丝线与字，不是等大卡片。 */
+/* 典藏展架、明辨课目预览、玄机工具说明。发丝线，不是等大卡片。 */
+
+.section-heading span {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  opacity: 1;
+}
 
 .cat-index {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr;
+  column-gap: 48px;
   border-top: 1px solid rgba(73, 55, 42, 0.18);
 }
 
-.cat-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 52px;
-  padding: 8px 16px;
-  border-right: 1px solid rgba(73, 55, 42, 0.12);
+.shelf {
+  display: block;
+  min-height: 44px;
+  padding: 12px 8px 16px 12px;
   border-bottom: 1px solid rgba(73, 55, 42, 0.16);
-  background: transparent;
   color: var(--text);
   text-decoration: none;
   box-shadow: inset 0 0 0 transparent;
-  transition: box-shadow 0.22s var(--ease), color 0.22s var(--ease);
+  transition: box-shadow 0.22s var(--ease);
 }
 
-.cat-row:nth-child(3n) {
-  border-right: 0;
-}
-
-.cat-row:hover,
-.cat-row:focus-visible {
+.shelf:hover,
+.shelf:focus-visible {
   box-shadow: inset 2px 0 0 var(--text);
 }
 
-.cat-row:hover .cat-name,
-.cat-row:focus-visible .cat-name {
+.shelf:hover .shelf-name,
+.shelf:focus-visible .shelf-name {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
 }
 
-.cat-no {
-  flex: none;
-  width: 2em;
-  color: var(--text-aux);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+.shelf-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 48px;
 }
 
-.cat-name {
-  flex: 1;
-  min-width: 0;
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  line-height: 1.3;
-}
-
-.cat-count {
-  flex: none;
+.shelf-no,
+.shelf-count,
+.shelf-more {
   color: var(--text-aux);
   font-size: 13px;
   letter-spacing: 0.08em;
 }
 
-/* 易理明辨：书前目录。第一课作起点，其余顺着列。 */
+.shelf-no {
+  flex: none;
+  width: 1.6em;
+}
+
+.shelf-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+}
+
+.shelf-count {
+  flex: none;
+}
+
+.shelf-sub {
+  display: block;
+  margin: 0 0 8px 28px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+}
+
+.shelf-books {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-left: 28px;
+}
+
+.shelf-books span {
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}
+
+.shelf-more {
+  display: block;
+  margin: 8px 0 0 28px;
+}
+
+/* 易理明辨：左课目，右真实预览。 */
 .syllabus {
   margin-top: 8px;
   border-top: 1px solid rgba(73, 55, 42, 0.18);
@@ -70,23 +106,21 @@
 .syl-lead,
 .syl-item {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(180px, 0.82fr) minmax(0, 1.18fr);
   align-items: center;
-  column-gap: 24px;
+  column-gap: 32px;
+  min-height: 44px;
+  padding: 16px 8px 16px 12px;
+  border-bottom: 1px solid rgba(73, 55, 42, 0.16);
   color: var(--text);
   text-decoration: none;
-  border-bottom: 1px solid rgba(73, 55, 42, 0.16);
+  box-shadow: inset 0 0 0 transparent;
   transition: box-shadow 0.22s var(--ease);
 }
 
 .syl-lead {
-  min-height: 128px;
-  padding: 24px 8px;
-}
-
-.syl-item {
-  min-height: 72px;
-  padding: 12px 8px;
+  padding-top: 20px;
+  padding-bottom: 20px;
 }
 
 .syl-lead:hover,
@@ -106,6 +140,8 @@
 }
 
 .syl-no {
+  display: block;
+  margin-bottom: 4px;
   color: var(--text-aux);
   font-size: 13px;
   letter-spacing: 0.14em;
@@ -118,13 +154,13 @@
 }
 
 .syl-lead .syl-title {
-  font-size: clamp(32px, 4vw, 48px);
-  letter-spacing: 0.2em;
+  font-size: clamp(32px, 3.4vw, 44px);
+  letter-spacing: 0.18em;
 }
 
 .syl-item .syl-title {
   font-size: 22px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
 }
 
 .syl-line {
@@ -132,36 +168,105 @@
   margin-top: 8px;
   color: var(--text-secondary);
   font-size: 15px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   line-height: 1.6;
 }
 
-.syl-go,
-.tool-go {
-  color: var(--text-secondary);
-  font-size: 18px;
-  line-height: 1;
+.syl-preview {
+  color: var(--text);
 }
 
-/* 五术玄机：两列文字器具目录。 */
+.preview-guas {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.preview-guas figure {
+  margin: 0;
+  text-align: center;
+}
+
+.preview-guas figcaption {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+
+.preview-guas svg {
+  display: block;
+  width: 72px;
+  height: auto;
+  color: var(--text);
+}
+
+.preview-wx {
+  display: block;
+  width: min(220px, 100%);
+  height: auto;
+  color: var(--text);
+}
+
+.preview-wx text {
+  font-family: inherit;
+  font-size: 16px;
+  fill: currentColor;
+}
+
+.preview-gz {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  line-height: 1.9;
+}
+
+.preview-stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.preview-stages li {
+  display: flex;
+  gap: 16px;
+  min-height: 28px;
+  align-items: baseline;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.preview-stages b {
+  flex: none;
+  width: 3em;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.preview-stages span {
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+}
+
+/* 五术玄机：名称、原标签、填写与所得，旁边是空栏框。 */
 .tool-index {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 48px;
+  column-gap: 40px;
   border-top: 1px solid rgba(73, 55, 42, 0.18);
 }
 
 .tool-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto auto;
   align-items: center;
   column-gap: 16px;
-  min-height: 88px;
-  padding: 16px 8px;
+  min-height: 44px;
+  padding: 16px 8px 16px 12px;
   border-bottom: 1px solid rgba(73, 55, 42, 0.16);
   color: var(--text);
   text-decoration: none;
+  box-shadow: inset 0 0 0 transparent;
   transition: box-shadow 0.22s var(--ease);
 }
 
@@ -178,107 +283,145 @@
 }
 
 .tool-name {
-  grid-column: 1;
-  font-size: 26px;
+  display: block;
+  font-size: 24px;
   font-weight: 400;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   line-height: 1.3;
 }
 
 .tool-line {
-  grid-column: 1;
-  margin-top: 8px;
+  display: block;
+  margin-top: 6px;
   color: var(--text-secondary);
   font-size: 14px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
 }
 
-.tool-go {
-  grid-column: 2;
-  grid-row: 1 / span 2;
+.tool-use {
+  display: block;
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
 }
 
-/* 内页页眉：一条发丝，像写在纸上的题目，不是设置页标题。 */
+.tool-blank {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.tool-blank i {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 28px;
+  height: 48px;
+  border: 1px solid rgba(73, 55, 42, 0.28);
+  background: transparent;
+}
+
+.tool-blank b {
+  display: block;
+  padding-bottom: 4px;
+  color: var(--text-aux);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.tool-blank.wide i {
+  width: 36px;
+  height: 36px;
+}
+
 .sheet > .page-header {
   padding-bottom: 24px;
   border-bottom: 1px solid rgba(73, 55, 42, 0.18);
 }
 
 @media (max-width: 768px) {
-  .cat-index {
+  .cat-index,
+  .tool-index,
+  .syl-lead,
+  .syl-item {
     grid-template-columns: 1fr;
   }
 
-  .cat-row,
-  .cat-row:nth-child(3n) {
-    border-right: 0;
-    min-height: 48px;
-    padding: 8px 0;
-  }
-
-  .cat-name {
-    font-size: 18px;
-    letter-spacing: 0.12em;
-  }
-
+  .shelf,
   .syl-lead,
-  .syl-item {
-    grid-template-columns: 36px minmax(0, 1fr) auto;
-    column-gap: 12px;
+  .syl-item,
+  .tool-row {
     padding-right: 0;
-    padding-left: 0;
+    padding-left: 8px;
   }
 
-  .syl-lead {
-    min-height: 96px;
-    padding-top: 16px;
-    padding-bottom: 16px;
+  .shelf-head {
+    min-height: 48px;
   }
 
-  .syl-item {
-    min-height: 64px;
-  }
-
-  .syl-lead .syl-title {
-    font-size: 28px;
-    letter-spacing: 0.14em;
-  }
-
-  .syl-item .syl-title {
+  .shelf-name {
     font-size: 20px;
     letter-spacing: 0.12em;
   }
 
-  .syl-line {
-    font-size: 14px;
-    letter-spacing: 0.08em;
+  .shelf-sub,
+  .shelf-books,
+  .shelf-more {
+    margin-left: 28px;
+  }
+
+  .syl-lead {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .syl-item {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .preview-guas svg {
+    width: 56px;
+  }
+
+  .syl-lead .syl-title {
+    font-size: 26px;
+    letter-spacing: 0.12em;
+  }
+
+  .syl-item .syl-title {
+    font-size: 20px;
+    letter-spacing: 0.1em;
+  }
+
+  .syl-preview {
+    margin-top: 8px;
+  }
+
+  .preview-wx {
+    width: min(148px, 56%);
   }
 
   .tool-index {
-    grid-template-columns: 1fr;
     column-gap: 0;
-  }
-
-  .tool-row {
-    min-height: 72px;
-    padding-right: 0;
-    padding-left: 0;
   }
 
   .tool-name {
     font-size: 22px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
   }
-}
 
-@media (max-width: 560px) {
-  .syl-lead .syl-title {
-    font-size: 26px;
+  .tool-blank {
+    margin-top: 8px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cat-row,
+  .shelf,
   .syl-lead,
   .syl-item,
   .tool-row {

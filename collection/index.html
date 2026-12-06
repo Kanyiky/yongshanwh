@@ -290,7 +290,7 @@
 
         <div class="section-heading">
           <h2>资源分类</h2>
-          <span>COLLECTION · 09</span>
+          <span id="catSum">九类</span>
         </div>
 
         <div class="cat-index" id="categoryGrid"></div>
@@ -316,6 +316,42 @@
   <script src="../js/data.js"></script>
 
   <script>
+    // 分类页已有的副题，入口只复用这一句，不另写导语。
+    const categorySubtitles = {
+      shan: "气功 · 丹道 · 武术 · 符咒",
+      yi: "诊法 · 方药 · 针砭 · 养生",
+      ming: "八字 · 命理 · 紫微 · 斗数",
+      xiang: "人相 · 面相 · 地相 · 风水",
+      bu: "易经 · 占卜 · 起卦 · 奇门",
+      qiyi: "奇文 · 异籍 · 志怪 · 博物",
+      chuangye: "商道 · 经营 · 顺势 · 轻创",
+      jiaocheng: "技艺 · 木作 · 烹调 · 编程",
+      xuexi: "备考 · 教材 · 考研 · 考公"
+    };
+
+    function zhCount(n) {
+      const d = "零一二三四五六七八九";
+      if (n < 10) return d[n];
+      if (n < 20) return "十" + (n % 10 ? d[n % 10] : "");
+      if (n < 100) {
+        const tens = Math.floor(n / 10);
+        const ones = n % 10;
+        return d[tens] + "十" + (ones ? d[ones] : "");
+      }
+      const hundreds = Math.floor(n / 100);
+      const rest = n % 100;
+      let text = d[hundreds] + "百";
+      if (!rest) return text;
+      if (rest < 10) return text + "零" + d[rest];
+      return text + zhCount(rest);
+    }
+
+    function esc(text) {
+      return String(text).replace(/[&<>"]/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch];
+      });
+    }
+
     // 分类顺序
     const categoryOrder = [
       "shan",
@@ -347,21 +383,38 @@
         .map(key => categories.find(cat => cat.key === key))
         .filter(Boolean);
 
-      const counts = {};
+      const grouped = {};
       resources.forEach(item => {
-        const key = item.category;
-        counts[key] = (counts[key] || 0) + 1;
+        if (!grouped[item.category]) grouped[item.category] = [];
+        grouped[item.category].push(item);
       });
+
+      const total = resources.length;
+      const sum = document.getElementById("catSum");
+      if (sum) sum.textContent = zhCount(sortedCategories.length) + "类 · " + zhCount(total) + "项";
 
       container.innerHTML = sortedCategories.map((cat, index) => {
         const number = String(index + 1).padStart(2, "0");
-        const count = counts[cat.key] || 0;
+        const list = grouped[cat.key] || [];
+        const count = list.length;
+        const shown = list.slice(0, 3);
+        const rest = count - shown.length;
+        const books = shown.map(item => `<span>${esc(item.title.trim())}</span>`).join("");
+        const more = rest > 0
+          ? `<span class="shelf-more">其余 ${rest} 项</span>`
+          : `<span class="shelf-more">查看此类</span>`;
+        const sub = categorySubtitles[cat.key] || "";
 
         return `
-          <a href="${cat.key}/" class="cat-row">
-            <span class="cat-no">${number}</span>
-            <span class="cat-name">${cat.name}</span>
-            <span class="cat-count">${count}</span>
+          <a href="${cat.key}/" class="shelf">
+            <span class="shelf-head">
+              <span class="shelf-no">${number}</span>
+              <span class="shelf-name">${esc(cat.name)}</span>
+              <span class="shelf-count">${count}</span>
+            </span>
+            <span class="shelf-sub">${esc(sub)}</span>
+            <span class="shelf-books">${books}</span>
+            ${more}
           </a>
         `;
       }).join("");
