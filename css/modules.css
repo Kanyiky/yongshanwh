@@ -1,7 +1,7 @@
 /* 易理明辨、五术玄机：图面为主，说明收进折叠。侧栏仍用 css/style.css。 */
 
 .page-header {
-  margin-bottom: 32px;
+  margin-bottom: 64px;
 }
 
 .page-header h1 {
@@ -101,10 +101,12 @@ details.fold {
 }
 
 details.fold summary {
+  display: inline-flex;
+  align-items: center;
   width: fit-content;
-  min-height: 32px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--border);
+  min-height: 44px;
+  padding-bottom: 0;
+  border-bottom: 1px solid rgba(73, 55, 42, 0.16);
   color: var(--text);
   font-size: 13px;
   letter-spacing: 3px;
@@ -129,7 +131,24 @@ details.fold[open] summary::after {
 details.fold p,
 details.fold .classic {
   max-width: 40em;
-  margin: 10px 0 0;
+  margin: 12px 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.fold[open]::details-content {
+    animation: fold-in 0.4s var(--ease);
+  }
+}
+
+@keyframes fold-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .disclaimer {

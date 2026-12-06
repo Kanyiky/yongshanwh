@@ -16,7 +16,7 @@
     nav.insertBefore(rail, nav.firstChild);
   }
   nav.classList.add("has-rail");
-  if (!document.getElementById("compass")) document.documentElement.classList.add("nav-page");
+  document.documentElement.classList.add("nav-page");
 
   function activeIndex() {
     for (var i = 0; i < items.length; i++) {
@@ -48,6 +48,10 @@
   var fromIndex = stored === null ? here : parseInt(stored, 10);
   if (isNaN(fromIndex) || fromIndex < 0 || fromIndex >= items.length) fromIndex = here;
 
+  var pageMotion = null;
+  try { pageMotion = sessionStorage.getItem("ys-page-motion"); } catch (eMotion) {}
+  try { sessionStorage.removeItem("ys-page-motion"); } catch (eMotionClear) {}
+
   if (!crossDoc && !reduce && stored !== null && fromIndex !== here) {
     place(fromIndex);
     rail.getBoundingClientRect();
@@ -58,7 +62,7 @@
     });
   } else {
     place(here);
-    if (!crossDoc && !reduce && stored !== null) document.documentElement.classList.add("nav-enter");
+    if (!crossDoc && !reduce && (stored !== null || pageMotion)) document.documentElement.classList.add("nav-enter");
   }
 
   window.addEventListener("resize", function () {
@@ -81,28 +85,58 @@
     document.documentElement.classList.remove("nav-leave");
   });
 
-  nav.addEventListener("click", function (event) {
-    if (event.defaultPrevented) return;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    var link = event.target.closest("a.nav-item");
-    if (!link || !nav.contains(link)) return;
-    if (link.target && link.target !== "_self") return;
-    var url;
-    try { url = new URL(link.href, location.href); } catch (err) { return; }
-    if (url.origin !== location.origin) return;
+  function samePath(url) {
     var path = function (value) { return value.replace(/\/index\.html$/, "/"); };
-    if (path(url.pathname) === path(location.pathname) && url.search === location.search) return;
+    return path(url.pathname) === path(location.pathname) && url.search === location.search;
+  }
 
-    try { sessionStorage.setItem("ys-nav-from", String(activeIndex())); } catch (e) {}
+  function leave(href) {
+    try { sessionStorage.setItem("ys-page-motion", "1"); } catch (e) {}
     if (crossDoc || reduce) return;
-
-    event.preventDefault();
     document.documentElement.classList.add("nav-fallback");
     document.documentElement.classList.remove("nav-enter");
     document.documentElement.classList.add("nav-leave");
-    var dest = items.indexOf(link);
-    if (dest >= 0) place(dest);
-    var href = link.href;
-    window.setTimeout(function () { location.href = href; }, 280);
+    window.setTimeout(function () { location.href = href; }, 320);
+  }
+
+  document.addEventListener("click", function (event) {
+    if (event.defaultPrevented) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    var link = event.target.closest("a");
+    if (!link || link.target && link.target !== "_self") return;
+    if (link.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(link.href, location.href); } catch (err) { return; }
+    if (url.origin !== location.origin) return;
+    if (samePath(url)) return;
+
+    var inNav = link.classList.contains("nav-item") && nav.contains(link);
+    var inPage = link.closest("main");
+    if (!inNav && !inPage) return;
+
+    if (inNav) {
+      try { sessionStorage.setItem("ys-nav-from", String(activeIndex())); } catch (e) {}
+      if (!crossDoc && !reduce) {
+        var dest = items.indexOf(link);
+        if (dest >= 0) place(dest);
+      }
+    }
+
+    if (crossDoc || reduce) return;
+    event.preventDefault();
+    leave(link.href);
+  });
+
+  document.addEventListener("input", function (event) {
+    if (reduce) return;
+    var input = event.target;
+    if (!input || input.id !== "searchInput") return;
+    requestAnimationFrame(function () {
+      var list = document.getElementById("resourceList");
+      if (!list) return;
+      list.classList.remove("is-settling");
+      void list.offsetWidth;
+      list.classList.add("is-settling");
+    });
   });
 })();

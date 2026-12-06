@@ -5,7 +5,7 @@
 .bench {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
-  column-gap: 32px;
+  column-gap: 56px;
   align-items: start;
 }
 
@@ -17,10 +17,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 28px;
   min-height: 280px;
-  padding-top: 4px;
-  border-right: 1px solid rgba(73, 55, 42, 0.18);
+  padding-top: 8px;
+  border-right: 1px solid rgba(73, 55, 42, 0.12);
 }
 
 .folio-spine h1,
@@ -47,7 +47,7 @@
 
 .folio-intro {
   max-width: 36em;
-  margin: 0 0 12px;
+  margin: 0 0 28px;
   color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.85;
@@ -55,7 +55,7 @@
 
 .folio .folio-search {
   max-width: 420px;
-  margin: 0 0 20px;
+  margin: 0 0 40px;
 }
 
 .folio .folio-search input {
@@ -82,7 +82,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  margin-bottom: 8px;
+  margin-bottom: 20px;
   color: var(--text-secondary);
   font-size: 13px;
   letter-spacing: 0.16em;
@@ -91,7 +91,7 @@
 .press {
   display: grid;
   grid-template-columns: 1.2fr 0.9fr 0.9fr;
-  column-gap: 28px;
+  column-gap: 56px;
 }
 
 .press-cell {
@@ -100,25 +100,25 @@
   column-gap: 12px;
   align-items: start;
   min-height: 44px;
-  padding: 14px 0 16px;
-  border-top: 1px solid rgba(73, 55, 42, 0.16);
+  padding: 28px 0 32px;
+  border-top: 1px solid rgba(73, 55, 42, 0.1);
   color: var(--text);
   text-decoration: none;
-  box-shadow: inset 0 0 0 transparent;
-  transition: box-shadow 0.22s var(--ease);
+  background-color: transparent;
+  transition: background-color 0.4s var(--ease);
 }
 
 .press-lead {
   grid-column: 1 / -1;
   grid-template-columns: 132px minmax(220px, 460px);
-  column-gap: 28px;
-  padding-top: 4px;
+  column-gap: 40px;
+  padding-top: 12px;
   border-top: 0;
 }
 
 .press-cell:hover,
 .press-cell:focus-visible {
-  box-shadow: inset 2px 0 0 var(--text);
+  background-color: rgba(73, 55, 42, 0.03);
 }
 
 .press-mark {
@@ -145,7 +145,7 @@
 .press-sub,
 .press-more {
   display: block;
-  margin-top: 4px;
+  margin-top: 10px;
   color: var(--text-secondary);
   font-size: 13px;
   letter-spacing: 0.1em;
@@ -155,13 +155,13 @@
 .press-books {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 .press-books span {
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.7;
 }
 
 .press-lead .press-books span {
@@ -169,7 +169,7 @@
 }
 
 .folio-body .resource-section {
-  margin-top: 48px;
+  margin-top: 88px;
 }
 
 /* 易理：一课一块，块内栏位互不相同。 */
@@ -177,12 +177,12 @@
   display: grid;
   align-items: center;
   min-height: 44px;
-  padding: 20px 0;
-  border-bottom: 1px solid rgba(73, 55, 42, 0.16);
+  padding: 48px 0;
+  border-bottom: 1px solid rgba(73, 55, 42, 0.1);
   color: var(--text);
   text-decoration: none;
-  box-shadow: inset 0 0 0 transparent;
-  transition: box-shadow 0.22s var(--ease);
+  background-color: transparent;
+  transition: background-color 0.4s var(--ease);
 }
 
 .spread:hover,
@@ -193,24 +193,24 @@
 .side-tool:focus-visible,
 .bench-foot:hover,
 .bench-foot:focus-visible {
-  box-shadow: inset 2px 0 0 var(--text);
+  background-color: rgba(73, 55, 42, 0.03);
 }
 
 .spread-gua {
   grid-template-columns: 88px minmax(0, 1fr);
-  column-gap: 36px;
+  column-gap: 48px;
   min-height: 240px;
 }
 
 .spread-wx {
   grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
-  column-gap: 40px;
+  column-gap: 56px;
 }
 
 .spread-gz,
 .spread-dj {
   grid-template-columns: 88px minmax(0, 1fr);
-  column-gap: 28px;
+  column-gap: 40px;
 }
 
 .spread-name {
@@ -359,7 +359,7 @@
 .bench-body {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.75fr);
-  column-gap: 36px;
+  column-gap: 64px;
   align-items: start;
 }
 
@@ -368,12 +368,14 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: 28px;
+  column-gap: 36px;
   min-height: 240px;
-  padding: 8px 8px 28px 0;
-  border-bottom: 1px solid rgba(73, 55, 42, 0.2);
+  padding: 12px 8px 40px 0;
+  border-bottom: 1px solid rgba(73, 55, 42, 0.12);
   color: var(--text);
   text-decoration: none;
+  background-color: transparent;
+  transition: background-color 0.4s var(--ease);
 }
 
 .bench-name {
@@ -429,17 +431,19 @@
   grid-row: 1;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(73, 55, 42, 0.16);
+  border-top: 1px solid rgba(73, 55, 42, 0.1);
 }
 
 .side-tool,
 .bench-foot {
   display: block;
   min-height: 44px;
-  padding: 14px 0 16px;
-  border-bottom: 1px solid rgba(73, 55, 42, 0.16);
+  padding: 22px 0 26px;
+  border-bottom: 1px solid rgba(73, 55, 42, 0.1);
   color: var(--text);
   text-decoration: none;
+  background-color: transparent;
+  transition: background-color 0.4s var(--ease);
 }
 
 .side-name {
@@ -450,7 +454,7 @@
 
 .side-line {
   display: block;
-  margin-top: 4px;
+  margin-top: 8px;
   color: var(--text-secondary);
   font-size: 13px;
   letter-spacing: 0.12em;
@@ -486,7 +490,7 @@
   .issue,
   .bench {
     grid-template-columns: 1fr;
-    row-gap: 12px;
+    row-gap: 28px;
   }
 
   .folio-spine,
@@ -495,12 +499,12 @@
     position: static;
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 10px;
     width: 100%;
     min-height: 0;
-    padding-bottom: 8px;
+    padding-bottom: 20px;
     border-right: 0;
-    border-bottom: 1px solid rgba(73, 55, 42, 0.18);
+    border-bottom: 1px solid rgba(73, 55, 42, 0.1);
   }
 
   .folio-spine h1,
@@ -541,17 +545,14 @@
   }
 
   .folio-intro {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    margin-bottom: 8px;
+    margin-bottom: 24px;
     font-size: 14px;
+    line-height: 1.9;
   }
 
   .folio .folio-search {
     max-width: none;
-    margin-bottom: 12px;
+    margin-bottom: 32px;
   }
 
   .press {
@@ -584,8 +585,9 @@
   .spread-gz,
   .spread-dj {
     grid-template-columns: 1fr;
-    row-gap: 12px;
+    row-gap: 16px;
     min-height: 0;
+    padding: 8px 0 28px;
   }
 
   .spread-gua .spread-name,
