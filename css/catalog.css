@@ -493,9 +493,10 @@
   .issue-spine,
   .bench-spine {
     position: static;
-    flex-direction: row;
+    flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 6px;
+    width: 100%;
     min-height: 0;
     padding-bottom: 8px;
     border-right: 0;
@@ -504,9 +505,39 @@
 
   .folio-spine h1,
   .issue-spine h1,
+  .bench-spine h1,
+  .folio-sub,
+  .issue-spine p,
+  .bench-spine p,
+  .press-mark,
+  .spread-name,
+  .spread-no,
+  .spread-line,
+  .bench-name,
+  .bench-line,
+  .bench-use,
+  .side-name,
+  .side-line,
+  .side-use {
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    max-width: 100%;
+  }
+
+  .folio-spine h1,
+  .issue-spine h1,
   .bench-spine h1 {
-    font-size: 22px;
-    letter-spacing: 0.32em;
+    font-size: 28px;
+    letter-spacing: 0.14em;
+    line-height: 1.35;
+  }
+
+  .folio-sub,
+  .issue-spine p,
+  .bench-spine p {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    line-height: 1.7;
   }
 
   .folio-intro {
@@ -531,16 +562,21 @@
   .press-lead,
   .press-cell {
     grid-column: auto;
-    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     column-gap: 12px;
+    align-items: start;
   }
 
   .press-lead .press-mark {
     font-size: 48px;
+    letter-spacing: 0.02em;
   }
 
   .press-mark {
-    font-size: 22px;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    white-space: nowrap;
   }
 
   .spread-gua,

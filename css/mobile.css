@@ -286,42 +286,41 @@
     height: auto;
   }
 
-  /* 栏目标题竖排，像书脊。 */
+  /* 手机标题、副题、导语横排。桌面刊头不经过这条。 */
   .page-header {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 16px;
-    row-gap: 16px;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
     margin-bottom: 32px;
   }
 
+  .page-header h1,
+  .page-header .subtitle,
+  .page-header .intro {
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    max-width: 100%;
+  }
+
   .page-header h1 {
-    grid-column: 1;
-    grid-row: 1;
     margin: 0;
-    writing-mode: vertical-rl;
-    font-size: 34px;
+    font-size: 32px;
     font-weight: 400;
-    letter-spacing: 0.28em;
-    line-height: 1;
+    letter-spacing: 0.12em;
+    line-height: 1.35;
   }
 
   .page-header .subtitle {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
     margin: 0;
     font-size: 15px;
-    letter-spacing: 0.12em;
-    line-height: 1.8;
+    letter-spacing: 0.08em;
+    line-height: 1.7;
   }
 
   .page-header .intro {
-    grid-column: 1 / -1;
-    grid-row: 2;
     max-width: none;
-    margin: 0;
+    margin: 4px 0 0;
     font-size: 15px;
     line-height: 1.9;
   }
