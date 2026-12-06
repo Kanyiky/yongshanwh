@@ -268,8 +268,8 @@
   }
 
   .sidebar .nav-item:focus-visible {
-    outline: 1px solid rgba(73, 55, 42, 0.55);
-    outline-offset: 4px;
+    outline: 1px solid rgba(73, 55, 42, 0.7);
+    outline-offset: 3px;
   }
 
   .main {
@@ -278,7 +278,7 @@
     min-width: 0;
     max-width: 100%;
     margin-left: 0;
-    padding: calc(var(--bar-h) + 28px) 20px 64px;
+    padding: calc(var(--bar-h) + 32px) 24px 64px;
   }
 
   img {
@@ -290,10 +290,10 @@
   .page-header {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 18px;
-    row-gap: 18px;
+    column-gap: 16px;
+    row-gap: 16px;
     align-items: center;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
   }
 
   .page-header h1 {
@@ -392,7 +392,7 @@
 
   .visual-tile {
     min-height: 0;
-    padding: 22px 14px 18px;
+    padding: 24px 16px 16px;
     background: rgba(251, 247, 239, 0.5);
     border: 1px solid rgba(73, 55, 42, 0.14);
   }
@@ -417,7 +417,7 @@
 
   .search-box {
     max-width: none;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
   }
 
   .search-box input {
@@ -454,7 +454,7 @@
 
   .category-card {
     min-height: 124px;
-    padding: 16px 14px;
+    padding: 16px;
   }
 
   .category-name {
@@ -473,7 +473,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
-    padding: 18px 0;
+    padding: 16px 0;
   }
 
   .resource-card h3 {
@@ -537,7 +537,7 @@
 
   label.field input,
   label.field select,
-  .tool-form input,
+  .tool-form input:not([type="checkbox"]),
   .tool-form select,
   .search-box input {
     width: 100%;
@@ -804,10 +804,11 @@
   .chart-scroll:has(.data-table) {
     overflow-x: auto;
     max-width: 100%;
+    overscroll-behavior-x: contain;
     border-top: 1px solid rgba(73, 55, 42, 0.16);
     border-bottom: 1px solid rgba(73, 55, 42, 0.16);
     background:
-      linear-gradient(270deg, rgba(246, 240, 229, 0.96), rgba(246, 240, 229, 0)) right center / 28px 100% no-repeat;
+      linear-gradient(270deg, rgba(246, 240, 229, 0.96), rgba(246, 240, 229, 0)) right center / 32px 100% no-repeat;
   }
 
   .chart-scroll .data-table {
@@ -955,12 +956,12 @@
     width: min(100%, calc(100dvh - 300px));
     max-width: 100%;
     margin: 0 auto;
-    overflow: hidden;
+    overflow: visible;
   }
 
   body:has(#compass) .footer-idea {
-    margin-top: 12px;
-    padding-top: 14px;
+    margin-top: 16px;
+    padding-top: 16px;
   }
 
   body:has(#compass) .footer-idea p {
@@ -973,7 +974,7 @@
   .visual-grid,
   .visual-grid.five {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 16px;
   }
 
   .visual-tile {

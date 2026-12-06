@@ -34,6 +34,10 @@
 html {
   font-size: 17px;
   scroll-padding-top: var(--bar-h);
+  color-scheme: light;
+  /* hidden 留给旧浏览器；clip 在新浏览器里只裁横向溢出，不把页面变成滚动容器。 */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -44,6 +48,17 @@ body {
   color: var(--text);
   line-height: 1.85;
   overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* 键盘焦点是一条墨色发丝，不用发光外圈。鼠标点击不画这圈。 */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 1px solid rgba(73, 55, 42, 0.7);
+  outline-offset: 3px;
 }
 
 button,
@@ -52,6 +67,52 @@ select,
 textarea {
   font-family: inherit;
   font-synthesis: none;
+  border-radius: 0;
+}
+
+/* 下拉、复选、数字框与输入框同一套直角墨线，不用系统圆角皮肤。 */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="checkbox"]:not(.nav-toggle) {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(73, 55, 42, 0.45);
+  border-radius: 0;
+  background: rgba(251, 247, 239, 0.9);
+  vertical-align: middle;
+}
+
+input[type="checkbox"]:not(.nav-toggle):checked {
+  background: var(--text);
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 3px var(--bg);
 }
 
 .app {
@@ -175,6 +236,7 @@ textarea {
 
 .main {
   width: min(var(--content), calc(100% - 64px));
+  min-width: 0;
   margin: 0 auto;
   padding: var(--bar-h) 0 var(--space-9);
   position: relative;
@@ -197,14 +259,14 @@ textarea {
   font-weight: 400;
   letter-spacing: 0.24em;
   line-height: 1.15;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .page-header .subtitle {
   font-size: 15px;
   color: var(--text-secondary);
   letter-spacing: 0.28em;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .page-header .intro {
@@ -238,8 +300,8 @@ textarea {
   object-fit: contain;
   pointer-events: none;
   user-select: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 48%);
-  mask-image: linear-gradient(90deg, transparent, #000 48%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 28%, #000 64%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 28%, #000 64%);
 }
 
 .search-box {
@@ -262,8 +324,13 @@ textarea {
 }
 
 .search-box input:focus {
-  border-color: rgba(73, 55, 42, 0.55);
-  background: rgba(251, 247, 239, 0.9);
+  border-color: rgba(73, 55, 42, 0.4);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.search-box input:focus-visible {
+  outline: 1px solid rgba(73, 55, 42, 0.7);
+  outline-offset: 3px;
 }
 
 .category-section {
@@ -287,17 +354,19 @@ textarea {
 
 .category-card {
   background: transparent;
-  border: 1px solid transparent;
+  border: 1px solid rgba(73, 55, 42, 0.16);
   border-radius: 0;
-  padding: 8px 4px;
+  min-height: 148px;
+  padding: 24px;
   text-align: left;
   text-decoration: none;
   color: var(--text);
-  transition: background 0.22s var(--ease);
+  transition: background 0.22s var(--ease), border-color 0.22s var(--ease);
 }
 
 .category-card:hover {
-  background: rgba(73, 55, 42, 0.04);
+  background: rgba(251, 247, 239, 0.7);
+  border-color: rgba(73, 55, 42, 0.4);
 }
 
 .category-card h2 {
@@ -316,13 +385,14 @@ textarea {
 .resource-card {
   background: transparent;
   border-radius: 0;
-  padding: 22px 0;
+  padding: 24px 8px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
   border-bottom: 1px solid rgba(73, 55, 42, 0.12);
   box-shadow: none;
+  transition: background 0.22s var(--ease);
 }
 
 .resource-card:hover {
@@ -395,13 +465,23 @@ textarea {
   color: var(--bg);
 }
 
-@media (max-width: 900px) {
-  .main {
-    width: min(var(--content), calc(100% - 32px));
-  }
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
 
+.btn:disabled:hover,
+.btn[disabled]:hover {
+  background: transparent;
+  color: var(--text);
+  border-color: rgba(73, 55, 42, 0.35);
+}
+
+/* 窄桌面：栏目仍横排，字距先收一点，避免顶栏挤出纸边。 */
+@media (max-width: 980px) {
   .nav-item {
-    padding: 8px 10px;
+    padding: 8px 12px;
     font-size: 15px;
     letter-spacing: 0.12em;
     text-indent: 0.12em;
@@ -411,5 +491,26 @@ textarea {
     font-size: 18px;
     letter-spacing: 0.22em;
     text-indent: 0.22em;
+  }
+}
+
+@media (max-width: 900px) {
+  .main {
+    width: min(var(--content), calc(100% - 32px));
+  }
+
+  .nav-item {
+    padding: 8px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
