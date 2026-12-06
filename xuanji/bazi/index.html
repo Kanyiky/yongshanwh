@@ -48,13 +48,15 @@
         <label class="field">时<input id="h" type="number" min="0" max="23" required></label>
         <label class="field">分<input id="min" type="number" min="0" max="59" required></label>
         <label class="field">性别<select id="gender"><option value="male">男</option><option value="female">女</option></select></label>
+        <label class="field">东经<input id="lon" type="number" step="0.1" value="120"></label>
         <label class="check"><input id="leap" type="checkbox"> 农历闰月</label>
         <label class="check"><input id="sect" type="checkbox"> 23 点仍算当日</label>
         <label class="check"><input id="true-sun" type="checkbox"> 用真太阳时</label>
-        <label class="field">东经<input id="lon" type="number" step="0.1" value="120"></label>
-        <button class="btn" type="submit">排盘</button>
-        <button class="btn" type="button" id="sample-1">用例：2005-12-23 08:37 男</button>
-        <button class="btn" type="button" id="sample-2">用例：1981-01-29 23:37 女</button>
+        <div class="form-actions">
+          <button class="btn" type="submit">排盘</button>
+          <button class="btn" type="button" id="sample-1">用例：2005-12-23 08:37 男</button>
+          <button class="btn" type="button" id="sample-2">用例：1981-01-29 23:37 女</button>
+        </div>
       </form>
       <div id="bazi-out"></div>
       <a class="back-link" href="../">← 返回五术玄机</a>

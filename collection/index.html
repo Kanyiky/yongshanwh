@@ -263,28 +263,25 @@
       </nav>
     </aside>
 
-    <main class="main sheet">
-      <div class="folio">
-        <header class="folio-spine">
-          <h1>五术典藏</h1>
-          <p class="folio-sub">汇古籍典藏，集百家之学</p>
-        </header>
-        <div class="folio-body">
-          <p class="folio-intro">天地之间，学问万端。上穷玄理，下及百工，近察己身，远图生计。今分九类，以便采撷，各有所归，各有所用。</p>
-          <div class="search-box with-icon folio-search">
-            <input
-              type="text"
-              id="searchInput"
-              placeholder="搜索资源名称或简介关键词..."
-              aria-label="搜索资源"
-            />
-          </div>
-          <div class="press-kicker">
-            <span>资源分类</span>
-            <span id="catSum">九类</span>
-          </div>
-          <div class="press" id="categoryGrid"></div>
-          <section class="resource-section">
+    <main class="main sheet dir-page">
+      <header class="dir-head">
+        <h1>五术典藏</h1>
+        <p class="dir-sub">汇古籍典藏，集百家之学</p>
+        <p class="dir-intro">天地之间，学问万端。上穷玄理，下及百工，近察己身，远图生计。今分九类，以便采撷，各有所归，各有所用。</p>
+      </header>
+      <div class="dir-find">
+        <div class="search-box with-icon">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="搜索资源名称或简介关键词..."
+            aria-label="搜索资源"
+          />
+        </div>
+        <p class="dir-sum" id="catSum">九类</p>
+      </div>
+      <div class="shelf" id="categoryGrid"></div>
+      <section class="resource-section">
 
         <div class="resource-section-title">
           <span>全部资源</span>
@@ -292,9 +289,7 @@
         </div>
 
         <div class="resource-list" id="resourceList"></div>
-          </section>
-        </div>
-      </div>
+      </section>
     </main>
   </div>
 
@@ -385,23 +380,24 @@
         const count = list.length;
         const shown = list.slice(0, 3);
         const rest = count - shown.length;
-        const books = shown.map(item => `<span>${esc(item.title.trim())}</span>`).join("");
-        const more = rest > 0
-          ? `<span class="press-more">其余 ${rest} 项</span>`
-          : `<span class="press-more">查看此类</span>`;
+        const books = shown.map(item =>
+          `<li><a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${esc(item.title.trim())}</a></li>`
+        ).join("");
+        const more = rest > 0 ? `其余 ${rest} 项 →` : `查看此类 →`;
         const sub = categorySubtitles[cat.key] || "";
 
-        const lead = index === 0 ? " press-lead" : "";
         return `
-          <a href="${cat.key}/" class="press-cell${lead}">
-            <span class="press-mark">${esc(cat.name)}</span>
-            <span class="press-copy">
-              <span class="press-meta"><span>${number}</span><span>${count}</span></span>
-              <span class="press-sub">${esc(sub)}</span>
-              <span class="press-books">${books}</span>
-              ${more}
-            </span>
-          </a>
+          <article class="shelf-cell">
+            <a class="shelf-cover" href="${cat.key}/">
+              <span class="shelf-top">
+                <span class="shelf-name">${esc(cat.name)}</span>
+                <span class="shelf-count">${number} · ${count}</span>
+              </span>
+              <span class="shelf-sub">${esc(sub)}</span>
+            </a>
+            <ul class="shelf-books">${books}</ul>
+            <a class="shelf-more" href="${cat.key}/">${more}</a>
+          </article>
         `;
       }).join("");
 

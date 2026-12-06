@@ -133,5 +133,4 @@
     fill({ year: 1981, month: 1, day: 29, hour: 23, minute: 37 });
     render();
   });
-  fill(partsOf(new Date()));
 })();
