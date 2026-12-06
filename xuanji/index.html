@@ -30,58 +30,56 @@
       </nav>
     </aside>
     <main class="main sheet">
-      <header class="page-header">
-        <h1>五术玄机</h1>
-        <p class="subtitle">演术数之法，察天地之机</p>
-      </header>
-      <details class="fold">
-        <summary>说明</summary>
-        <p>研其术，究其法。这一栏是计算，不是文章。八字和节气用 lunar-javascript，紫微斗数用 iztro。两个库都放在本站，许可证是 MIT。</p>
-        <p>核对用例里有和历书、库文档对过的例子。</p>
-      </details>
-      <nav class="tool-index" aria-label="工具">
-        <a class="tool-row" href="bazi/">
-          <span class="tool-copy">
-            <span class="tool-name">八字排盘</span>
-            <span class="tool-line">四柱 · 大运 · 流年</span>
-            <span class="tool-use">填写年、月、日、时、性别、东经，得到四柱、大运、流年。</span>
-          </span>
-          <span class="tool-blank" aria-hidden="true"><i><b>年</b></i><i><b>月</b></i><i><b>日</b></i><i><b>时</b></i></span>
-        </a>
-        <a class="tool-row" href="ziwei/">
-          <span class="tool-copy">
-            <span class="tool-name">紫微斗数</span>
-            <span class="tool-line">十二宫 · 四化 · 大限</span>
-            <span class="tool-use">填写公历、时辰、性别，得到十二宫、四化、大限。</span>
-          </span>
-          <span class="tool-blank wide" aria-hidden="true"><i><b>公历</b></i><i><b>时辰</b></i><i><b>性别</b></i></span>
-        </a>
-        <a class="tool-row" href="liuyao/">
-          <span class="tool-copy">
-            <span class="tool-name">六爻趋避</span>
-            <span class="tool-line">本卦 · 变卦 · 纳甲</span>
-            <span class="tool-use">填写日期、钟点，或用手填、铜钱，得到本卦、变卦、纳甲。</span>
-          </span>
-          <span class="tool-blank wide" aria-hidden="true"><i><b>日期</b></i><i><b>手填</b></i><i><b>铜钱</b></i></span>
-        </a>
-        <a class="tool-row" href="liuren/">
-          <span class="tool-copy">
-            <span class="tool-name">六壬明辨</span>
-            <span class="tool-line">天地盘 · 四课 · 三传</span>
-            <span class="tool-use">填写年、月、日、时、分，得到天地盘、四课、三传。</span>
-          </span>
-          <span class="tool-blank" aria-hidden="true"><i><b>年</b></i><i><b>月</b></i><i><b>日</b></i><i><b>时</b></i></span>
-        </a>
-        <a class="tool-row" href="verify/">
-          <span class="tool-copy">
-            <span class="tool-name">核对用例</span>
-            <span class="tool-line">算过再显示</span>
-            <span class="tool-use">核对八字两例、紫微两例、六爻、六壬和真太阳时。项目有八字例一、紫微例一、六爻例一。</span>
-          </span>
-        </a>
-      </nav>
-      <p class="disclaimer footnote">结果属传统文化解释体系，非科学预测。</p>
-      <a class="back-link" href="../">← 返回首页</a>
+      <div class="bench">
+        <header class="bench-spine">
+          <h1>五术玄机</h1>
+          <p>演术数之法，察天地之机</p>
+        </header>
+        <div class="bench-body">
+          <a class="bench-main" href="bazi/">
+            <span class="bench-name">八字排盘</span>
+            <span class="bench-copy">
+              <span class="bench-line">四柱 · 大运 · 流年</span>
+              <span class="bench-use">填写年、月、日、时、性别、东经，得到四柱、大运、流年。</span>
+            </span>
+            <span class="bench-slots" aria-hidden="true"><i><b>年</b></i><i><b>月</b></i><i><b>日</b></i><i><b>时</b></i></span>
+          </a>
+          <div class="bench-side">
+            <a class="side-tool" href="ziwei/">
+              <span class="side-name">紫微斗数</span>
+              <span class="side-line">十二宫 · 四化 · 大限</span>
+              <span class="side-use">填写公历、时辰、性别，得到十二宫、四化、大限。</span>
+            </a>
+            <a class="side-tool" href="liuyao/">
+              <span class="side-name">六爻趋避</span>
+              <span class="side-line">本卦 · 变卦 · 纳甲</span>
+              <span class="side-use">填写日期、钟点，或用手填、铜钱，得到本卦、变卦、纳甲。</span>
+            </a>
+            <a class="side-tool" href="liuren/">
+              <span class="side-name">六壬明辨</span>
+              <span class="side-line">天地盘 · 四课 · 三传</span>
+              <span class="side-use">填写年、月、日、时、分，得到天地盘、四课、三传。</span>
+            </a>
+          </div>
+          <a class="bench-foot" href="verify/">
+            <span class="side-name">核对用例</span>
+            <span class="side-line">算过再显示</span>
+            <ul>
+              <li>八字例一2005-12-23 08:37</li>
+              <li>紫微例一四柱</li>
+              <li>六爻例一本卦屯</li>
+              <li>贼克甲子日午将卯时</li>
+            </ul>
+          </a>
+          <details class="fold">
+            <summary>说明</summary>
+            <p>研其术，究其法。这一栏是计算，不是文章。八字和节气用 lunar-javascript，紫微斗数用 iztro。两个库都放在本站，许可证是 MIT。</p>
+            <p>核对用例里有和历书、库文档对过的例子。</p>
+          </details>
+          <p class="disclaimer footnote">结果属传统文化解释体系，非科学预测。</p>
+          <a class="back-link" href="../">← 返回首页</a>
+        </div>
+      </div>
     </main>
   </div>
   <script src="../js/nav-transition.js"></script>
