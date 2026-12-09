@@ -37,7 +37,7 @@
       <p>出生时辰未知时，时柱留空。若这一日跨过节气，年月柱会分段列出，不合成一张盘。</p>
       <p>原有排盘页仍在 <a href="../xuanji/bazi/">五术玄机 · 八字</a>。</p>
     </details>
-    <p class="steps no-print"><span class="is-on">填写</span><span>时间</span><span>地点</span><span>确认</span></p>
+    <p class="steps no-print"><span class="is-on">出生</span><span>时辰</span><span>地点</span><span>确认</span></p>
     <form id="bazi-form" class="no-print" data-wizard method="post" autocomplete="off">
       <div data-step="1" class="form-grid">
         <label class="field">称呼（选填）<input id="name" data-field="name" type="text" maxlength="24"></label>
@@ -54,14 +54,14 @@
             <option value="lunar">农历</option>
           </select>
         </label>
-      </div>
-      <div data-step="2">
-        <div class="form-grid">
         <div class="date-row">
           <label class="field">年<input id="year" data-field="year" type="number" inputmode="numeric" min="1600" max="2100" required></label>
           <label class="field">月<input id="month" data-field="month" type="number" inputmode="numeric" min="1" max="12" required></label>
           <label class="field">日<input id="day" data-field="day" type="number" inputmode="numeric" min="1" max="31" required></label>
         </div>
+      </div>
+      <div data-step="2">
+        <div class="form-grid">
         <div class="time-row">
           <label class="field">时（东八区）<input id="hour" data-field="hour" type="number" inputmode="numeric" min="0" max="23"></label>
           <label class="field">分<input id="minute" data-field="minute" type="number" inputmode="numeric" min="0" max="59"></label>
@@ -142,5 +142,6 @@
   <script src="../js/site/bazi-text.js"></script>
   <script src="../js/site/flow.js"></script>
   <script src="../js/site/bazi-view.js"></script>
+<script src="../js/site/chrome.js"></script>
 </body>
 </html>

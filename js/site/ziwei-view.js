@@ -44,8 +44,9 @@
     var notes = ZiweiText.notes(chart).map(function (note) {
       return "<p>" + esc(note.text) + '</p><p class="basis">依据：' + esc(note.basis) + "</p>";
     }).join("");
-    out.innerHTML = '<h2 class="report-title" tabindex="-1">紫微命盘</h2><p>' + esc(chart.gender) + " · 公历 " + esc(chart.solar) + " · 农历 " + esc(chart.lunar) + "</p><p>" + esc(chart.time) + " " + esc(chart.timeRange) + " · " + esc(chart.chineseDate) + "</p><p class=\"basis\">这张盘按 iztro 的默认规则排出，时辰用十二时辰。不另称流派。</p><div class=\"zw-board\">" + cells + center + '</div><div class="zw-map">' + map + "</div>" + reading + '<section><h3>宫位与主星</h3>' + notes + "</section><p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
-    out.querySelector(".report-title").focus();
+    out.innerHTML = '<h2 class="report-title" tabindex="-1">紫微命盘</h2><p>' + esc(chart.gender) + " · 公历 " + esc(chart.solar) + " · 农历 " + esc(chart.lunar) + "</p><p>" + esc(chart.time) + " " + esc(chart.timeRange) + " · " + esc(chart.chineseDate) + "</p><p class=\"basis\">这张盘按 iztro 的默认规则排出，时辰用十二时辰。不另称流派。</p><div class=\"zw-board\">" + cells + center + '</div><div class="zw-map">' + map + "</div>" + reading + '<section><h3>宫位与主星</h3>' + notes + '</section><p class="no-print"><button class="btn reopen" type="button">重新填写</button></p><p class="disclaimer">结果属传统文化解释体系，非科学预测。</p>';
+    var tool = out.closest(".tool");
+    if (tool) tool.classList.add("has-result");
   }
 
   form.addEventListener("submit", function (event) {

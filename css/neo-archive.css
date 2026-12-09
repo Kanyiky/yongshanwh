@@ -40,7 +40,12 @@ body {
 
 .sidebar::before { background: transparent; }
 
-.brand::after { background: #8E493E; }
+.brand::after, .sidebar .nav::before, .sidebar .nav::after { display: none !important; }
+.page-header, .page-header h1, .pillar-table th:first-child { writing-mode: horizontal-tb !important; }
+.page-header { display: block !important; }
+.page-header h1 { font-size: 40px !important; letter-spacing: 0.08em !important; line-height: 1.25 !important; }
+.brand svg { width: 22px; height: 22px; color: #8E493E; flex: none; }
+.resource-card { border-radius: 0 !important; box-shadow: none !important; }
 
 .nav-item { color: #5c5a52; letter-spacing: 0.04em; }
 .nav-item.active { color: #292A25; box-shadow: inset 0 -2px 0 #8E493E; }

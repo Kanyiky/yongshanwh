@@ -36,14 +36,12 @@
           <div class="hero-actions"><a class="btn btn-fill" href="bazi/">开始测算</a></div>
           <p class="hero-quiet">基础测算免费。出生资料只留在这台设备上。</p>
         </div>
-        <svg class="ink-art" viewBox="0 0 560 460" aria-hidden="true">
-          <rect width="560" height="460" fill="#E8E3D9"/>
-          <path d="M0 340 C80 300 120 250 190 270 C250 288 280 220 340 210 C410 198 450 250 560 220 L560 460 L0 460 Z" fill="#D9D1C2"/>
-          <path d="M0 380 C90 340 150 360 220 330 C300 294 360 340 430 320 C490 306 520 340 560 328 L560 460 L0 460 Z" fill="#B49A72"/>
-          <path d="M40 400 C120 370 180 390 250 368 C330 342 390 388 560 360 L560 460 L0 460 Z" fill="#292A25"/>
-          <circle cx="400" cy="96" r="36" fill="none" stroke="#8E493E" stroke-width="1.5"/>
-          <path d="M430 78 A28 28 0 1 0 430 122" fill="none" stroke="#292A25" stroke-width="1.2"/>
-        </svg>
+        <div class="visual-wrap">
+          <div class="gz" id="gz"></div>
+          <div class="visual-device">
+            <svg id="compass" class="compass" viewBox="-400 -400 800 800" aria-label="镂空罗盘"></svg>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -146,5 +144,7 @@
   </footer>
   <script src="vendor/lunar-javascript/lunar.js"></script>
   <script src="js/site/today.js"></script>
+  <script src="js/site/compass.js"></script>
+  <script src="js/site/chrome.js"></script>
 </body>
 </html>

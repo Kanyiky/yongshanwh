@@ -100,7 +100,9 @@
       + (movingTexts ? "<h3>动爻爻辞</h3>" + movingTexts : "<p>没有动爻，变卦与本卦相同。</p>")
       + (cast.ben.name !== cast.bian.name ? "<h3>变卦卦辞</h3><p>" + esc(cast.bian.guaci) + "</p>" : "")
       + "<p class=\"basis\">卦象来自 Liuyao.cast。卦辞、爻辞用站内《周易》经文，出处是" + esc(ZHOUYI_SOURCE) + "。六神按日干" + esc(stem || "未选") + "。</p>"
+      + '<p class="no-print"><button class="btn reopen" type="button">重新填写</button></p>'
       + "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
-    out.querySelector(".report-title").focus();
+    var tool = out.closest(".tool");
+    if (tool) tool.classList.add("has-result");
   });
 })();

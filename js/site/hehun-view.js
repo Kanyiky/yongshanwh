@@ -18,8 +18,8 @@
   }
 
   function list(title, lines) {
-    var body = lines.length ? lines.map(function (line) { return "<p>" + esc(line) + "</p>"; }).join("") : "<p>无</p>";
-    return "<h3>" + title + "</h3>" + body;
+    var body = lines.length ? lines.map(function (line) { return "<li>" + esc(line) + "</li>"; }).join("") : "<li>无</li>";
+    return '<div class="rel-block"><h3>' + title + "</h3><ul>" + body + "</ul></div>";
   }
 
   if (heForm && heOut) {
@@ -36,9 +36,8 @@
       var html = '<h2 class="report-title" tabindex="-1">两人合婚</h2><p>不根据生肖相同或不同判断是否适合。下面只列五行关系和干支合冲刑害。</p>';
       if (result.hourUnknownA || result.hourUnknownB) html += '<p class="warn">有一方时辰未知，时柱不参与比较。</p>';
       result.pairs.forEach(function (pair, index) {
-        html += "<h3>对照 " + (index + 1) + " " + esc(pair.label) + "</h3>";
-        html += "<p>甲方 " + esc(pair.pillarsA.join(" ")) + "</p><p>乙方 " + esc(pair.pillarsB.join(" ")) + "</p>";
-        html += "<h3>五行</h3><p>" + esc(pair.element.text) + '</p><p class="basis">依据：' + esc(pair.element.basis) + "</p>";
+        html += '<div class="pair-head"><h3>' + esc(pair.label) + "</h3><p>甲方 " + esc(pair.pillarsA.join(" ")) + "</p><p>乙方 " + esc(pair.pillarsB.join(" ")) + "</p></div>";
+        html += '<div class="rel-block"><h3>五行</h3><p>' + esc(pair.element.text) + '</p><p class="basis">依据：' + esc(pair.element.basis) + "</p></div>";
         html += list("天干合", pair.stemHe);
         html += list("天干冲", pair.stemChong);
         html += list("地支六合", pair.branchHe);
@@ -47,10 +46,12 @@
         html += list("地支刑", pair.branchXing);
         html += list("地支害", pair.branchHai);
       });
+      html += '<p class="no-print"><button class="btn reopen" type="button">重新填写</button></p>';
       html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
       html += '<div class="report-actions no-print"><button class="btn" type="button" id="copy-hehun">复制结果</button></div><p class="basis" id="copy-hehun-status"></p>';
       heOut.innerHTML = html;
-      heOut.querySelector(".report-title").focus();
+      var tool = heOut.closest(".tool");
+      if (tool) tool.classList.add("has-result");
       document.getElementById("copy-hehun").addEventListener("click", function () {
         var text = Hehun.plain(result);
         var done = function () { document.getElementById("copy-hehun-status").textContent = "已复制到剪贴板。"; };

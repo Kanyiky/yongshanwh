@@ -82,10 +82,11 @@ var BaziReport = (function () {
       }
     });
     html += '<div class="report-actions no-print"><button class="btn copy-report" type="button">复制结果</button><button class="btn print-report" type="button">打印 / 保存 PDF</button></div><p class="basis no-print copy-status"></p>';
+    html += '<p class="no-print"><button class="btn reopen" type="button">重新填写</button></p>';
     html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
     out.innerHTML = html;
-    var heading = out.querySelector(".report-title");
-    if (heading) heading.focus();
+    var tool = out.closest(".tool");
+    if (tool) tool.classList.add("has-result");
     out.querySelector(".copy-report").addEventListener("click", function () {
       var text = out.innerText;
       var done = function () { out.querySelector(".copy-status").textContent = "已复制到剪贴板。"; };
