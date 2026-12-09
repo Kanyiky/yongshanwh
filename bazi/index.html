@@ -11,7 +11,7 @@
 <body class="site">
   <header class="topbar">
     <a class="logo" href="../">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6 18c2.2-6 6.2-9 10-9s7.8 3 10 9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="16" cy="16" rx="11.5" ry="4.6" fill="none" stroke="currentColor" stroke-width="1.15" transform="rotate(-32 16 16)"/><circle cx="23.2" cy="9.4" r="1.7" fill="currentColor"/></svg>
       <span>庸善文化</span>
     </a>
     <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
@@ -39,27 +39,31 @@
     </details>
     <form id="bazi-form" class="no-print" method="post" autocomplete="off">
       <div class="form-grid">
-        <label class="field">称呼（选填）<input id="name" type="text" maxlength="24"></label>
+        <label class="field">称呼（选填）<input id="name" data-field="name" type="text" maxlength="24"></label>
         <label class="field">性别
-          <select id="gender" required>
+          <select id="gender" data-field="gender" required>
             <option value="">请选择</option>
             <option value="male">男</option>
             <option value="female">女</option>
           </select>
         </label>
         <label class="field">历法
-          <select id="cal">
+          <select id="cal" data-field="cal">
             <option value="solar">公历</option>
             <option value="lunar">农历</option>
           </select>
         </label>
-        <label class="field">年<input id="year" type="number" inputmode="numeric" min="1600" max="2100" required></label>
-        <label class="field">月<input id="month" type="number" inputmode="numeric" min="1" max="12" required></label>
-        <label class="field">日<input id="day" type="number" inputmode="numeric" min="1" max="31" required></label>
-        <label class="field">时（东八区）<input id="hour" type="number" inputmode="numeric" min="0" max="23"></label>
-        <label class="field">分<input id="minute" type="number" inputmode="numeric" min="0" max="59"></label>
+        <div class="date-row">
+          <label class="field">年<input id="year" data-field="year" type="number" inputmode="numeric" min="1600" max="2100" required></label>
+          <label class="field">月<input id="month" data-field="month" type="number" inputmode="numeric" min="1" max="12" required></label>
+          <label class="field">日<input id="day" data-field="day" type="number" inputmode="numeric" min="1" max="31" required></label>
+        </div>
+        <div class="time-row">
+          <label class="field">时（东八区）<input id="hour" data-field="hour" type="number" inputmode="numeric" min="0" max="23"></label>
+          <label class="field">分<input id="minute" data-field="minute" type="number" inputmode="numeric" min="0" max="59"></label>
+        </div>
         <label class="field">参照城市（只填东经）
-          <select id="city">
+          <select id="city" data-field="city">
             <option value="">手填东经</option>
             <option value="116.4">北京 116.4°</option>
             <option value="117.2">天津 117.2°</option>
@@ -89,13 +93,13 @@
             <option value="-123.1">温哥华 -123.1°</option>
           </select>
         </label>
-        <label class="field">东经<input id="lon" type="number" step="0.1" value="120" disabled></label>
+        <label class="field">东经<input id="lon" data-field="lon" type="number" step="0.1" value="120" disabled></label>
       </div>
       <div class="checks">
-        <label class="check"><input id="leap" type="checkbox" disabled> 农历闰月</label>
-        <label class="check"><input id="hour-unknown" type="checkbox"> 出生时辰未知</label>
-        <label class="check"><input id="sect" type="checkbox"> 23点起，日柱进一日</label>
-        <label class="check"><input id="true-sun" type="checkbox"> 用真太阳时</label>
+        <label class="check"><input id="leap" data-field="leap" type="checkbox" disabled> 农历闰月</label>
+        <label class="check"><input id="hour-unknown" data-field="hour-unknown" type="checkbox"> 出生时辰未知</label>
+        <label class="check"><input id="sect" data-field="sect" type="checkbox"> 23点起，日柱进一日</label>
+        <label class="check"><input id="true-sun" data-field="true-sun" type="checkbox"> 用真太阳时</label>
       </div>
       <div class="form-actions">
         <button class="btn btn-fill" type="submit">排盘</button>
@@ -123,6 +127,7 @@
   </footer>
   <script src="../vendor/lunar-javascript/lunar.js"></script>
   <script src="../js/xuanji/truesun.js"></script>
+  <script src="../js/site/birth-form.js"></script>
   <script src="../js/site/bazi-core.js"></script>
   <script src="../js/site/bazi-text.js"></script>
   <script src="../js/site/bazi-view.js"></script>

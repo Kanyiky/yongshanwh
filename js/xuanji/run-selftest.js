@@ -18,6 +18,8 @@ load("js/xuanji/liuyao.js");
 load("js/xuanji/liuren.js");
 load("js/site/bazi-core.js");
 load("js/site/bazi-text.js");
+load("js/site/ziwei-core.js");
+load("js/site/hehun.js");
 load("js/xuanji/selftest.js");
 var rows = runSelfTest();
 var failed = rows.filter(function (row) { return !row.ok; });

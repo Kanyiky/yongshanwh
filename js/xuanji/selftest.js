@@ -199,5 +199,40 @@ function runSelfTest() {
   var missingDay = sample({ year: 2024, month: 2, day: 31, hour: 0, minute: 0 });
   eq("拒绝不存在的公历", missingDay.ok ? "ok" : "no", "no");
 
+  var zwOne = ZiweiCore.chart({ year: 2000, month: 8, day: 16, timeIndex: 2, gender: "女" });
+  eq("紫微核心例一四柱", zwOne.ok ? zwOne.chineseDate : zwOne.error, "庚辰 甲申 丙午 庚寅");
+  eq("紫微核心例一命身宫", zwOne.soulBranch + zwOne.bodyBranch, "午戌");
+  eq("紫微核心例一木三局", zwOne.fiveElementsClass, "木三局");
+  eq("紫微核心例一命宫主星", zwOne.mingMajor, "紫微");
+  var zwTwo = ZiweiCore.chart({ year: 1984, month: 2, day: 15, timeIndex: 6, gender: "男" });
+  eq("紫微核心例二四柱", zwTwo.ok ? zwTwo.chineseDate : zwTwo.error, "甲子 丙寅 己卯 庚午");
+  eq("紫微核心例二命身宫", zwTwo.soulBranch + zwTwo.bodyBranch, "申申");
+  eq("紫微核心例二金四局", zwTwo.fiveElementsClass, "金四局");
+
+  var heA = sample({ year: 2005, month: 12, day: 23, hour: 8, minute: 37, gender: "male" });
+  var heB = sample({ year: 1981, month: 1, day: 29, hour: 23, minute: 37, gender: "female" });
+  var he = Hehun.relate(heA, heB);
+  var heText = Hehun.plain(he);
+  function hasLine(list, piece) {
+    return list.some(function (line) { return line.indexOf(piece) >= 0; }) ? "yes" : "no";
+  }
+  eq("合婚乙庚合", hasLine(he.pairs[0].stemHe, "乙庚合，合化金"), "yes");
+  eq("合婚子丑合", hasLine(he.pairs[0].branchHe, "子丑合"), "yes");
+  eq("合婚巳申合", hasLine(he.pairs[0].branchHe, "巳申合"), "yes");
+  eq("合婚申子辰三合", hasLine(he.pairs[0].sanhe, "申子辰三合水"), "yes");
+  eq("合婚巳申相刑", hasLine(he.pairs[0].branchXing, "巳申相刑"), "yes");
+  eq("合婚子未相害", hasLine(he.pairs[0].branchHai, "子未相害"), "yes");
+  eq("合婚五行火克金", he.pairs[0].element.text, "乙方日主火克甲方日主金。");
+  eq("合婚不按生肖断", heText.indexOf("不根据生肖相同或不同判断是否适合") >= 0 ? "yes" : "no", "yes");
+  eq("合婚不写适合结婚", heText.indexOf("适合结婚") >= 0 ? "yes" : "no", "no");
+
+  var qianCast = Liuyao.cast(["老阳", "老阳", "老阳", "老阳", "老阳", "老阳"], "甲");
+  eq("起卦六老阳本卦乾", qianCast.ben.name, "乾");
+  eq("起卦六老阳变卦坤", qianCast.bian.name, "坤");
+  eq("起卦乾卦辞元亨", qianCast.ben.guaci.indexOf("元亨") >= 0 ? "yes" : "no", "yes");
+  eq("起卦乾初爻潜龙", qianCast.ben.yaos[0].text.indexOf("潜龙勿用") >= 0 ? "yes" : "no", "yes");
+  eq("起卦坤卦辞牝马", qianCast.bian.guaci.indexOf("牝马") >= 0 ? "yes" : "no", "yes");
+  eq("铜钱三背仍是老阳", Liuyao.fromCoins([true, true, true]), "老阳");
+
   return out;
 }

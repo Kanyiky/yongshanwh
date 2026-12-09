@@ -1,54 +1,7 @@
-/* 八字表单与报告。出生资料只留在这一页，不写入网址。 */
-(function () {
-  var form = document.getElementById("bazi-form");
-  var out = document.getElementById("bazi-report");
-  if (!form || !out) return;
-
-  var hourBox = document.getElementById("hour-unknown");
-  var trueBox = document.getElementById("true-sun");
-  var cal = document.getElementById("cal");
-  var leap = document.getElementById("leap");
-  var city = document.getElementById("city");
-
+/* 八字报告。出生资料只留在这一页。data-bazi-mode 决定显示哪些段落。 */
+var BaziReport = (function () {
   function esc(value) {
     return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-
-  function sync() {
-    var unknown = hourBox.checked;
-    ["hour", "minute"].forEach(function (id) {
-      document.getElementById(id).disabled = unknown;
-    });
-    trueBox.disabled = unknown;
-    city.disabled = unknown;
-    document.getElementById("lon").disabled = unknown || !trueBox.checked;
-    leap.disabled = cal.value !== "lunar";
-    if (cal.value !== "lunar") leap.checked = false;
-    if (unknown) trueBox.checked = false;
-  }
-
-  city.addEventListener("change", function () {
-    if (city.value) document.getElementById("lon").value = city.value;
-  });
-  [hourBox, trueBox, cal].forEach(function (node) { node.addEventListener("change", sync); });
-  sync();
-
-  function read() {
-    return {
-      name: document.getElementById("name").value,
-      gender: document.getElementById("gender").value,
-      calendar: cal.value,
-      leap: leap.checked,
-      year: document.getElementById("year").value,
-      month: document.getElementById("month").value,
-      day: document.getElementById("day").value,
-      hour: document.getElementById("hour").value,
-      minute: document.getElementById("minute").value,
-      hourUnknown: hourBox.checked,
-      sect: document.getElementById("sect").checked ? 1 : 2,
-      trueSun: trueBox.checked,
-      longitude: document.getElementById("lon").value
-    };
   }
 
   function meters(elements) {
@@ -76,8 +29,7 @@
   }
 
   function dayun(variant) {
-    var lines = BaziText.dayunLines(variant);
-    return "<ul class=\"dayun\">" + lines.map(function (line) {
+    return "<ul class=\"dayun\">" + BaziText.dayunLines(variant).map(function (line) {
       return "<li><span>" + esc(line) + "</span></li>";
     }).join("") + "</ul>";
   }
@@ -90,16 +42,26 @@
     }).join("") + "</div>";
   }
 
-  function render(result) {
+  function wants(mode, title) {
+    if (mode === "wealth") return title === "事业" || title === "财运";
+    if (mode === "love") return title === "感情";
+    return true;
+  }
+
+  function render(result, out, mode) {
+    mode = mode || "full";
     if (!result.ok) {
       out.innerHTML = '<p class="warn">' + esc(result.error) + "</p>";
       return;
     }
-    var html = '<h2 id="report-title" tabindex="-1">八字报告</h2><div class="report-head">';
+    var title = mode === "wealth" ? "财运与事业" : mode === "love" ? "个人感情" : "八字报告";
+    var html = '<h2 class="report-title" tabindex="-1">' + title + '</h2><div class="report-head">';
     if (result.name) html += "<p>称呼：" + esc(result.name) + "</p>";
     html += "<p>性别：" + esc(result.genderLabel) + "</p><p>" + esc(result.calendarNote) + "</p>";
     if (result.trueSun.note) html += "<p>" + esc(result.trueSun.note) + "</p>";
     html += "<p>" + (result.sect === 1 ? "23点起，日柱进一日。" : "23点到24点，日柱仍算当天。") + "</p>";
+    if (mode === "wealth") html += "<p>这里只根据财星、格局、大运和流年来写。不是投资建议，也不保证财富。</p>";
+    if (mode === "love") html += "<p>个人感情只看这张盘里的配偶星：男命看财星，女命看官星。不按生肖下判断。</p>";
     result.warnings.forEach(function (warning) { html += '<p class="warn">' + esc(warning) + "</p>"; });
     html += "</div>";
     result.variants.forEach(function (variant, index) {
@@ -109,28 +71,28 @@
       html += "<p>" + esc(variant.lunarText) + "</p><p class=\"basis\">" + esc(variant.jieNote) + "</p>";
       html += "<h3>四柱命盘</h3>" + pillars(variant);
       BaziText.describe(result, variant).forEach(function (section) {
+        if (!wants(mode, section.title)) return;
         html += "<section><h3>" + esc(section.title) + "</h3>";
         if (section.title === "五行分布") html += meters(variant.elements);
         html += paragraphs(section) + "</section>";
       });
-      html += "<section><h3>大运</h3>" + dayun(variant) + "</section>";
-      html += "<section><h3>流年</h3><p class=\"basis\">" + esc(BaziText.flowLines(variant, result.hourUnknown)[0]) + "</p>" + flows(variant, result.hourUnknown) + "</section>";
-    });
-    html += '<div class="report-actions no-print"><button class="btn" type="button" id="copy-report">复制结果</button><button class="btn" type="button" id="print-report">打印 / 保存 PDF</button></div><p class="basis no-print" id="copy-status"></p>';
-    html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
-    out.innerHTML = html;
-    document.getElementById("report-title").focus();
-    document.getElementById("copy-report").addEventListener("click", function () {
-      var text = BaziText.plain(result);
-      var done = function () { document.getElementById("copy-status").textContent = "已复制到剪贴板。"; };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
-      } else {
-        fallbackCopy(text);
-        done();
+      if (mode !== "love") {
+        html += "<section><h3>大运</h3>" + dayun(variant) + "</section>";
+        html += "<section><h3>流年</h3><p class=\"basis\">" + esc(BaziText.flowLines(variant, result.hourUnknown)[0]) + "</p>" + flows(variant, result.hourUnknown) + "</section>";
       }
     });
-    document.getElementById("print-report").addEventListener("click", function () { window.print(); });
+    html += '<div class="report-actions no-print"><button class="btn copy-report" type="button">复制结果</button><button class="btn print-report" type="button">打印 / 保存 PDF</button></div><p class="basis no-print copy-status"></p>';
+    html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
+    out.innerHTML = html;
+    var heading = out.querySelector(".report-title");
+    if (heading) heading.focus();
+    out.querySelector(".copy-report").addEventListener("click", function () {
+      var text = out.innerText;
+      var done = function () { out.querySelector(".copy-status").textContent = "已复制到剪贴板。"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      else { fallbackCopy(text); done(); }
+    });
+    out.querySelector(".print-report").addEventListener("click", function () { window.print(); });
   }
 
   function fallbackCopy(text) {
@@ -142,32 +104,48 @@
     area.remove();
   }
 
+  return { render: render };
+})();
+
+(function () {
+  var form = document.getElementById("bazi-form");
+  var out = document.getElementById("bazi-report");
+  if (!form || !out || !form.querySelector("[data-field]")) return;
+  var mode = document.body.getAttribute("data-bazi-mode") || "full";
+  BirthForm.bind(form);
+
+  function paint() {
+    BaziReport.render(BaziCore.chart(BirthForm.read(form)), out, mode);
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    render(BaziCore.chart(read()));
+    paint();
   });
 
   function apply(data) {
-    document.getElementById("name").value = "";
-    document.getElementById("gender").value = data.gender;
-    cal.value = "solar";
-    leap.checked = false;
-    document.getElementById("year").value = data.year;
-    document.getElementById("month").value = data.month;
-    document.getElementById("day").value = data.day;
-    document.getElementById("hour").value = data.hour;
-    document.getElementById("minute").value = data.minute;
-    hourBox.checked = false;
-    document.getElementById("sect").checked = false;
-    trueBox.checked = false;
-    sync();
-    render(BaziCore.chart(read()));
+    form.querySelector('[data-field="name"]').value = "";
+    form.querySelector('[data-field="gender"]').value = data.gender;
+    form.querySelector('[data-field="cal"]').value = "solar";
+    form.querySelector('[data-field="leap"]').checked = false;
+    form.querySelector('[data-field="year"]').value = data.year;
+    form.querySelector('[data-field="month"]').value = data.month;
+    form.querySelector('[data-field="day"]').value = data.day;
+    form.querySelector('[data-field="hour"]').value = data.hour;
+    form.querySelector('[data-field="minute"]').value = data.minute;
+    form.querySelector('[data-field="hour-unknown"]').checked = false;
+    form.querySelector('[data-field="sect"]').checked = false;
+    form.querySelector('[data-field="true-sun"]').checked = false;
+    BirthForm.sync(form);
+    paint();
   }
 
-  document.getElementById("sample-1").addEventListener("click", function () {
+  var sample1 = document.getElementById("sample-1");
+  var sample2 = document.getElementById("sample-2");
+  if (sample1) sample1.addEventListener("click", function () {
     apply({ gender: "male", year: 2005, month: 12, day: 23, hour: 8, minute: 37 });
   });
-  document.getElementById("sample-2").addEventListener("click", function () {
+  if (sample2) sample2.addEventListener("click", function () {
     apply({ gender: "female", year: 1981, month: 1, day: 29, hour: 23, minute: 37 });
   });
 })();

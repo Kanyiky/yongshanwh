@@ -11,7 +11,7 @@
 <body class="site">
   <header class="topbar">
     <a class="logo" href="./">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M6 18c2.2-6 6.2-9 10-9s7.8 3 10 9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="16" cy="16" rx="11.5" ry="4.6" fill="none" stroke="currentColor" stroke-width="1.15" transform="rotate(-32 16 16)"/><circle cx="23.2" cy="9.4" r="1.7" fill="currentColor"/></svg>
       <span>庸善文化</span>
     </a>
     <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
@@ -33,14 +33,24 @@
         <div>
           <p class="eyebrow">庸善文化</p>
           <h1><span>探五術之理</span><span>溯萬法之源</span></h1>
-          <p class="hero-lead">以传统术数为基础，探索命理格局与人生趋势。</p>
+          <p class="hero-lead"><span>以传统术数为基础，</span><span>探索命理格局与人生趋势。</span></p>
           <div class="hero-actions"><a class="btn btn-fill" href="bazi/">立即测算</a></div>
+          <p class="hero-quiet">基础测算免费。出生资料只留在这台设备上。</p>
         </div>
-        <ul class="hero-facts">
-          <li><b>免费</b><span>基础测算不注册，也不付费解锁。</span></li>
-          <li><b>当场计算</b><span>排盘在这台浏览器里完成，出生资料不进网址。</span></li>
-          <li><b>可复核</b><span>干支来自历法库。解释只查固定短句。</span></li>
-        </ul>
+        <div class="hero-figure" aria-hidden="true">
+          <svg class="star-mark" viewBox="0 0 360 360">
+            <circle cx="180" cy="180" r="148" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <ellipse cx="180" cy="180" rx="148" ry="54" fill="none" stroke="currentColor" stroke-width="1.1" transform="rotate(-28 180 180)"/>
+            <ellipse cx="180" cy="180" rx="148" ry="96" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(36 180 180)"/>
+            <ellipse cx="180" cy="180" rx="46" ry="148" fill="none" stroke="currentColor" stroke-width="0.9"/>
+            <circle cx="180" cy="180" r="5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="180" cy="32" r="2.4" fill="currentColor"/>
+            <circle cx="292" cy="118" r="1.8" fill="currentColor"/>
+            <circle cx="78" cy="214" r="1.8" fill="currentColor"/>
+            <circle cx="214" cy="262" r="2.2" fill="currentColor"/>
+            <circle cx="132" cy="96" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -49,12 +59,12 @@
         <p class="eyebrow">测算</p>
         <h2>热门测算</h2>
         <div class="hot-list">
-          <a href="bazi/"><span class="hot-name">八字命理</span><span class="hot-note">四柱、五行、十神、大运、流年。本轮可以排完整报告。</span></a>
-          <a href="ziwei/"><span class="hot-name">紫微斗数</span><span class="hot-note">排盘在五术玄机，用站内 iztro，不在这里另做一盘。</span></a>
-          <a href="yinyuan/"><span class="hot-name">姻缘桃花</span><span class="hot-note">不单独起盘。感情段写在八字报告里。</span></a>
-          <a href="caiyun/"><span class="hot-name">财运事业</span><span class="hot-note">不单独起盘。事业和财运写在八字报告里。</span></a>
-          <a href="zhouyi/"><span class="hot-name">周易占卜</span><span class="hot-note">起卦沿用五术玄机的六爻，本页不另编卦。</span></a>
-          <a href="zonghe/"><span class="hot-name">综合命理</span><span class="hot-note">尚未开放。不把几套算法拼成一份总论。</span></a>
+          <a href="bazi/"><span class="hot-name">八字命理</span><span class="hot-note">看四柱、五行、十神，以及大运和流年。</span><span class="hot-go">进入排盘</span></a>
+          <a href="ziwei/"><span class="hot-name">紫微斗数</span><span class="hot-note">按出生时辰看十二宫、主星和四化。</span><span class="hot-go">进入排盘</span></a>
+          <a href="yinyuan/"><span class="hot-name">姻缘桃花</span><span class="hot-note">看个人感情，也可以做两人的八字合婚。</span><span class="hot-go">进入分析</span></a>
+          <a href="caiyun/"><span class="hot-name">财运事业</span><span class="hot-note">看财星、事业格局，以及大运和流年。</span><span class="hot-go">进入分析</span></a>
+          <a href="zhouyi/"><span class="hot-name">周易占卜</span><span class="hot-note">写下要问的事，用手填或铜钱记下卦象。</span><span class="hot-go">进入起卦</span></a>
+          <a href="zonghe/"><span class="hot-name">综合命理</span><span class="hot-note">几套方法还不能合成一份结论，这里先不写总论。</span><span class="hot-go">查看说明</span></a>
         </div>
       </div>
     </section>
@@ -63,11 +73,13 @@
       <div class="wrap">
         <p class="eyebrow">服务</p>
         <h2>特色服务</h2>
-        <ol class="services">
-          <li><span>01</span><h3>当场计算</h3><p>八字用 lunar-javascript，紫微用 iztro，六爻用站内规则。没有另一台服务器重算。</p></li>
-          <li><span>02</span><h3>时辰未知就空着</h3><p>不确定出生时辰时，时柱留空，不用正午或子时冒充已知。</p></li>
-          <li><span>03</span><h3>句子对得上盘</h3><p>性格、事业、财运、感情都查固定短句，旁边写明依据的干支或十神。</p></li>
-        </ol>
+        <div class="services">
+          <a href="bazi/"><span>01</span><h3>在线八字排盘</h3><p>填写出生时间，排出四柱、五行和十神。</p></a>
+          <a href="ziwei/"><span>02</span><h3>紫微命盘解析</h3><p>按出生时辰排十二宫，并对照主星所在的宫。</p></a>
+          <a href="yinyuan/"><span>03</span><h3>姻缘桃花分析</h3><p>个人看配偶星。两人则比较五行和干支关系。</p></a>
+          <a href="bazi/"><span>04</span><h3>大运流年分析</h3><p>八字报告列出每步大运，以及此后十年的流年干支。</p></a>
+          <a href="bazi/"><span>05</span><h3>五行命理分析</h3><p>八字报告给出五行计权。生克原理写在易理明辨。</p></a>
+        </div>
       </div>
     </section>
 
