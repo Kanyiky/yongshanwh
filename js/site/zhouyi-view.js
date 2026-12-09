@@ -62,6 +62,7 @@
     document.getElementById("method").value = "manual";
     syncMethod();
     for (var i = 0; i < 6; i++) document.getElementById("line-" + i).value = "老阳";
+    form.dataset.confirmed = "1";
     form.requestSubmit();
   });
 

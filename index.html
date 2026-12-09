@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>庸善文化 · 探五术之理，溯万法之源</title>
-  <meta name="description" content="以传统术数为基础，探索命理格局与人生趋势。八字在浏览器里排盘，不注册，不把出生资料放进网址。" />
-  <link rel="stylesheet" href="css/fonts.css" />
+  <title>庸善文化 · 知命而行，观势而为</title>
+  <meta name="description" content="以东方传统术数为基础，探索命理格局、人生关系与岁运变化。八字、紫微、合婚与周易在浏览器里计算。" />
   <link rel="stylesheet" href="css/site.css" />
 </head>
 <body class="site">
   <header class="topbar">
     <a class="logo" href="./">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="16" cy="16" rx="11.5" ry="4.6" fill="none" stroke="currentColor" stroke-width="1.15" transform="rotate(-32 16 16)"/><circle cx="23.2" cy="9.4" r="1.7" fill="currentColor"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M9 22.5 16 11l7 11.5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16.5" r="1.3" fill="currentColor"/></svg>
       <span>庸善文化</span>
     </a>
     <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
@@ -32,53 +31,66 @@
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">庸善文化</p>
-          <h1><span>探五術之理</span><span>溯萬法之源</span></h1>
-          <p class="hero-lead"><span>以传统术数为基础，</span><span>探索命理格局与人生趋势。</span></p>
-          <div class="hero-actions"><a class="btn btn-fill" href="bazi/">立即测算</a></div>
+          <h1><span>知命而行，</span><span>观势而为。</span></h1>
+          <p class="hero-lead"><span>以东方传统术数为基础，</span><span>探索命理格局、人生关系与岁运变化。</span></p>
+          <div class="hero-actions"><a class="btn btn-fill" href="bazi/">开始测算</a></div>
           <p class="hero-quiet">基础测算免费。出生资料只留在这台设备上。</p>
         </div>
-        <div class="hero-figure" aria-hidden="true">
-          <svg class="star-mark" viewBox="0 0 360 360">
-            <circle cx="180" cy="180" r="148" fill="none" stroke="currentColor" stroke-width="1.2"/>
-            <ellipse cx="180" cy="180" rx="148" ry="54" fill="none" stroke="currentColor" stroke-width="1.1" transform="rotate(-28 180 180)"/>
-            <ellipse cx="180" cy="180" rx="148" ry="96" fill="none" stroke="currentColor" stroke-width="1" transform="rotate(36 180 180)"/>
-            <ellipse cx="180" cy="180" rx="46" ry="148" fill="none" stroke="currentColor" stroke-width="0.9"/>
-            <circle cx="180" cy="180" r="5" fill="none" stroke="currentColor" stroke-width="1.2"/>
-            <circle cx="180" cy="32" r="2.4" fill="currentColor"/>
-            <circle cx="292" cy="118" r="1.8" fill="currentColor"/>
-            <circle cx="78" cy="214" r="1.8" fill="currentColor"/>
-            <circle cx="214" cy="262" r="2.2" fill="currentColor"/>
-            <circle cx="132" cy="96" r="1.5" fill="currentColor"/>
-          </svg>
-        </div>
+        <svg class="ink-art" viewBox="0 0 560 460" aria-hidden="true">
+          <rect width="560" height="460" fill="#E8E3D9"/>
+          <path d="M0 340 C80 300 120 250 190 270 C250 288 280 220 340 210 C410 198 450 250 560 220 L560 460 L0 460 Z" fill="#D9D1C2"/>
+          <path d="M0 380 C90 340 150 360 220 330 C300 294 360 340 430 320 C490 306 520 340 560 328 L560 460 L0 460 Z" fill="#B49A72"/>
+          <path d="M40 400 C120 370 180 390 250 368 C330 342 390 388 560 360 L560 460 L0 460 Z" fill="#292A25"/>
+          <circle cx="400" cy="96" r="36" fill="none" stroke="#8E493E" stroke-width="1.5"/>
+          <path d="M430 78 A28 28 0 1 0 430 122" fill="none" stroke="#292A25" stroke-width="1.2"/>
+        </svg>
       </div>
     </section>
 
-    <section class="section" id="hot">
+    <section class="section" id="gates">
       <div class="wrap">
         <p class="eyebrow">测算</p>
-        <h2>热门测算</h2>
-        <div class="hot-list">
-          <a href="bazi/"><span class="hot-name">八字命理</span><span class="hot-note">看四柱、五行、十神，以及大运和流年。</span><span class="hot-go">进入排盘</span></a>
-          <a href="ziwei/"><span class="hot-name">紫微斗数</span><span class="hot-note">按出生时辰看十二宫、主星和四化。</span><span class="hot-go">进入排盘</span></a>
-          <a href="yinyuan/"><span class="hot-name">姻缘桃花</span><span class="hot-note">看个人感情，也可以做两人的八字合婚。</span><span class="hot-go">进入分析</span></a>
-          <a href="caiyun/"><span class="hot-name">财运事业</span><span class="hot-note">看财星、事业格局，以及大运和流年。</span><span class="hot-go">进入分析</span></a>
-          <a href="zhouyi/"><span class="hot-name">周易占卜</span><span class="hot-note">写下要问的事，用手填或铜钱记下卦象。</span><span class="hot-go">进入起卦</span></a>
-          <a href="zonghe/"><span class="hot-name">综合命理</span><span class="hot-note">几套方法还不能合成一份结论，这里先不写总论。</span><span class="hot-go">查看说明</span></a>
+        <h2>六个入口</h2>
+        <div class="gate">
+          <a class="gate-main" href="bazi/">
+            <div>
+              <p class="gate-kicker">01 · 重点</p>
+              <h3>八字命理</h3>
+              <p>从出生时间排出四柱、五行、十神、大运和流年。</p>
+            </div>
+            <span class="gate-go">开始测算</span>
+          </a>
+          <a class="gate-side" href="ziwei/">
+            <div>
+              <p class="gate-kicker">02 · 重点</p>
+              <h3>紫微斗数</h3>
+              <p>按出生时辰看十二宫、主星和四化。</p>
+            </div>
+            <span class="gate-go">进入命盘</span>
+          </a>
+          <div class="gate-minor">
+            <a href="yinyuan/"><p class="gate-kicker">03</p><h3>姻缘桃花</h3><p>个人感情，或两人合婚。</p><span class="gate-go">进入</span></a>
+            <a href="caiyun/"><p class="gate-kicker">04</p><h3>财运事业</h3><p>财星、格局与岁运。</p><span class="gate-go">进入</span></a>
+            <a href="zhouyi/"><p class="gate-kicker">05</p><h3>周易占卜</h3><p>手填或记下铜钱起卦。</p><span class="gate-go">进入</span></a>
+            <a href="zonghe/"><p class="gate-kicker">06</p><h3>综合命理</h3><p>尚未合成一份总论。</p><span class="gate-go">查看</span></a>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="wrap">
-        <p class="eyebrow">服务</p>
-        <h2>特色服务</h2>
-        <div class="services">
-          <a href="bazi/"><span>01</span><h3>在线八字排盘</h3><p>填写出生时间，排出四柱、五行和十神。</p></a>
-          <a href="ziwei/"><span>02</span><h3>紫微命盘解析</h3><p>按出生时辰排十二宫，并对照主星所在的宫。</p></a>
-          <a href="yinyuan/"><span>03</span><h3>姻缘桃花分析</h3><p>个人看配偶星。两人则比较五行和干支关系。</p></a>
-          <a href="bazi/"><span>04</span><h3>大运流年分析</h3><p>八字报告列出每步大运，以及此后十年的流年干支。</p></a>
-          <a href="bazi/"><span>05</span><h3>五行命理分析</h3><p>八字报告给出五行计权。生克原理写在易理明辨。</p></a>
+      <div class="wrap system-grid">
+        <div>
+          <p class="eyebrow">体系</p>
+          <h2>东方命理</h2>
+          <p class="hint">这些页面讲规则本身，不代替排盘。</p>
+        </div>
+        <div class="system-list">
+          <a href="yili/wuxing/"><span>01</span><b>阴阳五行</b><small>生克与旺相</small></a>
+          <a href="yili/ganzhi/"><span>02</span><b>天干地支</b><small>十干十二支</small></a>
+          <a href="bazi/"><span>03</span><b>八字</b><small>四柱与岁运</small></a>
+          <a href="ziwei/"><span>04</span><b>紫微</b><small>十二宫</small></a>
+          <a href="yili/gua/"><span>05</span><b>周易</b><small>六十四卦经文</small></a>
         </div>
       </div>
     </section>
@@ -86,23 +98,21 @@
     <section class="section">
       <div class="wrap">
         <p class="eyebrow">历法</p>
-        <h2>今日历法</h2>
-        <div class="panel" id="today">
-          <p>正在用浏览器计算今日的公历、农历和干支。</p>
-        </div>
-        <noscript><p class="note">需要运行站内的历法库才能显示今日干支。这里不会改放一段写好的运势。</p></noscript>
+        <h2>今日</h2>
+        <div id="today"><p>正在计算今日历法。</p></div>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
         <p class="eyebrow">阅读</p>
-        <h2>传统命理知识</h2>
-        <div class="knowledge">
-          <a href="yili/gua/"><span>六十四卦</span><small>卦画、经文、错综互变</small></a>
-          <a href="yili/wuxing/"><span>五行</span><small>生克、对应、旺相休囚死</small></a>
-          <a href="yili/ganzhi/"><span>天干地支</span><small>十干、十二支、六十甲子</small></a>
-          <a href="yili/dianji/"><span>典籍进阶</span><small>入门到深入，题目可在站内核对</small></a>
+        <h2>命理知识</h2>
+        <div class="mag-list">
+          <a href="yili/gua/"><em>壹</em><span><strong>六十四卦</strong><small>卦画、经文、错综互变</small></span></a>
+          <a href="yili/wuxing/"><em>贰</em><span><strong>五行</strong><small>生克、对应、旺相休囚死</small></span></a>
+          <a href="yili/ganzhi/"><em>叁</em><span><strong>天干地支</strong><small>六十甲子</small></span></a>
+          <a href="yili/dianji/"><em>肆</em><span><strong>典籍进阶</strong><small>入门到深入，题目可在站内核对</small></span></a>
+          <a href="collection/"><em>伍</em><span><strong>五术典藏</strong><small>263 条资源，供查阅</small></span></a>
         </div>
       </div>
     </section>
@@ -111,8 +121,8 @@
       <div class="wrap brand-copy">
         <p class="eyebrow">关于</p>
         <h2>庸善文化</h2>
-        <p>庸善文化整理传统术数里可以阅读的材料，和可以复核的计算。基础测算免费，不要求注册，也不用聊天代替排盘。</p>
-        <p>五术典藏、易理明辨、五术玄机仍保留原来的网址。新的测算从八字开始。</p>
+        <p>庸善文化把传统术数分成可以阅读的材料，和可以复核的计算。基础测算免费，不要求注册。</p>
+        <p>五术典藏、易理明辨、五术玄机仍保留原来的网址。</p>
       </div>
     </section>
   </main>
@@ -121,7 +131,7 @@
     <div class="wrap foot-grid">
       <div>
         <h2>庸善文化</h2>
-        <p>探五术之理，溯万法之源。</p>
+        <p>知命而行，观势而为。</p>
         <p>联系方式：待补充</p>
       </div>
       <div>

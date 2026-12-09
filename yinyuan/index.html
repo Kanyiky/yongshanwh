@@ -10,7 +10,7 @@
 </head>
 <body class="site">
   <header class="topbar">
-    <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="16" cy="16" rx="11.5" ry="4.6" fill="none" stroke="currentColor" stroke-width="1.15" transform="rotate(-32 16 16)"/><circle cx="23.2" cy="9.4" r="1.7" fill="currentColor"/></svg><span>庸善文化</span></a>
+    <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M9 22.5 16 11l7 11.5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16.5" r="1.3" fill="currentColor"/></svg><span>庸善文化</span></a>
     <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
     <label class="menu-btn" for="nav-toggle"><span></span><span></span><span class="sr">菜单</span></label>
     <nav class="menu"><a href="../">首页</a><a href="../bazi/">八字命理</a><a href="../ziwei/">紫微斗数</a><a class="is-current" href="../yinyuan/">姻缘桃花</a><a href="../caiyun/">财运事业</a><a href="../zhouyi/">周易占卜</a><a href="../zhishi/">命理知识</a></nav>
@@ -20,8 +20,8 @@
     <h1>个人感情与两人合婚</h1>
     <p class="hint">个人感情只看一张八字里的配偶星。两人合婚比较双方的五行，以及天干地支的合、冲、刑、害。不因为生肖相同或不同就判断适合与否。</p>
     <h2>个人感情</h2>
-    <form id="love-form" class="birth-form no-print" method="post" autocomplete="off">
-      <div class="form-grid">
+    <form id="love-form" class="birth-form no-print" data-wizard method="post" autocomplete="off">
+      <div class="form-grid" data-step="1">
           <label class="field">称呼（选填）<input data-field="name" type="text" maxlength="24"></label>
           <label class="field">性别<select data-field="gender" required><option value="">请选择</option><option value="male">男</option><option value="female">女</option></select></label>
           <label class="field">历法<select data-field="cal"><option value="solar">公历</option><option value="lunar">农历</option></select></label>
@@ -58,12 +58,12 @@
           <label class="check"><input data-field="sect" type="checkbox"> 23点起，日柱进一日</label>
           <label class="check"><input data-field="true-sun" type="checkbox"> 用真太阳时</label>
         </div>
-      <div class="form-actions"><button class="btn btn-fill" type="submit">看感情</button></div>
+      <div class="form-actions"></div>
     </form>
     <div id="love-report" class="report"></div>
     <h2>两人合婚</h2>
-    <form id="hehun-form" class="no-print" method="post" autocomplete="off">
-      <div class="birth-form person-block" id="person-a">
+    <form id="hehun-form" class="no-print" data-wizard method="post" autocomplete="off">
+      <div class="birth-form person-block" id="person-a" data-step="1">
         <h3>甲方</h3>
         <div class="form-grid">
           <label class="field">称呼（选填）<input data-field="name" type="text" maxlength="24"></label>
@@ -103,7 +103,7 @@
           <label class="check"><input data-field="true-sun" type="checkbox"> 用真太阳时</label>
         </div>
       </div>
-      <div class="birth-form person-block" id="person-b">
+      <div class="birth-form person-block" id="person-b" data-step="2">
         <h3>乙方</h3>
         <div class="form-grid">
           <label class="field">称呼（选填）<input data-field="name" type="text" maxlength="24"></label>
@@ -144,7 +144,6 @@
         </div>
       </div>
       <div class="form-actions">
-        <button class="btn btn-fill" type="submit">看合婚</button>
         <button class="btn" type="button" id="hehun-sample">用例：2005 男与 1981 女</button>
       </div>
     </form>
@@ -162,6 +161,7 @@
   <script src="../js/site/birth-form.js"></script>
   <script src="../js/site/bazi-core.js"></script>
   <script src="../js/site/bazi-text.js"></script>
+  <script src="../js/site/flow.js"></script>
   <script src="../js/site/bazi-view.js"></script>
   <script src="../js/site/hehun.js"></script>
   <script src="../js/site/hehun-view.js"></script>

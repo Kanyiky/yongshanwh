@@ -63,7 +63,9 @@
     if (sample) sample.addEventListener("click", function () {
       fill(heForm.querySelector("#person-a"), { gender: "male", year: 2005, month: 12, day: 23, hour: 8, minute: 37 });
       fill(heForm.querySelector("#person-b"), { gender: "female", year: 1981, month: 1, day: 29, hour: 23, minute: 37 });
-      heForm.requestSubmit ? heForm.requestSubmit() : heForm.dispatchEvent(new Event("submit", { cancelable: true }));
+      heForm.dataset.confirmed = "1";
+      if (heForm.requestSubmit) heForm.requestSubmit();
+      else heForm.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
     });
   }
 

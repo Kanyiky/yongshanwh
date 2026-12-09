@@ -31,16 +31,7 @@
     var animal = { "子": "鼠", "丑": "牛", "寅": "虎", "卯": "兔", "辰": "龙", "巳": "蛇", "午": "马", "未": "羊", "申": "猴", "酉": "鸡", "戌": "狗", "亥": "猪" };
     var prev = lunar.getPrevJie();
     var next = lunar.getNextJie();
-    root.innerHTML = ""
-      + row("公历", esc(bag.year + "-" + bag.month + "-" + bag.day + " " + bag.hour + ":" + bag.minute) + " 星期" + esc(solar.getWeekInChinese()))
-      + row("农历", esc(lunar.toString()))
-      + row("干支", esc(ec.getYear() + " " + ec.getMonth() + " " + ec.getDay() + " " + ec.getTime()))
-      + row("年支", esc(ec.getYearZhi() + "，生肖" + animal[ec.getYearZhi()] + "。只标干支，不写运势。"))
-      + row("上一节", esc(prev.getName() + " " + prev.getSolar().toYmdHms()))
-      + row("下一节", esc(next.getName() + " " + next.getSolar().toYmdHms()))
-      + row("黄历宜", esc(lunar.getDayYi().join("、")))
-      + row("黄历忌", esc(lunar.getDayJi().join("、")))
-      + '<p class="note">以上按东八区此刻，由 lunar-javascript 算出。黄历宜忌是库里的通书条目。生肖日运没有固定、可复核的规则，这里不写。</p>';
+    root.innerHTML = '<div class="today-board"><div><p class="today-date">' + esc(bag.year + "年" + bag.month + "月" + bag.day + "日") + '</p><p class="today-meta">星期' + esc(solar.getWeekInChinese()) + " · " + esc(bag.hour + ":" + bag.minute) + " 东八区</p><p class=\"today-meta\">" + esc(lunar.toString()) + "</p><p class=\"today-meta num\">" + esc(ec.getYear() + "  " + ec.getMonth() + "  " + ec.getDay() + "  " + ec.getTime()) + "</p></div><div class=\"today-side\"><p>" + esc(prev.getName()) + " " + esc(prev.getSolar().toYmd()) + " → " + esc(next.getName()) + " " + esc(next.getSolar().toYmd()) + "</p><p>宜 " + esc(lunar.getDayYi().join("、")) + "</p><p>忌 " + esc(lunar.getDayJi().join("、")) + "</p><p>年支" + esc(ec.getYearZhi()) + "，生肖" + esc(animal[ec.getYearZhi()]) + "。只标干支。黄历宜忌是通书条目，不是个人运势。</p></div></div>";
   } catch (error) {
     root.innerHTML = "<p>当日历法没有算出来：" + esc(error.message) + "</p>";
   }

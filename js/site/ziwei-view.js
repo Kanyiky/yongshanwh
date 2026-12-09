@@ -25,10 +25,26 @@
       return '<article class="zw-cell" style="grid-column:' + palace.column + ";grid-row:" + palace.row + '"><p class="zw-name">' + esc(palace.name) + (palace.body ? " · 身宫" : "") + "</p><p>" + esc(palace.stem + palace.branch) + "</p><p class=\"zw-star\">" + esc(starLine(palace.major) || "无主星") + "</p><p class=\"zw-minor\">" + esc(starLine(palace.minor)) + "</p><p class=\"zw-minor\">" + (palace.decadal ? "大限 " + palace.decadal.start + "–" + palace.decadal.end + " " + esc(palace.decadal.ganZhi) : "") + "</p></article>";
     }).join("");
     var center = '<div class="zw-cell zw-center"><p>' + esc(chart.fiveElementsClass) + "</p><p>命主 " + esc(chart.soul) + "</p><p>身主 " + esc(chart.body) + "</p><p>命宫" + esc(chart.soulBranch) + " · 身宫" + esc(chart.bodyBranch) + "</p></div>";
+    var ordered = chart.palaces.slice().sort(function (a, b) { return a.row - b.row || a.column - b.column; });
+    var reading = '<div class="zw-read">' + ordered.map(function (palace) {
+      return '<article class="zw-card"><h3>' + esc(palace.name) + (palace.body ? " · 身宫" : "") + " · " + esc(palace.stem + palace.branch) + "</h3><p>" + esc(starLine(palace.major) || "无主星") + '</p><p class="basis">' + esc(starLine(palace.minor)) + (palace.decadal ? " · 大限 " + palace.decadal.start + "–" + palace.decadal.end + " " + palace.decadal.ganZhi : "") + "</p></article>";
+    }).join("") + "</div>";
+    var map = "";
+    for (var row = 1; row <= 4; row++) {
+      for (var col = 1; col <= 4; col++) {
+        if (row === 2 && col === 2) {
+          map += '<i class="is-mid" style="grid-column:2 / span 2;grid-row:2 / span 2">' + esc(chart.fiveElementsClass) + "</i>";
+        }
+        if ((row === 2 || row === 3) && (col === 2 || col === 3)) continue;
+        var found = null;
+        chart.palaces.forEach(function (palace) { if (palace.column === col && palace.row === row) found = palace; });
+        map += '<i style="grid-column:' + col + ";grid-row:" + row + '">' + esc(found ? found.name : "") + "</i>";
+      }
+    }
     var notes = ZiweiText.notes(chart).map(function (note) {
       return "<p>" + esc(note.text) + '</p><p class="basis">依据：' + esc(note.basis) + "</p>";
     }).join("");
-    out.innerHTML = '<h2 class="report-title" tabindex="-1">紫微命盘</h2><p>' + esc(chart.gender) + " · 公历 " + esc(chart.solar) + " · 农历 " + esc(chart.lunar) + "</p><p>" + esc(chart.time) + " " + esc(chart.timeRange) + " · " + esc(chart.chineseDate) + "</p><p class=\"basis\">这张盘按 iztro 的默认规则排出，时辰用十二时辰。不另称流派。</p><div class=\"zw-board\">" + cells + center + '</div><section><h3>宫位与主星</h3>' + notes + "</section><p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
+    out.innerHTML = '<h2 class="report-title" tabindex="-1">紫微命盘</h2><p>' + esc(chart.gender) + " · 公历 " + esc(chart.solar) + " · 农历 " + esc(chart.lunar) + "</p><p>" + esc(chart.time) + " " + esc(chart.timeRange) + " · " + esc(chart.chineseDate) + "</p><p class=\"basis\">这张盘按 iztro 的默认规则排出，时辰用十二时辰。不另称流派。</p><div class=\"zw-board\">" + cells + center + '</div><div class="zw-map">' + map + "</div>" + reading + '<section><h3>宫位与主星</h3>' + notes + "</section><p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
     out.querySelector(".report-title").focus();
   }
 
