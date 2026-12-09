@@ -13,6 +13,8 @@ var BirthForm = (function () {
     trueBox.disabled = unknown;
     city.disabled = unknown;
     field(root, "lon").disabled = unknown || !trueBox.checked;
+    var place = root.querySelector("[data-place]");
+    if (place) place.hidden = unknown || !trueBox.checked;
     var leap = field(root, "leap");
     leap.disabled = field(root, "cal").value !== "lunar";
     if (field(root, "cal").value !== "lunar") leap.checked = false;
@@ -30,8 +32,14 @@ var BirthForm = (function () {
   }
 
   function read(root) {
+    var name = field(root, "name");
+    var place = root.querySelector("[data-place]");
+    if (place) {
+      var usePlace = field(root, "true-sun").checked && !field(root, "hour-unknown").checked;
+      place.hidden = !usePlace;
+    }
     return {
-      name: field(root, "name").value,
+      name: name ? name.value : "",
       gender: field(root, "gender").value,
       calendar: field(root, "cal").value,
       leap: field(root, "leap").checked,

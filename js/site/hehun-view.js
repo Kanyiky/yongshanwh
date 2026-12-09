@@ -1,5 +1,21 @@
 /* 个人感情用一张八字的配偶星。合婚比较两张已经排出的盘。 */
 (function () {
+  var modeOne = document.getElementById("mode-one");
+  var modeTwo = document.getElementById("mode-two");
+  var heBlock = document.getElementById("hehun-block");
+  if (modeOne && modeTwo && heBlock) {
+    modeOne.addEventListener("click", function () {
+      modeOne.classList.add("is-on");
+      modeTwo.classList.remove("is-on");
+      heBlock.hidden = true;
+    });
+    modeTwo.addEventListener("click", function () {
+      modeTwo.classList.add("is-on");
+      modeOne.classList.remove("is-on");
+      heBlock.hidden = false;
+    });
+  }
+
   var loveForm = document.getElementById("love-form");
   var loveOut = document.getElementById("love-report");
   var heForm = document.getElementById("hehun-form");
@@ -13,7 +29,10 @@
     BirthForm.bind(loveForm);
     loveForm.addEventListener("submit", function (event) {
       event.preventDefault();
-      BaziReport.render(BaziCore.chart(BirthForm.read(loveForm)), loveOut, "love");
+      var input = BirthForm.read(loveForm);
+      var result = BaziCore.chart(input);
+      if (result.ok && window.BirthStore) BirthStore.save(input);
+      BaziReport.render(result, loveOut, "love");
     });
   }
 

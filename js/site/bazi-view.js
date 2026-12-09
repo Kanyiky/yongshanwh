@@ -116,7 +116,10 @@ var BaziReport = (function () {
   BirthForm.bind(form);
 
   function paint() {
-    BaziReport.render(BaziCore.chart(BirthForm.read(form)), out, mode);
+    var input = BirthForm.read(form);
+    var result = BaziCore.chart(input);
+    if (result.ok && window.BirthStore) BirthStore.save(input);
+    BaziReport.render(result, out, mode);
   }
 
   form.addEventListener("submit", function (event) {
@@ -125,7 +128,8 @@ var BaziReport = (function () {
   });
 
   function apply(data) {
-    form.querySelector('[data-field="name"]').value = "";
+    var nameField = form.querySelector('[data-field="name"]');
+    if (nameField) nameField.value = "";
     form.querySelector('[data-field="gender"]').value = data.gender;
     form.querySelector('[data-field="cal"]').value = "solar";
     form.querySelector('[data-field="leap"]').checked = false;

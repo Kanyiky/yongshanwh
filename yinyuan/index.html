@@ -19,10 +19,14 @@
     <p class="eyebrow">姻缘桃花</p>
     <h1>个人感情与两人合婚</h1>
     <p class="hint">个人感情只看一张八字里的配偶星。两人合婚比较双方的五行，以及天干地支的合、冲、刑、害。不因为生肖相同或不同就判断适合与否。</p>
-    <h2>个人感情</h2>
-    <form id="love-form" class="birth-form no-print" data-wizard method="post" autocomplete="off">
+    <div class="mode-switch no-print">
+      <button class="text-choice is-on" type="button" id="mode-one">个人</button>
+      <button class="text-choice" type="button" id="mode-two">两人合盘</button>
+    </div>
+    <h2 id="love-heading">个人感情</h2>
+    <p class="hint" id="reuse-note"></p>
+    <form id="love-form" class="birth-form no-print" data-wizard data-reuse method="post" autocomplete="off">
       <div class="form-grid" data-step="1">
-          <label class="field">称呼（选填）<input data-field="name" type="text" maxlength="24"></label>
           <label class="field">性别<select data-field="gender" required><option value="">请选择</option><option value="male">男</option><option value="female">女</option></select></label>
           <label class="field">历法<select data-field="cal"><option value="solar">公历</option><option value="lunar">农历</option></select></label>
           <div class="date-row">
@@ -50,7 +54,7 @@
             <option value="-118.2">洛杉矶 -118.2°</option>
             <option value="-0.1">伦敦 -0.1°</option>
 </select></label>
-          <label class="field">东经<input data-field="lon" type="number" step="0.1" value="120" disabled></label>
+          <label class="field">东经<input data-field="lon" type="number" step="0.1" disabled></label>
         </div>
         <div class="checks">
           <label class="check"><input data-field="leap" type="checkbox" disabled> 农历闰月</label>
@@ -61,12 +65,12 @@
       <div class="form-actions"></div>
     </form>
     <div id="love-report" class="report"></div>
-    <h2>两人合婚</h2>
+    <div id="hehun-block" hidden>
+    <h2>两人合盘</h2>
     <form id="hehun-form" class="no-print" data-wizard method="post" autocomplete="off">
       <div class="birth-form person-block" id="person-a" data-step="1">
         <h3>甲方</h3>
         <div class="form-grid">
-          <label class="field">称呼（选填）<input data-field="name" type="text" maxlength="24"></label>
           <label class="field">性别<select data-field="gender" required><option value="">请选择</option><option value="male">男</option><option value="female">女</option></select></label>
           <label class="field">历法<select data-field="cal"><option value="solar">公历</option><option value="lunar">农历</option></select></label>
           <div class="date-row">
@@ -94,7 +98,7 @@
             <option value="-118.2">洛杉矶 -118.2°</option>
             <option value="-0.1">伦敦 -0.1°</option>
 </select></label>
-          <label class="field">东经<input data-field="lon" type="number" step="0.1" value="120" disabled></label>
+          <label class="field">东经<input data-field="lon" type="number" step="0.1" disabled></label>
         </div>
         <div class="checks">
           <label class="check"><input data-field="leap" type="checkbox" disabled> 农历闰月</label>
@@ -106,7 +110,6 @@
       <div class="birth-form person-block" id="person-b" data-step="2">
         <h3>乙方</h3>
         <div class="form-grid">
-          <label class="field">称呼（选填）<input data-field="name" type="text" maxlength="24"></label>
           <label class="field">性别<select data-field="gender" required><option value="">请选择</option><option value="male">男</option><option value="female">女</option></select></label>
           <label class="field">历法<select data-field="cal"><option value="solar">公历</option><option value="lunar">农历</option></select></label>
           <div class="date-row">
@@ -134,7 +137,7 @@
             <option value="-118.2">洛杉矶 -118.2°</option>
             <option value="-0.1">伦敦 -0.1°</option>
 </select></label>
-          <label class="field">东经<input data-field="lon" type="number" step="0.1" value="120" disabled></label>
+          <label class="field">东经<input data-field="lon" type="number" step="0.1" disabled></label>
         </div>
         <div class="checks">
           <label class="check"><input data-field="leap" type="checkbox" disabled> 农历闰月</label>
@@ -147,6 +150,7 @@
         <button class="btn" type="button" id="hehun-sample">用例：2005 男与 1981 女</button>
       </div>
     </form>
+    </div>
     <div id="hehun-report" class="report" aria-live="polite"></div>
   </main>
   <footer class="site-foot">
@@ -162,6 +166,7 @@
   <script src="../js/site/bazi-core.js"></script>
   <script src="../js/site/bazi-text.js"></script>
   <script src="../js/site/flow.js"></script>
+  <script src="../js/site/birth-store.js"></script>
   <script src="../js/site/bazi-view.js"></script>
   <script src="../js/site/hehun.js"></script>
   <script src="../js/site/hehun-view.js"></script>

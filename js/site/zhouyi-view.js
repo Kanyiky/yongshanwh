@@ -20,7 +20,7 @@
       if (select.querySelector('option[value="' + gan + '"]')) select.value = gan;
     } catch (error) { /* 日干留空时仍可起卦，只是不排六神 */ }
   }
-  setTodayStem();
+  /* 日干不预填当天，避免没选择也排出六神。 */
 
   function syncMethod() {
     var manual = document.getElementById("method").value === "manual";

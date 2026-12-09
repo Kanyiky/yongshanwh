@@ -40,7 +40,6 @@
     <p class="steps no-print"><span class="is-on">出生</span><span>时辰</span><span>地点</span><span>确认</span></p>
     <form id="bazi-form" class="no-print" data-wizard method="post" autocomplete="off">
       <div data-step="1" class="form-grid">
-        <label class="field">称呼（选填）<input id="name" data-field="name" type="text" maxlength="24"></label>
         <label class="field">性别
           <select id="gender" data-field="gender" required>
             <option value="">请选择</option>
@@ -74,7 +73,10 @@
         </div>
       </div>
       <div data-step="3">
-        <div class="form-grid">
+        <div class="checks">
+          <label class="check"><input id="true-sun" data-field="true-sun" type="checkbox"> 用真太阳时，才需要东经</label>
+        </div>
+        <div class="form-grid" data-place hidden>
         <label class="field">参照城市（只填东经）
           <select id="city" data-field="city">
             <option value="">手填东经</option>
@@ -106,10 +108,7 @@
             <option value="-123.1">温哥华 -123.1°</option>
           </select>
         </label>
-        <label class="field">东经<input id="lon" data-field="lon" type="number" step="0.1" value="120" disabled></label>
-        </div>
-        <div class="checks">
-          <label class="check"><input id="true-sun" data-field="true-sun" type="checkbox"> 用真太阳时</label>
+        <label class="field">东经<input id="lon" data-field="lon" type="number" step="0.1" disabled></label>
         </div>
       </div>
       <div class="form-actions">
@@ -141,6 +140,7 @@
   <script src="../js/site/bazi-core.js"></script>
   <script src="../js/site/bazi-text.js"></script>
   <script src="../js/site/flow.js"></script>
+  <script src="../js/site/birth-store.js"></script>
   <script src="../js/site/bazi-view.js"></script>
 <script src="../js/site/chrome.js"></script>
 </body>

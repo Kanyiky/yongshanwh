@@ -1,4 +1,21 @@
-/* 方正仿宋：正文、导航、栏目标题、卡片。青柳隷书只用于首页对联。芫荽只用于传统字装饰短句。 */
+/* 新页面用思源/Noto（OFL）。方正仿宋仅留给尚未改完的旧字形，不作为新方案默认。 */
+
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/NotoSerifSC-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/NotoSansSC-400.woff2") format("woff2");
+}
+
 
 @font-face {
   font-family: "FZFangSong";
