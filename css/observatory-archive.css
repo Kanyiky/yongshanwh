@@ -1,0 +1,47 @@
+/* 典藏、明辨、玄机换馆藏底，并收起旧侧栏。条目本身不删。 */
+
+body { background: #D8CCB9 !important; color: #252923 !important; }
+.app { display: block !important; background: #D8CCB9 !important; }
+.sidebar, .nav-toggle, .menu-btn, .brand-line { display: none !important; }
+.main {
+  margin: 0 !important;
+  width: auto !important;
+  max-width: 880px !important;
+  padding: 112px 28px 72px !important;
+  background: transparent !important;
+}
+.page-header h1, .brand-name, h1, h2 {
+  font-family: "Noto Serif SC", "Songti SC", serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em;
+  color: #252923 !important;
+}
+.search-box {
+  max-width: 16rem !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.search-box input {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #252923 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #252923 !important;
+}
+.visual-tile, .category-card, .resource-card {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(37, 41, 35, 0.18) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.btn, .btn-primary {
+  background: transparent !important;
+  color: #252923 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #945348 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}

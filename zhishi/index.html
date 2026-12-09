@@ -6,49 +6,60 @@
   <title>命理知识_易理明辨与五术典藏_庸善文化</title>
   <meta name="description" content="命理知识只链接本站已有的易理明辨和五术典藏，不新编文章。" />
   <link rel="stylesheet" href="../css/fonts.css" />
-  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/observatory.css" />
 </head>
-<body class="site">
-  <header class="topbar">
-    <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M9 22.5 16 11l7 11.5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16.5" r="1.3" fill="currentColor"/></svg><span>庸善文化</span></a>
-    <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
-    <label class="menu-btn" for="nav-toggle"><span></span><span></span><span class="sr">菜单</span></label>
-    <nav class="menu"><a href="../">首页</a><a href="../bazi/">八字命理</a><a href="../ziwei/">紫微斗数</a><a href="../yinyuan/">姻缘桃花</a><a href="../caiyun/">财运事业</a><a href="../zhouyi/">周易占卜</a><a class="is-current" href="../zhishi/">命理知识</a></nav>
-  </header>
-  <main class="wrap"><article class="chapter"><div class="chapter-grid"><p class="chapter-no">读</p><div>
-      <p class="cover-slogan">探五术之理，溯万法之源。</p>
-      <h1>站内已有的阅读</h1>
-      <div class="prose"><p>下面都是本站已经写好的页面。这里不新写文章，也不把条目改成测算结论。</p></div>
-      <h2>易理明辨</h2>
-      <ul class="entry-links">
-        <li><a href="../yili/">易理明辨 · 探易理之本，明五术之源</a></li>
-        <li><a href="../yili/gua/">六十四卦 · 卦画、经文、错综互变</a></li>
-        <li><a href="../yili/wuxing/">五行解析 · 生克、对应、旺相休囚死</a></li>
-        <li><a href="../yili/ganzhi/">天干地支 · 十干、十二支、六十甲子</a></li>
-        <li><a href="../yili/dianji/">典籍进阶 · 入门、基础、进阶、深入</a></li>
-      </ul>
-      <h2>五术典藏</h2>
-      <ul class="entry-links">
-        <li><a href="../collection/">全部 263 条</a></li>
-        <li><a href="../collection/shan/">山</a></li>
-        <li><a href="../collection/yi/">医</a></li>
-        <li><a href="../collection/ming/">命</a></li>
-        <li><a href="../collection/xiang/">相</a></li>
-        <li><a href="../collection/bu/">卜</a></li>
-        <li><a href="../collection/qiyi/">奇易</a></li>
-        <li><a href="../collection/chuangye/">创业</a></li>
-        <li><a href="../collection/jiaocheng/">教程</a></li>
-        <li><a href="../collection/xuexi/">学习资料</a></li>
-      </ul>
-      </div></div></article></main>
-  <footer class="site-foot">
-    <div class="wrap foot-grid">
-      <div><h2>庸善文化</h2><p>联系方式：待补充</p></div>
-      <div><h2>说明</h2><p><a href="../about/">关于我们</a><a href="../disclaimer/">免责声明</a><a href="../privacy/">隐私政策</a></p></div>
-      <div><h2>原有栏目</h2><p><a href="../collection/">五术典藏</a><a href="../yili/">易理明辨</a><a href="../xuanji/">五术玄机</a></p></div>
-    </div>
-  </footer>
-
-<script src="../js/site/chrome.js"></script>
+<body class="read" data-here="zhishi">
+<a class="seal" href="../">庸</a>
+<button class="index-btn" type="button" data-open-index>索引</button>
+<nav class="index" id="index" hidden>
+  <div>
+    <p>术数谱系</p>
+    <a data-nav="home" href="../">序厅</a>
+    <a data-nav="bazi" href="../bazi/">八字命理</a>
+    <a data-nav="ziwei" href="../ziwei/">紫微斗数</a>
+    <a data-nav="yinyuan" href="../yinyuan/">姻缘桃花</a>
+    <a data-nav="caiyun" href="../caiyun/">财运事业</a>
+    <a data-nav="zhouyi" href="../zhouyi/">周易占卜</a>
+    <a data-nav="zonghe" href="../zonghe/">综合命理</a>
+  </div>
+  <div class="index-side">
+    <p>馆藏</p>
+    <a data-nav="zhishi" href="../zhishi/">知识</a>
+    <a data-nav="about" href="../about/">关于</a>
+    <a data-nav="collection" href="../collection/">五术典藏</a>
+    <a data-nav="yili" href="../yili/">易理明辨</a>
+    <a data-nav="xuanji" href="../xuanji/">五术玄机</a>
+    <button class="index-close" type="button" data-close-index>关闭</button>
+  </div>
+</nav>
+<main class="reading">
+  <p class="reading-mark">阅读</p>
+  <div>
+    <p class="slogan">探五术之理，溯万法之源。</p>
+    <h1>站内已有的阅读</h1>
+    <p>下面都是本站已经写好的页面。这里不新写文章，也不把条目改成测算结论。</p>
+    <a class="read-line" href="../yili/"><b>易理明辨</b>探易理之本，明五术之源</a>
+    <a class="read-line" href="../yili/gua/"><b>六十四卦</b>卦画、经文、错综互变</a>
+    <a class="read-line" href="../yili/wuxing/"><b>五行</b>生克、旺相休囚死</a>
+    <a class="read-line" href="../yili/ganzhi/"><b>天干地支</b>六十甲子</a>
+    <a class="read-line" href="../yili/dianji/"><b>典籍进阶</b>题目可在站内核对</a>
+    <a class="read-line" href="../collection/"><b>五术典藏</b>263 条</a>
+    <a class="read-line" href="../collection/shan/"><b>山</b></a>
+    <a class="read-line" href="../collection/yi/"><b>医</b></a>
+    <a class="read-line" href="../collection/ming/"><b>命</b></a>
+    <a class="read-line" href="../collection/xiang/"><b>相</b></a>
+    <a class="read-line" href="../collection/bu/"><b>卜</b></a>
+    <a class="read-line" href="../collection/qiyi/"><b>奇易</b></a>
+    <a class="read-line" href="../collection/chuangye/"><b>创业</b></a>
+    <a class="read-line" href="../collection/jiaocheng/"><b>教程</b></a>
+    <a class="read-line" href="../collection/xuexi/"><b>学习资料</b></a>
+  </div>
+</main>
+<footer class="colophon">
+  <div><h2>庸善文化</h2><p>探五术之理，溯万法之源。</p><p>联系方式：待补充</p></div>
+  <div><h2>说明</h2><p><a href="../about/">关于我们</a><a href="../disclaimer/">免责声明</a><a href="../privacy/">隐私政策</a></p></div>
+  <div><h2>馆藏</h2><p><a href="../collection/">五术典藏</a><a href="../yili/">易理明辨</a><a href="../xuanji/">五术玄机</a></p></div>
+</footer>
+<script src="../js/site/frame.js"></script>
 </body>
 </html>

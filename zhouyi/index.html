@@ -3,56 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>周易占卜_六爻起卦_庸善文化</title>
-  <meta name="description" content="写下问题后手填六爻或记下铜钱。本卦、变卦、动爻和卦辞爻辞都来自站内六爻规则与《周易》经文。" />
+  <title>周易占卜_六爻_庸善文化</title>
+  <meta name="description" content="卦象只来自手填的六爻或记下的铜钱，不随机起卦。" />
   <link rel="stylesheet" href="../css/fonts.css" />
-  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/observatory.css" />
 </head>
-<body class="site">
-  <header class="topbar">
-    <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M9 22.5 16 11l7 11.5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16.5" r="1.3" fill="currentColor"/></svg><span>庸善文化</span></a>
-    <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
-    <label class="menu-btn" for="nav-toggle"><span></span><span></span><span class="sr">菜单</span></label>
-    <nav class="menu"><a href="../">首页</a><a href="../bazi/">八字命理</a><a href="../ziwei/">紫微斗数</a><a href="../yinyuan/">姻缘桃花</a><a href="../caiyun/">财运事业</a><a class="is-current" href="../zhouyi/">周易占卜</a><a href="../zhishi/">命理知识</a></nav>
-  </header>
-  <main class="wrap tool dossier dossier-yi">
-    <p class="spine">问事</p>
-    <p class="eyebrow">周易占卜</p>
-    <h1>六爻起卦</h1>
-    <p class="hint">先写下要问的事。卦象只来自你手填的六爻，或你记下的铜钱正反，不会由这句话自动生成，也不会随机起卦。本卦、变卦、动爻、纳甲、六亲、六神沿用站内六爻规则。卦辞和爻辞用站内《周易》经文。</p>
-    <p class="steps no-print"><span class="is-on">所问</span><span>起卦</span><span>确认</span></p>
-    <form id="zhouyi-form" class="no-print" data-wizard method="post" autocomplete="off">
-      <div data-step="1">
-      <label class="field">所问事项<input id="question" type="text" maxlength="80"></label>
-      <div class="form-grid">
-        <label class="field">起卦方式<select id="method"><option value="manual">手填六爻</option><option value="coin">记下铜钱</option></select></label>
-        <label class="field">日干（排六神）<select id="day-stem"><option value="">不排六神</option><option>甲</option><option>乙</option><option>丙</option><option>丁</option><option>戊</option><option>己</option><option>庚</option><option>辛</option><option>壬</option><option>癸</option></select></label>
-      </div>
-      </div>
-      <div data-step="2">
-      <div id="manual-lines" class="form-grid"><label class="field">初爻<select id="line-0"><option>老阳</option><option>少阳</option><option>少阴</option><option>老阴</option></select></label><label class="field">二爻<select id="line-1"><option>老阳</option><option>少阳</option><option>少阴</option><option>老阴</option></select></label><label class="field">三爻<select id="line-2"><option>老阳</option><option>少阳</option><option>少阴</option><option>老阴</option></select></label><label class="field">四爻<select id="line-3"><option>老阳</option><option>少阳</option><option>少阴</option><option>老阴</option></select></label><label class="field">五爻<select id="line-4"><option>老阳</option><option>少阳</option><option>少阴</option><option>老阴</option></select></label><label class="field">上爻<select id="line-5"><option>老阳</option><option>少阳</option><option>少阴</option><option>老阴</option></select></label></div>
-      <div id="coin-lines" class="stack"><div class="coin-row"><span class="field">初爻</span><label class="field">钱1<select data-coin="0"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱2<select data-coin="0"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱3<select data-coin="0"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label></div><div class="coin-row"><span class="field">二爻</span><label class="field">钱1<select data-coin="1"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱2<select data-coin="1"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱3<select data-coin="1"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label></div><div class="coin-row"><span class="field">三爻</span><label class="field">钱1<select data-coin="2"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱2<select data-coin="2"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱3<select data-coin="2"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label></div><div class="coin-row"><span class="field">四爻</span><label class="field">钱1<select data-coin="3"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱2<select data-coin="3"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱3<select data-coin="3"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label></div><div class="coin-row"><span class="field">五爻</span><label class="field">钱1<select data-coin="4"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱2<select data-coin="4"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱3<select data-coin="4"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label></div><div class="coin-row"><span class="field">上爻</span><label class="field">钱1<select data-coin="5"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱2<select data-coin="5"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱3<select data-coin="5"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label></div></div>
-      <p class="hint">铜钱：背为阳，字为阴。三背是老阳，三字是老阴。从初爻记到上爻。</p>
-      </div>
-      <div class="form-actions">
-        <button class="btn" type="button" id="zhouyi-sample">例：六爻皆老阳</button>
-      </div>
-    </form>
-    <div id="zhouyi-report" class="report" aria-live="polite"></div>
-  </main>
-  <footer class="site-foot">
-    <div class="wrap foot-grid">
-      <div><h2>庸善文化</h2><p>联系方式：待补充</p></div>
-      <div><h2>说明</h2><p><a href="../about/">关于我们</a><a href="../disclaimer/">免责声明</a><a href="../privacy/">隐私政策</a></p></div>
-      <div><h2>原有栏目</h2><p><a href="../collection/">五术典藏</a><a href="../yili/">易理明辨</a><a href="../xuanji/">五术玄机</a></p></div>
+<body class="desk" data-here="zhouyi">
+<a class="seal" href="../">庸</a>
+<button class="index-btn" type="button" data-open-index>索引</button>
+<nav class="index" id="index" hidden>
+  <div>
+    <p>术数谱系</p>
+    <a data-nav="home" href="../">序厅</a>
+    <a data-nav="bazi" href="../bazi/">八字命理</a>
+    <a data-nav="ziwei" href="../ziwei/">紫微斗数</a>
+    <a data-nav="yinyuan" href="../yinyuan/">姻缘桃花</a>
+    <a data-nav="caiyun" href="../caiyun/">财运事业</a>
+    <a data-nav="zhouyi" href="../zhouyi/">周易占卜</a>
+    <a data-nav="zonghe" href="../zonghe/">综合命理</a>
+  </div>
+  <div class="index-side">
+    <p>馆藏</p>
+    <a data-nav="zhishi" href="../zhishi/">知识</a>
+    <a data-nav="about" href="../about/">关于</a>
+    <a data-nav="collection" href="../collection/">五术典藏</a>
+    <a data-nav="yili" href="../yili/">易理明辨</a>
+    <a data-nav="xuanji" href="../xuanji/">五术玄机</a>
+    <button class="index-close" type="button" data-close-index>关闭</button>
+  </div>
+</nav>
+<main class="tool folio">
+  <p class="folio-kicker">问</p>
+  <h1>起卦</h1>
+  <p class="folio-lead">先写下要问的事。卦只来自你手填的六爻，或你记下的铜钱正反。不会由这句话自动生成，也不会随机起卦。</p>
+  <form id="zhouyi-form" class="ink-form no-print" data-wizard data-sheet method="post" autocomplete="off">
+    <div data-step="1">
+      <label class="field">所问事项<input class="question" id="question" type="text" maxlength="80" placeholder="所问事项"></label>
+      <label class="field">起卦方式<select class="as-choice" id="method"><option value="manual">手填六爻</option><option value="coin">记下铜钱</option></select></label>
+      <label class="field">日干<select class="as-choice" id="day-stem"><option value="">不排六神</option><option>甲</option><option>乙</option><option>丙</option><option>丁</option><option>戊</option><option>己</option><option>庚</option><option>辛</option><option>壬</option><option>癸</option></select></label>
     </div>
-  </footer>
-  <script src="../vendor/lunar-javascript/lunar.js"></script>
-  <script src="../js/yili/zhouyi-text.js"></script>
-  <script src="../js/yili/gua-logic.js"></script>
-  <script src="../js/xuanji/liuyao.js"></script>
-  <script src="../js/site/flow.js"></script>
-  <script src="../js/site/zhouyi-view.js"></script>
+    <div data-step="2">
+      <div id="manual-lines" class="line-list"><label class="field">初爻<select class="as-choice" id="line-0"><option>老阳</option><option>少阳</option><option>少阴</option><option>老阴</option></select></label><label class="field">二爻<select class="as-choice" id="line-1"><option>老阳</option><option>少阳</option><option>少阴</option><option>老阴</option></select></label><label class="field">三爻<select class="as-choice" id="line-2"><option>老阳</option><option>少阳</option><option>少阴</option><option>老阴</option></select></label><label class="field">四爻<select class="as-choice" id="line-3"><option>老阳</option><option>少阳</option><option>少阴</option><option>老阴</option></select></label><label class="field">五爻<select class="as-choice" id="line-4"><option>老阳</option><option>少阳</option><option>少阴</option><option>老阴</option></select></label><label class="field">上爻<select class="as-choice" id="line-5"><option>老阳</option><option>少阳</option><option>少阴</option><option>老阴</option></select></label></div>
+      <div id="coin-lines" class="stack" hidden><div class="coin-row"><span>初爻</span><label class="field">钱1<select data-coin="0"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱2<select data-coin="0"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱3<select data-coin="0"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label></div><div class="coin-row"><span>二爻</span><label class="field">钱1<select data-coin="1"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱2<select data-coin="1"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱3<select data-coin="1"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label></div><div class="coin-row"><span>三爻</span><label class="field">钱1<select data-coin="2"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱2<select data-coin="2"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱3<select data-coin="2"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label></div><div class="coin-row"><span>四爻</span><label class="field">钱1<select data-coin="3"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱2<select data-coin="3"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱3<select data-coin="3"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label></div><div class="coin-row"><span>五爻</span><label class="field">钱1<select data-coin="4"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱2<select data-coin="4"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱3<select data-coin="4"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label></div><div class="coin-row"><span>上爻</span><label class="field">钱1<select data-coin="5"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱2<select data-coin="5"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label><label class="field">钱3<select data-coin="5"><option value="">请记</option><option value="back">背</option><option value="face">字</option></select></label></div></div>
+      <p class="hint">铜钱：背为阳，字为阴。三背是老阳，三字是老阴。从初爻记到上爻。</p>
+      <button class="sample-link" type="button" id="zhouyi-sample">样例：六爻皆老阳</button>
+    </div>
+  </form>
+  <div id="zhouyi-report" class="report" aria-live="polite"></div>
+</main>
+<footer class="colophon">
+  <div><h2>庸善文化</h2><p>探五术之理，溯万法之源。</p><p>联系方式：待补充</p></div>
+  <div><h2>说明</h2><p><a href="../about/">关于我们</a><a href="../disclaimer/">免责声明</a><a href="../privacy/">隐私政策</a></p></div>
+  <div><h2>馆藏</h2><p><a href="../collection/">五术典藏</a><a href="../yili/">易理明辨</a><a href="../xuanji/">五术玄机</a></p></div>
+</footer>
+<script src="../vendor/lunar-javascript/lunar.js"></script>
+<script src="../js/yili/zhouyi-text.js"></script>
+<script src="../js/yili/gua-logic.js"></script>
+<script src="../js/xuanji/liuyao.js"></script>
+<script src="../js/site/flow.js"></script>
+<script src="../js/site/zhouyi-view.js"></script>
+<script src="../js/site/frame.js"></script>
 <script src="../js/site/chrome.js"></script>
 </body>
 </html>

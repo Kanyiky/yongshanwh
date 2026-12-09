@@ -57,8 +57,8 @@ var BirthStore = (function () {
   var note = document.getElementById("reuse-note");
   if (note) {
     note.textContent = data
-      ? "正在使用已确认的资料：" + BirthStore.summary(data) + "。可以直接改。"
-      : "还没有已确认的出生资料。填写后会留在这次浏览里。";
+      ? "这次浏览里，你核对并推演过：" + BirthStore.summary(data) + "。样例不会写到这里。可以直接改。"
+      : "还没有你核对过的出生资料。公开样例只用于演示，不会记成你的档案。";
   }
   var saved = document.getElementById("saved-birth");
   if (saved) {

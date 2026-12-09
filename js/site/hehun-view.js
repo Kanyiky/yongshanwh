@@ -4,15 +4,18 @@
   var modeTwo = document.getElementById("mode-two");
   var heBlock = document.getElementById("hehun-block");
   if (modeOne && modeTwo && heBlock) {
+    var loveFormEl = document.getElementById("love-form");
     modeOne.addEventListener("click", function () {
       modeOne.classList.add("is-on");
       modeTwo.classList.remove("is-on");
       heBlock.hidden = true;
+      if (loveFormEl) loveFormEl.hidden = false;
     });
     modeTwo.addEventListener("click", function () {
       modeTwo.classList.add("is-on");
       modeOne.classList.remove("is-on");
       heBlock.hidden = false;
+      if (loveFormEl) loveFormEl.hidden = true;
     });
   }
 
@@ -65,9 +68,9 @@
         html += list("地支刑", pair.branchXing);
         html += list("地支害", pair.branchHai);
       });
-      html += '<p class="no-print"><button class="btn reopen" type="button">重新填写</button></p>';
+      html += '<p class="no-print"><button class="reopen" type="button">重新填写</button></p>';
       html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
-      html += '<div class="report-actions no-print"><button class="btn" type="button" id="copy-hehun">复制结果</button></div><p class="basis" id="copy-hehun-status"></p>';
+      html += '<div class="report-actions no-print"><button class="act" type="button" id="copy-hehun">复制结果</button></div><p class="basis" id="copy-hehun-status"></p>';
       heOut.innerHTML = html;
       var tool = heOut.closest(".tool");
       if (tool) tool.classList.add("has-result");

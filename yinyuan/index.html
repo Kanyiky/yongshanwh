@@ -3,58 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>姻缘桃花_个人感情与八字合婚_庸善文化</title>
-  <meta name="description" content="个人感情看八字配偶星。两人合婚比较五行和天干地支的合冲刑害，不按生肖判断是否适合。" />
+  <title>姻缘桃花_个人感情与合盘_庸善文化</title>
+  <meta name="description" content="个人感情看配偶星。两人合盘比较五行和干支合冲刑害，不按生肖判断。" />
   <link rel="stylesheet" href="../css/fonts.css" />
-  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/observatory.css" />
 </head>
-<body class="site">
-  <header class="topbar">
-    <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M9 22.5 16 11l7 11.5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16.5" r="1.3" fill="currentColor"/></svg><span>庸善文化</span></a>
-    <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
-    <label class="menu-btn" for="nav-toggle"><span></span><span></span><span class="sr">菜单</span></label>
-    <nav class="menu"><a href="../">首页</a><a href="../bazi/">八字命理</a><a href="../ziwei/">紫微斗数</a><a class="is-current" href="../yinyuan/">姻缘桃花</a><a href="../caiyun/">财运事业</a><a href="../zhouyi/">周易占卜</a><a href="../zhishi/">命理知识</a></nav>
-  </header>
-  <main class="wrap tool dossier dossier-love">
-    <p class="spine">姻缘</p>
-    <p class="eyebrow">姻缘桃花</p>
-    <h1>个人感情与两人合婚</h1>
-    <p class="hint">个人感情只看一张八字里的配偶星。两人合婚比较双方的五行，以及天干地支的合、冲、刑、害。不因为生肖相同或不同就判断适合与否。</p>
-    <div class="mode-switch no-print">
-      <button class="text-choice is-on" type="button" id="mode-one">个人</button>
-      <button class="text-choice" type="button" id="mode-two">两人合盘</button>
-    </div>
-    <h2 id="love-heading">个人感情</h2>
-    <p class="hint" id="reuse-note"></p>
-    <form id="love-form" class="birth-form no-print" data-wizard data-reuse method="post" autocomplete="off">
-      <div class="form-grid" data-step="1">
-          <label class="field">性别<select data-field="gender" required><option value="">请选择</option><option value="male">男</option><option value="female">女</option></select></label>
-          <label class="field">历法<select data-field="cal"><option value="solar">公历</option><option value="lunar">农历</option></select></label>
-          <div class="date-row">
-            <label class="field">年<input data-field="year" type="number" inputmode="numeric" required></label>
-            <label class="field">月<input data-field="month" type="number" inputmode="numeric" min="1" max="12" required></label>
-            <label class="field">日<input data-field="day" type="number" inputmode="numeric" min="1" max="31" required></label>
-          </div>
-          <div class="time-row">
-            <label class="field">时<input data-field="hour" type="number" inputmode="numeric" min="0" max="23"></label>
-            <label class="field">分<input data-field="minute" type="number" inputmode="numeric" min="0" max="59"></label>
-          </div>
-          <div data-place hidden><label class="field">城市<select data-field="city">
-            <option value="">手填东经</option>
-            <option value="116.4">北京 116.4°</option>
-            <option value="121.5">上海 121.5°</option>
-            <option value="113.3">广州 113.3°</option>
-            <option value="104.1">成都 104.1°</option>
-            <option value="108.9">西安 108.9°</option>
-            <option value="87.6">乌鲁木齐 87.6°</option>
-            <option value="114.2">香港 114.2°</option>
-            <option value="121.6">台北 121.6°</option>
-            <option value="103.8">新加坡 103.8°</option>
-            <option value="139.7">东京 139.7°</option>
-            <option value="-74.0">纽约 -74.0°</option>
-            <option value="-118.2">洛杉矶 -118.2°</option>
-            <option value="-0.1">伦敦 -0.1°</option>
-</select></label><label class="field">东经<input data-field="lon" type="number" step="0.1" disabled></label></div>
+<body class="desk" data-here="yinyuan">
+<a class="seal" href="../">庸</a>
+<button class="index-btn" type="button" data-open-index>索引</button>
+<nav class="index" id="index" hidden>
+  <div>
+    <p>术数谱系</p>
+    <a data-nav="home" href="../">序厅</a>
+    <a data-nav="bazi" href="../bazi/">八字命理</a>
+    <a data-nav="ziwei" href="../ziwei/">紫微斗数</a>
+    <a data-nav="yinyuan" href="../yinyuan/">姻缘桃花</a>
+    <a data-nav="caiyun" href="../caiyun/">财运事业</a>
+    <a data-nav="zhouyi" href="../zhouyi/">周易占卜</a>
+    <a data-nav="zonghe" href="../zonghe/">综合命理</a>
+  </div>
+  <div class="index-side">
+    <p>馆藏</p>
+    <a data-nav="zhishi" href="../zhishi/">知识</a>
+    <a data-nav="about" href="../about/">关于</a>
+    <a data-nav="collection" href="../collection/">五术典藏</a>
+    <a data-nav="yili" href="../yili/">易理明辨</a>
+    <a data-nav="xuanji" href="../xuanji/">五术玄机</a>
+    <button class="index-close" type="button" data-close-index>关闭</button>
+  </div>
+</nav>
+<main class="tool folio">
+  <p class="folio-kicker">关系</p>
+  <h1>姻缘</h1>
+  <p class="folio-lead">个人只看这一张盘里的配偶星。两人合盘把甲方、乙方同时摆上，比较五行和干支的合、冲、刑、害。不因为生肖相同或不同就下判断。</p>
+  <div class="mode-row no-print">
+    <button class="is-on" type="button" id="mode-one">个人</button>
+    <button type="button" id="mode-two">两人 · 左右同页</button>
+  </div>
+  <p class="reuse" id="reuse-note"></p>
+  <form id="love-form" class="paper-form no-print" data-wizard data-sheet data-reuse method="post" autocomplete="off">
+    <div data-step="1"><div class="band">
+        <p class="band-name">出生</p>
+        <label class="field">性别<select class="as-choice" data-field="gender" required><option value="">请选择</option><option value="male">男</option><option value="female">女</option></select></label>
+        <label class="field">历法<select class="as-choice" data-field="cal"><option value="solar">公历</option><option value="lunar">农历</option></select></label>
+        <div class="date-line">
+          <label class="field"><input data-field="year" type="number" inputmode="numeric" min="1600" max="2100" required>年</label>
+          <label class="field"><input data-field="month" type="number" inputmode="numeric" min="1" max="12" required>月</label>
+          <label class="field"><input data-field="day" type="number" inputmode="numeric" min="1" max="31" required>日</label>
+        </div>
+      </div>
+      <div class="band">
+        <p class="band-name">时辰</p>
+        <div class="time-line">
+          <label class="field"><input data-field="hour" type="number" inputmode="numeric" min="0" max="23">时</label>
+          <label class="field"><input data-field="minute" type="number" inputmode="numeric" min="0" max="59">分</label>
         </div>
         <div class="checks">
           <label class="check"><input data-field="leap" type="checkbox" disabled> 农历闰月</label>
@@ -62,112 +64,140 @@
           <label class="check"><input data-field="sect" type="checkbox"> 23点起，日柱进一日</label>
           <label class="check"><input data-field="true-sun" type="checkbox"> 用真太阳时</label>
         </div>
-      <div class="form-actions"></div>
+        <div data-place hidden>
+          <label class="field">城市<select data-field="city"><option value="">手填东经</option>
+<option value="116.4">北京 116.4°</option>
+<option value="121.5">上海 121.5°</option>
+<option value="113.3">广州 113.3°</option>
+<option value="104.1">成都 104.1°</option>
+<option value="120.2">杭州 120.2°</option>
+<option value="114.3">武汉 114.3°</option>
+<option value="108.9">西安 108.9°</option>
+<option value="87.6">乌鲁木齐 87.6°</option>
+<option value="91.1">拉萨 91.1°</option>
+<option value="114.2">香港 114.2°</option>
+<option value="121.6">台北 121.6°</option>
+<option value="103.8">新加坡 103.8°</option>
+<option value="139.7">东京 139.7°</option>
+<option value="-74.0">纽约 -74.0°</option>
+<option value="-118.2">洛杉矶 -118.2°</option>
+<option value="-0.1">伦敦 -0.1°</option></select></label>
+          <label class="field">东经<input data-field="lon" type="number" step="0.1" disabled></label>
+        </div>
+      </div></div>
+  </form>
+  <div id="love-report" class="report"></div>
+  <div id="hehun-block" hidden>
+    <form id="hehun-form" class="paper-form no-print" data-wizard data-sheet method="post" autocomplete="off">
+      <p class="hint">左边甲方，右边乙方。手机上乙方接在甲方下面，两边都要填。</p>
+      <div class="pair-grid" data-step="1">
+        <div class="birth-form" id="person-a"><h2 class="person-name">甲方</h2><div class="band">
+        <p class="band-name">出生</p>
+        <label class="field">性别<select class="as-choice" data-field="gender" required><option value="">请选择</option><option value="male">男</option><option value="female">女</option></select></label>
+        <label class="field">历法<select class="as-choice" data-field="cal"><option value="solar">公历</option><option value="lunar">农历</option></select></label>
+        <div class="date-line">
+          <label class="field"><input data-field="year" type="number" inputmode="numeric" min="1600" max="2100" required>年</label>
+          <label class="field"><input data-field="month" type="number" inputmode="numeric" min="1" max="12" required>月</label>
+          <label class="field"><input data-field="day" type="number" inputmode="numeric" min="1" max="31" required>日</label>
+        </div>
+      </div>
+      <div class="band">
+        <p class="band-name">时辰</p>
+        <div class="time-line">
+          <label class="field"><input data-field="hour" type="number" inputmode="numeric" min="0" max="23">时</label>
+          <label class="field"><input data-field="minute" type="number" inputmode="numeric" min="0" max="59">分</label>
+        </div>
+        <div class="checks">
+          <label class="check"><input data-field="leap" type="checkbox" disabled> 农历闰月</label>
+          <label class="check"><input data-field="hour-unknown" type="checkbox"> 出生时辰未知</label>
+          <label class="check"><input data-field="sect" type="checkbox"> 23点起，日柱进一日</label>
+          <label class="check"><input data-field="true-sun" type="checkbox"> 用真太阳时</label>
+        </div>
+        <div data-place hidden>
+          <label class="field">城市<select data-field="city"><option value="">手填东经</option>
+<option value="116.4">北京 116.4°</option>
+<option value="121.5">上海 121.5°</option>
+<option value="113.3">广州 113.3°</option>
+<option value="104.1">成都 104.1°</option>
+<option value="120.2">杭州 120.2°</option>
+<option value="114.3">武汉 114.3°</option>
+<option value="108.9">西安 108.9°</option>
+<option value="87.6">乌鲁木齐 87.6°</option>
+<option value="91.1">拉萨 91.1°</option>
+<option value="114.2">香港 114.2°</option>
+<option value="121.6">台北 121.6°</option>
+<option value="103.8">新加坡 103.8°</option>
+<option value="139.7">东京 139.7°</option>
+<option value="-74.0">纽约 -74.0°</option>
+<option value="-118.2">洛杉矶 -118.2°</option>
+<option value="-0.1">伦敦 -0.1°</option></select></label>
+          <label class="field">东经<input data-field="lon" type="number" step="0.1" disabled></label>
+        </div>
+      </div></div>
+        <div class="birth-form" id="person-b"><h2 class="person-name">乙方</h2><div class="band">
+        <p class="band-name">出生</p>
+        <label class="field">性别<select class="as-choice" data-field="gender" required><option value="">请选择</option><option value="male">男</option><option value="female">女</option></select></label>
+        <label class="field">历法<select class="as-choice" data-field="cal"><option value="solar">公历</option><option value="lunar">农历</option></select></label>
+        <div class="date-line">
+          <label class="field"><input data-field="year" type="number" inputmode="numeric" min="1600" max="2100" required>年</label>
+          <label class="field"><input data-field="month" type="number" inputmode="numeric" min="1" max="12" required>月</label>
+          <label class="field"><input data-field="day" type="number" inputmode="numeric" min="1" max="31" required>日</label>
+        </div>
+      </div>
+      <div class="band">
+        <p class="band-name">时辰</p>
+        <div class="time-line">
+          <label class="field"><input data-field="hour" type="number" inputmode="numeric" min="0" max="23">时</label>
+          <label class="field"><input data-field="minute" type="number" inputmode="numeric" min="0" max="59">分</label>
+        </div>
+        <div class="checks">
+          <label class="check"><input data-field="leap" type="checkbox" disabled> 农历闰月</label>
+          <label class="check"><input data-field="hour-unknown" type="checkbox"> 出生时辰未知</label>
+          <label class="check"><input data-field="sect" type="checkbox"> 23点起，日柱进一日</label>
+          <label class="check"><input data-field="true-sun" type="checkbox"> 用真太阳时</label>
+        </div>
+        <div data-place hidden>
+          <label class="field">城市<select data-field="city"><option value="">手填东经</option>
+<option value="116.4">北京 116.4°</option>
+<option value="121.5">上海 121.5°</option>
+<option value="113.3">广州 113.3°</option>
+<option value="104.1">成都 104.1°</option>
+<option value="120.2">杭州 120.2°</option>
+<option value="114.3">武汉 114.3°</option>
+<option value="108.9">西安 108.9°</option>
+<option value="87.6">乌鲁木齐 87.6°</option>
+<option value="91.1">拉萨 91.1°</option>
+<option value="114.2">香港 114.2°</option>
+<option value="121.6">台北 121.6°</option>
+<option value="103.8">新加坡 103.8°</option>
+<option value="139.7">东京 139.7°</option>
+<option value="-74.0">纽约 -74.0°</option>
+<option value="-118.2">洛杉矶 -118.2°</option>
+<option value="-0.1">伦敦 -0.1°</option></select></label>
+          <label class="field">东经<input data-field="lon" type="number" step="0.1" disabled></label>
+        </div>
+      </div></div>
+      </div>
+      <button class="sample-link" type="button" id="hehun-sample">样例：2005 男与 1981 女</button>
     </form>
-    <div id="love-report" class="report"></div>
-    <div id="hehun-block" hidden>
-    <h2>两人合盘</h2>
-    <form id="hehun-form" class="no-print" data-wizard method="post" autocomplete="off">
-      <div class="birth-form person-block" id="person-a" data-step="1">
-        <h3>甲方</h3>
-        <div class="form-grid">
-          <label class="field">性别<select data-field="gender" required><option value="">请选择</option><option value="male">男</option><option value="female">女</option></select></label>
-          <label class="field">历法<select data-field="cal"><option value="solar">公历</option><option value="lunar">农历</option></select></label>
-          <div class="date-row">
-            <label class="field">年<input data-field="year" type="number" inputmode="numeric" required></label>
-            <label class="field">月<input data-field="month" type="number" inputmode="numeric" min="1" max="12" required></label>
-            <label class="field">日<input data-field="day" type="number" inputmode="numeric" min="1" max="31" required></label>
-          </div>
-          <div class="time-row">
-            <label class="field">时<input data-field="hour" type="number" inputmode="numeric" min="0" max="23"></label>
-            <label class="field">分<input data-field="minute" type="number" inputmode="numeric" min="0" max="59"></label>
-          </div>
-          <div data-place hidden><label class="field">城市<select data-field="city">
-            <option value="">手填东经</option>
-            <option value="116.4">北京 116.4°</option>
-            <option value="121.5">上海 121.5°</option>
-            <option value="113.3">广州 113.3°</option>
-            <option value="104.1">成都 104.1°</option>
-            <option value="108.9">西安 108.9°</option>
-            <option value="87.6">乌鲁木齐 87.6°</option>
-            <option value="114.2">香港 114.2°</option>
-            <option value="121.6">台北 121.6°</option>
-            <option value="103.8">新加坡 103.8°</option>
-            <option value="139.7">东京 139.7°</option>
-            <option value="-74.0">纽约 -74.0°</option>
-            <option value="-118.2">洛杉矶 -118.2°</option>
-            <option value="-0.1">伦敦 -0.1°</option>
-</select></label><label class="field">东经<input data-field="lon" type="number" step="0.1" disabled></label></div>
-        </div>
-        <div class="checks">
-          <label class="check"><input data-field="leap" type="checkbox" disabled> 农历闰月</label>
-          <label class="check"><input data-field="hour-unknown" type="checkbox"> 出生时辰未知</label>
-          <label class="check"><input data-field="sect" type="checkbox"> 23点起，日柱进一日</label>
-          <label class="check"><input data-field="true-sun" type="checkbox"> 用真太阳时</label>
-        </div>
-      </div>
-      <div class="birth-form person-block" id="person-b" data-step="2">
-        <h3>乙方</h3>
-        <div class="form-grid">
-          <label class="field">性别<select data-field="gender" required><option value="">请选择</option><option value="male">男</option><option value="female">女</option></select></label>
-          <label class="field">历法<select data-field="cal"><option value="solar">公历</option><option value="lunar">农历</option></select></label>
-          <div class="date-row">
-            <label class="field">年<input data-field="year" type="number" inputmode="numeric" required></label>
-            <label class="field">月<input data-field="month" type="number" inputmode="numeric" min="1" max="12" required></label>
-            <label class="field">日<input data-field="day" type="number" inputmode="numeric" min="1" max="31" required></label>
-          </div>
-          <div class="time-row">
-            <label class="field">时<input data-field="hour" type="number" inputmode="numeric" min="0" max="23"></label>
-            <label class="field">分<input data-field="minute" type="number" inputmode="numeric" min="0" max="59"></label>
-          </div>
-          <div data-place hidden><label class="field">城市<select data-field="city">
-            <option value="">手填东经</option>
-            <option value="116.4">北京 116.4°</option>
-            <option value="121.5">上海 121.5°</option>
-            <option value="113.3">广州 113.3°</option>
-            <option value="104.1">成都 104.1°</option>
-            <option value="108.9">西安 108.9°</option>
-            <option value="87.6">乌鲁木齐 87.6°</option>
-            <option value="114.2">香港 114.2°</option>
-            <option value="121.6">台北 121.6°</option>
-            <option value="103.8">新加坡 103.8°</option>
-            <option value="139.7">东京 139.7°</option>
-            <option value="-74.0">纽约 -74.0°</option>
-            <option value="-118.2">洛杉矶 -118.2°</option>
-            <option value="-0.1">伦敦 -0.1°</option>
-</select></label><label class="field">东经<input data-field="lon" type="number" step="0.1" disabled></label></div>
-        </div>
-        <div class="checks">
-          <label class="check"><input data-field="leap" type="checkbox" disabled> 农历闰月</label>
-          <label class="check"><input data-field="hour-unknown" type="checkbox"> 出生时辰未知</label>
-          <label class="check"><input data-field="sect" type="checkbox"> 23点起，日柱进一日</label>
-          <label class="check"><input data-field="true-sun" type="checkbox"> 用真太阳时</label>
-        </div>
-      </div>
-      <div class="form-actions">
-        <button class="btn" type="button" id="hehun-sample">用例：2005 男与 1981 女</button>
-      </div>
-    </form>
-    </div>
-    <div id="hehun-report" class="report" aria-live="polite"></div>
-  </main>
-  <footer class="site-foot">
-    <div class="wrap foot-grid">
-      <div><h2>庸善文化</h2><p>联系方式：待补充</p></div>
-      <div><h2>说明</h2><p><a href="../about/">关于我们</a><a href="../disclaimer/">免责声明</a><a href="../privacy/">隐私政策</a></p></div>
-      <div><h2>原有栏目</h2><p><a href="../collection/">五术典藏</a><a href="../yili/">易理明辨</a><a href="../xuanji/">五术玄机</a></p></div>
-    </div>
-  </footer>
-  <script src="../vendor/lunar-javascript/lunar.js"></script>
-  <script src="../js/xuanji/truesun.js"></script>
-  <script src="../js/site/birth-form.js"></script>
-  <script src="../js/site/bazi-core.js"></script>
-  <script src="../js/site/bazi-text.js"></script>
-  <script src="../js/site/flow.js"></script>
-  <script src="../js/site/birth-store.js"></script>
-  <script src="../js/site/bazi-view.js"></script>
-  <script src="../js/site/hehun.js"></script>
-  <script src="../js/site/hehun-view.js"></script>
+  </div>
+  <div id="hehun-report" class="report" aria-live="polite"></div>
+</main>
+<footer class="colophon">
+  <div><h2>庸善文化</h2><p>探五术之理，溯万法之源。</p><p>联系方式：待补充</p></div>
+  <div><h2>说明</h2><p><a href="../about/">关于我们</a><a href="../disclaimer/">免责声明</a><a href="../privacy/">隐私政策</a></p></div>
+  <div><h2>馆藏</h2><p><a href="../collection/">五术典藏</a><a href="../yili/">易理明辨</a><a href="../xuanji/">五术玄机</a></p></div>
+</footer>
+<script src="../vendor/lunar-javascript/lunar.js"></script>
+<script src="../js/site/bazi-core.js"></script>
+<script src="../js/site/bazi-text.js"></script>
+<script src="../js/site/hehun.js"></script>
+<script src="../js/site/birth-form.js"></script>
+<script src="../js/site/birth-store.js"></script>
+<script src="../js/site/flow.js"></script>
+<script src="../js/site/bazi-view.js"></script>
+<script src="../js/site/hehun-view.js"></script>
+<script src="../js/site/frame.js"></script>
 <script src="../js/site/chrome.js"></script>
 </body>
 </html>

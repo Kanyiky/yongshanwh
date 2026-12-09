@@ -15,11 +15,11 @@ var BaziReport = (function () {
 
   function pillars(variant) {
     var order = [["year", "年柱"], ["month", "月柱"], ["day", "日柱"], ["time", "时柱"]];
-    return '<div class="pillars">' + order.map(function (item) {
+    return '<ol class="stems">' + order.map(function (item) {
       var pillar = variant.pillars[item[0]];
-      if (!pillar) return '<article class="pillar"><p class="pillar-label">时柱</p><p class="pillar-gz">未知</p><p>不使用默认时辰</p></article>';
-      return '<article class="pillar"><p class="pillar-label">' + item[1] + '</p><p class="pillar-gz">' + esc(pillar.gz) + "</p><p>" + esc(pillar.stemGod) + "</p><p>藏干 " + esc(pillar.hide.join(" ")) + "</p><p>" + esc(pillar.nayin) + "</p></article>";
-    }).join("") + "</div>";
+      if (!pillar) return "<li><em>时</em><strong>未知</strong><span>不使用默认时辰</span></li>";
+      return "<li><em>" + item[1].slice(0, 1) + "</em><strong>" + esc(pillar.gz) + "</strong><span>" + esc(pillar.stemGod) + " · 藏干 " + esc(pillar.hide.join(" ")) + " · " + esc(pillar.nayin) + "</span></li>";
+    }).join("") + "</ol>";
   }
 
   function paragraphs(section) {
@@ -81,10 +81,13 @@ var BaziReport = (function () {
         html += '<details class="ms-fold" open><summary>流年</summary><p class="basis">' + esc(BaziText.flowLines(variant, result.hourUnknown)[0]) + "</p>" + flows(variant, result.hourUnknown) + "</details>";
       }
     });
-    html += '<div class="report-actions no-print"><button class="btn copy-report" type="button">复制结果</button><button class="btn print-report" type="button">打印 / 保存 PDF</button></div><p class="basis no-print copy-status"></p>';
-    html += '<p class="no-print"><button class="btn reopen" type="button">重新填写</button></p>';
+    html += '<div class="report-actions no-print"><button class="act copy-report" type="button">复制结果</button><button class="act print-report" type="button">打印 / 保存 PDF</button></div><p class="basis no-print copy-status"></p>';
+    html += '<p class="no-print"><button class="reopen" type="button">重新填写</button></p>';
     html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
     out.innerHTML = html;
+    var jump = document.createElement("details");
+    jump.className = "toc-jump";
+    jump.innerHTML = "<summary>章节</summary>";
     var nav = document.createElement("nav");
     nav.className = "chapter-nav";
     out.querySelectorAll("h3, .ms-fold > summary").forEach(function (node, i) {
@@ -95,8 +98,9 @@ var BaziReport = (function () {
       link.textContent = node.textContent;
       nav.appendChild(link);
     });
+    jump.appendChild(nav);
     var head = out.querySelector(".report-head");
-    if (head && nav.childNodes.length) head.insertAdjacentElement("afterend", nav);
+    if (head && nav.childNodes.length) head.insertAdjacentElement("afterend", jump);
     var tool = out.closest(".tool");
     if (tool) tool.classList.add("has-result");
     out.querySelector(".copy-report").addEventListener("click", function () {
@@ -127,10 +131,10 @@ var BaziReport = (function () {
   var mode = document.body.getAttribute("data-bazi-mode") || "full";
   BirthForm.bind(form);
 
-  function paint() {
+  function paint(persist) {
     var input = BirthForm.read(form);
     var result = BaziCore.chart(input);
-    if (result.ok && window.BirthStore) BirthStore.save(input);
+    if (result.ok && persist !== false && window.BirthStore) BirthStore.save(input);
     BaziReport.render(result, out, mode);
   }
 
@@ -154,7 +158,7 @@ var BaziReport = (function () {
     form.querySelector('[data-field="sect"]').checked = false;
     form.querySelector('[data-field="true-sun"]').checked = false;
     BirthForm.sync(form);
-    paint();
+    paint(false);
   }
 
   var sample1 = document.getElementById("sample-1");

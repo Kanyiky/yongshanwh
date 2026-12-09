@@ -34,9 +34,12 @@
     var steps = form.querySelectorAll("[data-step]");
     if (!steps.length) return;
     var index = 0;
+    var sheet = form.hasAttribute("data-sheet");
     var bar = document.createElement("div");
     bar.className = "wizard-bar no-print";
-    bar.innerHTML = '<button class="btn" type="button" data-back>上一步</button><button class="btn btn-fill" type="button" data-next>下一步</button>';
+    bar.innerHTML = sheet
+      ? '<button class="act" type="button" data-next>核对这份档案</button>'
+      : '<button class="act" type="button" data-back>返回</button><button class="act" type="button" data-next>继续</button>';
     form.appendChild(bar);
     var confirm = document.createElement("div");
     confirm.className = "confirm-card no-print";
@@ -44,10 +47,11 @@
     form.insertAdjacentElement("afterend", confirm);
 
     function paint() {
-      steps.forEach(function (step, i) { step.hidden = i !== index; });
+      steps.forEach(function (step, i) { step.hidden = sheet ? false : i !== index; });
       confirm.hidden = true;
       bar.hidden = false;
-      bar.querySelector("[data-back]").hidden = index === 0;
+      var back = bar.querySelector("[data-back]");
+      if (back) back.hidden = index === 0;
       var meter = form.parentElement.querySelector(".steps");
       if (meter) {
         meter.querySelectorAll("span").forEach(function (item, i) {
@@ -67,12 +71,24 @@
         if (!node.checkValidity()) { node.reportValidity(); ok = false; }
       });
       if (!ok) return;
-      if (index < steps.length - 1) {
+      if (!sheet && index < steps.length - 1) {
         index += 1;
         paint();
         return;
       }
-      confirm.innerHTML = '<p class="eyebrow">确认资料</p><ul>' + summary(form) + '</ul><div class="wizard-bar"><button class="btn" type="button" data-edit>返回修改</button><button class="btn btn-fill" type="button" data-run>开始计算</button></div>';
+      if (sheet) {
+        var allOk = true;
+        steps.forEach(function (step) {
+          fieldsIn(step).forEach(function (node) {
+            if (node.disabled) return;
+            var cover = node.closest("[hidden]");
+            if (cover && !cover.hasAttribute("data-step")) return;
+            if (!node.checkValidity()) { node.reportValidity(); allOk = false; }
+          });
+        });
+        if (!allOk) return;
+      }
+      confirm.innerHTML = '<div class="ledger"><p>请核对。确认后才计算，没有额外的等待。</p><ul>' + summary(form) + '</ul><button class="act" type="button" data-edit>返回修改</button><button class="act" type="button" data-run>据此推演</button></div>';
       confirm.hidden = false;
       steps.forEach(function (step) { step.hidden = true; });
       bar.hidden = true;
@@ -89,7 +105,8 @@
       });
     });
 
-    bar.querySelector("[data-back]").addEventListener("click", function () {
+    var backBtn = bar.querySelector("[data-back]");
+    if (backBtn) backBtn.addEventListener("click", function () {
       if (index > 0) index -= 1;
       paint();
     });

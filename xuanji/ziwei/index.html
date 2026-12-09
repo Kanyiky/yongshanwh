@@ -12,8 +12,10 @@
   <link rel="stylesheet" href="../../css/modules.css" />
   <link rel="stylesheet" href="../../css/mobile.css" />
   <link rel="stylesheet" href="../../css/neo-archive.css" />
+<link rel="stylesheet" href="../../css/observatory.css" />
+<link rel="stylesheet" href="../../css/observatory-archive.css" />
 </head>
-<body>
+<body data-here="xuanji">
   <div class="app">
     <aside class="sidebar">
       <div class="brand">
@@ -69,5 +71,29 @@
   </p>
   <p>原有栏目仍在原网址：<a href="../../collection/">五术典藏</a><a href="../../yili/">易理明辨</a><a href="../../xuanji/">五术玄机</a></p>
 </footer>
+<a class="seal" href="../../">庸</a>
+<button class="index-btn" type="button" data-open-index>索引</button>
+<nav class="index" id="index" hidden>
+  <div>
+    <p>术数谱系</p>
+    <a data-nav="home" href="../../">序厅</a>
+    <a data-nav="bazi" href="../../bazi/">八字命理</a>
+    <a data-nav="ziwei" href="../../ziwei/">紫微斗数</a>
+    <a data-nav="yinyuan" href="../../yinyuan/">姻缘桃花</a>
+    <a data-nav="caiyun" href="../../caiyun/">财运事业</a>
+    <a data-nav="zhouyi" href="../../zhouyi/">周易占卜</a>
+    <a data-nav="zonghe" href="../../zonghe/">综合命理</a>
+  </div>
+  <div class="index-side">
+    <p>馆藏</p>
+    <a data-nav="zhishi" href="../../zhishi/">知识</a>
+    <a data-nav="about" href="../../about/">关于</a>
+    <a data-nav="collection" href="../../collection/">五术典藏</a>
+    <a data-nav="yili" href="../../yili/">易理明辨</a>
+    <a data-nav="xuanji" href="../../xuanji/">五术玄机</a>
+    <button class="index-close" type="button" data-close-index>关闭</button>
+  </div>
+</nav>
+<script src="../../js/site/frame.js"></script>
 </body>
 </html>
