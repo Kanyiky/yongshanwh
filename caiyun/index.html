@@ -43,16 +43,16 @@
         <label class="field">性别<select class="as-choice" data-field="gender" required id="gender"><option value="">请选择</option><option value="male">男</option><option value="female">女</option></select></label>
         <label class="field">历法<select class="as-choice" data-field="cal" id="cal"><option value="solar">公历</option><option value="lunar">农历</option></select></label>
         <div class="date-line">
-          <label class="field"><input id="year" data-field="year" type="number" inputmode="numeric" min="1600" max="2100" required>年</label>
-          <label class="field"><input id="month" data-field="month" type="number" inputmode="numeric" min="1" max="12" required>月</label>
-          <label class="field"><input id="day" data-field="day" type="number" inputmode="numeric" min="1" max="31" required>日</label>
+          <label class="date-field"><span>年</span><input id="year" data-field="year" type="number" inputmode="numeric" min="1600" max="2100" required></label>
+          <label class="date-field"><span>月</span><input id="month" data-field="month" type="number" inputmode="numeric" min="1" max="12" required></label>
+          <label class="date-field"><span>日</span><input id="day" data-field="day" type="number" inputmode="numeric" min="1" max="31" required></label>
         </div>
       </div>
       <div class="band">
         <p class="band-name">时辰</p>
         <div class="time-line">
-          <label class="field"><input id="hour" data-field="hour" type="number" inputmode="numeric" min="0" max="23">时</label>
-          <label class="field"><input id="minute" data-field="minute" type="number" inputmode="numeric" min="0" max="59">分</label>
+          <label class="date-field"><span>时</span><input id="hour" data-field="hour" type="number" inputmode="numeric" min="0" max="23"></label>
+          <label class="date-field"><span>分</span><input id="minute" data-field="minute" type="number" inputmode="numeric" min="0" max="59"></label>
         </div>
         <div class="checks">
           <label class="check"><input id="leap" data-field="leap" type="checkbox" disabled> 农历闰月</label>
@@ -88,7 +88,7 @@
   <div id="bazi-report" class="report" aria-live="polite"></div>
 </main>
 <footer class="colophon">
-  <div><h2>庸善文化</h2><p>探五术之理，溯万法之源。</p><p>联系方式：待补充</p></div>
+  <div><h2>庸善文化</h2><p>探五术之理，溯万法之源。</p></div>
   <div><h2>说明</h2><p><a href="../about/">关于我们</a><a href="../disclaimer/">免责声明</a><a href="../privacy/">隐私政策</a></p></div>
   <div><h2>馆藏</h2><p><a href="../collection/">五术典藏</a><a href="../yili/">易理明辨</a><a href="../xuanji/">五术玄机</a></p></div>
 </footer>
