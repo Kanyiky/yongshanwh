@@ -21,6 +21,8 @@
     var rows = [];
     form.querySelectorAll("[data-step] input, [data-step] select, [data-step] textarea").forEach(function (node) {
       if (node.type === "hidden") return;
+      var cover = node.closest("[hidden]");
+      if (cover && !cover.hasAttribute("data-step")) return;
       var name = labelOf(node);
       if (!name) return;
       rows.push("<li><span>" + name + "</span><b>" + valueOf(node).replace(/</g, "") + "</b></li>");

@@ -26,7 +26,8 @@
       <a href="../zhishi/">命理知识</a>
     </nav>
   </header>
-  <main class="wrap tool">
+  <main class="wrap tool dossier dossier-wealth">
+    <p class="spine">财星</p>
     <p class="eyebrow">财运事业</p>
     <h1>财星、格局与流年</h1>
     <p class="hint no-print">这一页只展示事业、财运、大运和流年，依据仍是同一张八字。不是投资建议，也不保证财富。</p>
@@ -63,7 +64,7 @@
           <label class="field">时（东八区）<input id="hour" data-field="hour" type="number" inputmode="numeric" min="0" max="23"></label>
           <label class="field">分<input id="minute" data-field="minute" type="number" inputmode="numeric" min="0" max="59"></label>
         </div>
-        <label class="field">参照城市（只填东经）
+        <div data-place hidden><label class="field">参照城市（只填东经）
           <select id="city" data-field="city">
             <option value="">手填东经</option>
             <option value="116.4">北京 116.4°</option>
@@ -93,8 +94,7 @@
             <option value="151.2">悉尼 151.2°</option>
             <option value="-123.1">温哥华 -123.1°</option>
           </select>
-        </label>
-        <label class="field">东经<input id="lon" data-field="lon" type="number" step="0.1" disabled></label>
+        </label><label class="field">东经<input id="lon" data-field="lon" type="number" step="0.1" disabled></label></div>
       </div>
       <div class="checks">
         <label class="check"><input id="leap" data-field="leap" type="checkbox" disabled> 农历闰月</label>

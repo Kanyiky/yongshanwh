@@ -93,11 +93,29 @@ body {
   color: #F3F0E8;
 }
 
-.resource-card, .search-box input, input, select {
-  background: #E8E3D9;
+.resource-card, input, select {
+  background: transparent;
   border-color: #D9D1C2;
   color: #292A25;
 }
+.search-box {
+  max-width: 16rem !important;
+  margin: 12px 0 28px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.search-box input {
+  height: 40px !important;
+  padding: 0 0 6px 1.6em !important;
+  border: 0 !important;
+  border-bottom: 1px solid #292A25 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.search-box input:focus { background: transparent !important; border-bottom-color: #8E493E !important; }
 
 .archive-foot {
   border-top-color: rgba(41, 42, 37, 0.14);

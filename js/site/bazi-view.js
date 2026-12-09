@@ -72,19 +72,31 @@ var BaziReport = (function () {
       html += "<h3>四柱命盘</h3>" + pillars(variant);
       BaziText.describe(result, variant).forEach(function (section) {
         if (!wants(mode, section.title)) return;
-        html += "<section><h3>" + esc(section.title) + "</h3>";
+        html += '<details class="ms-fold" open><summary>' + esc(section.title) + "</summary>";
         if (section.title === "五行分布") html += meters(variant.elements);
-        html += paragraphs(section) + "</section>";
+        html += paragraphs(section) + "</details>";
       });
       if (mode !== "love") {
-        html += "<section><h3>大运</h3>" + dayun(variant) + "</section>";
-        html += "<section><h3>流年</h3><p class=\"basis\">" + esc(BaziText.flowLines(variant, result.hourUnknown)[0]) + "</p>" + flows(variant, result.hourUnknown) + "</section>";
+        html += '<details class="ms-fold" open><summary>大运</summary>' + dayun(variant) + "</details>";
+        html += '<details class="ms-fold" open><summary>流年</summary><p class="basis">' + esc(BaziText.flowLines(variant, result.hourUnknown)[0]) + "</p>" + flows(variant, result.hourUnknown) + "</details>";
       }
     });
     html += '<div class="report-actions no-print"><button class="btn copy-report" type="button">复制结果</button><button class="btn print-report" type="button">打印 / 保存 PDF</button></div><p class="basis no-print copy-status"></p>';
     html += '<p class="no-print"><button class="btn reopen" type="button">重新填写</button></p>';
     html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
     out.innerHTML = html;
+    var nav = document.createElement("nav");
+    nav.className = "chapter-nav";
+    out.querySelectorAll("h3, .ms-fold > summary").forEach(function (node, i) {
+      var target = node.closest(".ms-fold") || node;
+      target.id = "sec-" + i;
+      var link = document.createElement("a");
+      link.href = "#sec-" + i;
+      link.textContent = node.textContent;
+      nav.appendChild(link);
+    });
+    var head = out.querySelector(".report-head");
+    if (head && nav.childNodes.length) head.insertAdjacentElement("afterend", nav);
     var tool = out.closest(".tool");
     if (tool) tool.classList.add("has-result");
     out.querySelector(".copy-report").addEventListener("click", function () {
