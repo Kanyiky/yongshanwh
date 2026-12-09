@@ -16,6 +16,8 @@ load("js/yili/tables.js");
 load("js/xuanji/truesun.js");
 load("js/xuanji/liuyao.js");
 load("js/xuanji/liuren.js");
+load("js/site/bazi-core.js");
+load("js/site/bazi-text.js");
 load("js/xuanji/selftest.js");
 var rows = runSelfTest();
 var failed = rows.filter(function (row) { return !row.ok; });
