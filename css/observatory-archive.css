@@ -34,6 +34,8 @@ body .sidebar .nav,
 body .nav-toggle,
 body label.menu-btn { display: none !important; }
 body > header.moon-nav { display: grid !important; }
+.moon-nav .brand { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; min-width: max-content; }
+.moon-nav .brand strong, .moon-nav .brand small { display: block !important; white-space: nowrap !important; }
 .page-header h1, .brand-name, h1, h2, .category-name, .resource-card h3, .visual-tile .tile-title {
   font-family: "Noto Serif SC", "Songti SC", serif !important;
   font-weight: 400 !important;
@@ -125,7 +127,10 @@ body > header.moon-nav { display: grid !important; }
 }
 .resource-actions { justify-self: end; white-space: nowrap !important; }
 .resource-card h3 { color: #E9E4DC !important; }
-.archive-foot, .archive-foot a { color: #AAA9B7 !important; border-color: rgba(233, 228, 220, 0.14) !important; }
+.archive-foot a { color: #AAA9B7 !important; }
+.archive-foot .foot-brand strong { color: #E9E4DC !important; }
+.archive-foot .foot-brand p { color: #C9C3D7 !important; }
+.archive-foot .foot-copy { color: #77798B !important; }
 .btn, .btn-primary, .btn:hover, .btn.active {
   background: transparent !important;
   color: #E9E4DC !important;
@@ -140,7 +145,41 @@ body > header.moon-nav { display: grid !important; }
 .teach-step, .pillar-table, .pillar-table th, .pillar-table td { color: #E9E4DC !important; }
 .page-header h1, .page-header, .pillar-table th:first-child { writing-mode: horizontal-tb !important; }
 .tool-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; margin-top: 20px; }
-.tool-form .check, .tool-form .btn, .tool-form .disclaimer { grid-column: 1 / -1; }
+.tool-form .btn, .tool-form .disclaimer { grid-column: 1 / -1; }
+#bazi-form.tool-form { display: block !important; }
+#bazi-form .xj-dates {
+  display: grid;
+  grid-template-columns: 8em repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+#bazi-form .xj-switches { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-top: 16px; }
+#bazi-form .field input, #bazi-form .field select { width: 100% !important; min-width: 0 !important; }
+#bazi-form .check {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  width: auto !important;
+  margin: 0;
+  padding: 8px 14px !important;
+  border: 1px solid rgba(233, 228, 220, 0.28) !important;
+  border-radius: 999px !important;
+  background: #171A26 !important;
+  color: #E9E4DC !important;
+  white-space: nowrap;
+}
+#bazi-form .check input { width: 14px !important; min-height: 0 !important; height: 14px; accent-color: #C9C3D7; }
+#bazi-form .xj-switches .field { width: 8em; }
+#bazi-form .btn { grid-column: auto !important; margin-right: 16px; }
+.wx-svg text { fill: #1C1E28 !important; }
+.wx-svg .node circle { fill: #E9E2D6 !important; stroke: #292923 !important; stroke-width: 1.5; }
+.wx-svg line { stroke: #E9E4DC !important; }
+.wx-svg line.dim { opacity: 0.42 !important; }
+.wx-svg line.hot, .wx-svg line.hot.sheng { opacity: 1 !important; stroke: #C9C3D7 !important; }
+.wx-svg marker path { fill: #E9E4DC !important; }
+.wx-legend, .wx-legend span { color: #E9E4DC !important; }
+.wx-legend i { border-top-color: #E9E4DC !important; opacity: 1 !important; }
+.wx-legend .ke-key { opacity: 1 !important; border-top-color: #C9C3D7 !important; }
 .tool-form input, .tool-form select, .field input, .field select, .search-box input {
   background: #171A26 !important;
   color: #E9E4DC !important;
@@ -162,6 +201,13 @@ body > header.moon-nav { display: grid !important; }
 @media (max-width: 800px) {
   body > header.moon-nav { grid-template-columns: 1fr auto !important; }
   .tool-form { grid-template-columns: 1fr 1fr; }
+  #bazi-form .xj-dates { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #bazi-form .xj-dates .field:first-child { grid-column: 1 / -1; }
+  #bazi-form .xj-dates .field:nth-child(2),
+  #bazi-form .xj-dates .field:nth-child(3),
+  #bazi-form .xj-dates .field:nth-child(4) { grid-column: span 2; }
+  #bazi-form .xj-dates .field:nth-child(5),
+  #bazi-form .xj-dates .field:nth-child(6) { grid-column: span 3; }
   .category-card { grid-template-columns: 2.4em 3.2em minmax(0, 1fr) auto !important; }
   .category-name { grid-column: 3; }
   .category-desc { grid-column: 3; grid-row: 2; }
