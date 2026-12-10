@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紫微斗数_十二宫命盘_庸善文化</title>
+  <meta name="description" content="按公历和出生时辰排紫微十二宫。使用 iztro 默认规则。" />
+  <link rel="stylesheet" href="../css/fonts.css" />
+  <link rel="stylesheet" href="../css/observatory.css" />
+</head>
+<body class="desk" data-here="ziwei">
+<header class="moon-nav">
+  <a class="brand" href="../"><strong>庸善文化</strong><small>YONG SHAN CULTURE</small></a>
+  <nav class="moon-links">
+    <a data-nav="home" href="../">观象首页</a>
+    <a href="../#spectrum">测算体系</a>
+    <a data-nav="zhishi" href="../zhishi/">文化典籍</a>
+    <a data-nav="about" href="../about/">关于庸善</a>
+  </nav>
+  <a class="explore" href="../#spectrum">开始探索 ↗</a>
+  <button class="menu-open" type="button" data-open-index>菜单</button>
+</header>
+<div class="moon-drawer" id="index" hidden>
+  <button type="button" data-close-index>关闭</button>
+  <a data-nav="home" href="../">观象首页</a>
+  <a href="../#spectrum">测算体系</a>
+  <a data-nav="bazi" href="../bazi/">八字命理</a>
+  <a data-nav="ziwei" href="../ziwei/">紫微斗数</a>
+  <a data-nav="yinyuan" href="../yinyuan/">姻缘桃花</a>
+  <a data-nav="caiyun" href="../caiyun/">财运事业</a>
+  <a data-nav="zhouyi" href="../zhouyi/">周易占卜</a>
+  <a data-nav="zonghe" href="../zonghe/">综合命理</a>
+  <p class="quiet">文化典籍</p>
+  <a href="../zhishi/">知识</a>
+  <a href="../collection/">五术典藏</a>
+  <a href="../yili/">易理明辨</a>
+  <a href="../xuanji/">五术玄机</a>
+  <a data-nav="about" href="../about/">关于庸善</a>
+</div>
+<main class="tool folio">
+  <p class="folio-kicker">星 · 十二宫</p>
+  <h1>安星</h1>
+  <p class="folio-lead">公历与十二时辰。规则是 iztro 的默认排法。文字只根据排出的宫和主星。</p>
+  <form id="ziwei-form" class="ink-form no-print" data-wizard data-sheet method="post" autocomplete="off">
+    <div data-step="1">
+      <div class="date-line">
+        <label class="date-field"><span>年</span><input id="zw-year" type="number" inputmode="numeric" required></label>
+        <label class="date-field"><span>月</span><input id="zw-month" type="number" inputmode="numeric" min="1" max="12" required></label>
+        <label class="date-field"><span>日</span><input id="zw-day" type="number" inputmode="numeric" min="1" max="31" required></label>
+      </div>
+      <p class="band-name">时辰</p>
+      <label class="field">时辰<select class="as-choice" id="zw-time"><option value="0">早子</option><option value="1">丑</option><option value="2">寅</option><option value="3">卯</option><option value="4">辰</option><option value="5">巳</option><option value="6">午</option><option value="7">未</option><option value="8">申</option><option value="9">酉</option><option value="10">戌</option><option value="11">亥</option><option value="12">晚子</option></select></label>
+      <label class="field">性别<select class="as-choice" id="zw-gender" required><option value="">请选择</option><option>女</option><option>男</option></select></label>
+      <button class="sample-link" type="button" id="zw-sample-1">样例 2000-08-16 寅时 女</button>
+      <button class="sample-link" type="button" id="zw-sample-2">样例 1984-02-15 午时 男</button>
+    </div>
+  </form>
+  <div id="ziwei-report" class="report" aria-live="polite"></div>
+</main>
+<footer class="colophon">
+  <div class="foot-brand"><strong>庸善文化</strong><p>探五术之理，溯万法之源。</p></div>
+  <nav class="foot-nav"><a href="../about/">关于我们</a><a href="../disclaimer/">免责声明</a><a href="../privacy/">隐私政策</a><a href="../collection/">五术典藏</a><a href="../yili/">易理明辨</a><a href="../xuanji/">五术玄机</a></nav>
+  <p class="foot-copy">© 庸善文化</p>
+</footer>
+<script src="../vendor/iztro/iztro.min.js"></script>
+<script src="../js/site/ziwei-core.js"></script>
+<script src="../js/site/ziwei-text.js"></script>
+<script src="../js/site/flow.js"></script>
+<script src="../js/site/ziwei-view.js"></script>
+<script src="../js/site/frame.js"></script>
+<script src="../js/site/chrome.js"></script>
+</body>
+</html>

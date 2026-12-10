@@ -12,22 +12,48 @@
   <link rel="stylesheet" href="../../css/modules.css" />
   <link rel="stylesheet" href="../../css/teach.css" />
   <link rel="stylesheet" href="../../css/mobile.css" />
+  <link rel="stylesheet" href="../../css/neo-archive.css" />
+<link rel="stylesheet" href="../../css/observatory.css" />
+<link rel="stylesheet" href="../../css/observatory-archive.css" />
 </head>
-<body>
-  <div class="app">
+<body data-here="yili">
+  <header class="moon-nav">
+  <a class="brand" href="../../"><strong>庸善文化</strong><small>YONG SHAN CULTURE</small></a>
+  <nav class="moon-links">
+    <a data-nav="home" href="../../">观象首页</a>
+    <a href="../../#spectrum">测算体系</a>
+    <a data-nav="zhishi" href="../../zhishi/">文化典籍</a>
+    <a data-nav="about" href="../../about/">关于庸善</a>
+  </nav>
+  <a class="explore" href="../../#spectrum">开始探索 ↗</a>
+  <button class="menu-open" type="button" data-open-index>菜单</button>
+</header>
+<div class="moon-drawer" id="index" hidden>
+  <button type="button" data-close-index>关闭</button>
+  <a data-nav="home" href="../../">观象首页</a>
+  <a href="../../#spectrum">测算体系</a>
+  <a data-nav="bazi" href="../../bazi/">八字命理</a>
+  <a data-nav="ziwei" href="../../ziwei/">紫微斗数</a>
+  <a data-nav="yinyuan" href="../../yinyuan/">姻缘桃花</a>
+  <a data-nav="caiyun" href="../../caiyun/">财运事业</a>
+  <a data-nav="zhouyi" href="../../zhouyi/">周易占卜</a>
+  <a data-nav="zonghe" href="../../zonghe/">综合命理</a>
+  <p class="quiet">文化典籍</p>
+  <a href="../../zhishi/">知识</a>
+  <a href="../../collection/">五术典藏</a>
+  <a href="../../yili/">易理明辨</a>
+  <a href="../../xuanji/">五术玄机</a>
+  <a data-nav="about" href="../../about/">关于庸善</a>
+</div>
+<div class="app">
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-name">庸善文化</div>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M9 22.5 16 11l7 11.5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16.5" r="1.3" fill="currentColor"/></svg><div class="brand-name">庸善文化</div>
         <div class="brand-line"></div>
       </div>
       <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
       <label class="menu-btn" for="nav-toggle"><span></span><span></span><span class="sr">菜单</span></label>
-      <nav class="nav">
-        <a class="nav-item" href="../../">首页</a>
-        <a class="nav-item" href="../../collection/">五术典藏</a>
-        <a class="nav-item active" href="../../yili/">易理明辨</a>
-        <a class="nav-item" href="../../xuanji/">五术玄机</a>
-      </nav>
+      <nav class="nav"><a class="nav-item" href="../../">首页</a><a class="nav-item" href="../../bazi/">八字命理</a><a class="nav-item" href="../../ziwei/">紫微斗数</a><a class="nav-item" href="../../yinyuan/">姻缘桃花</a><a class="nav-item" href="../../caiyun/">财运事业</a><a class="nav-item" href="../../zhouyi/">周易占卜</a><a class="nav-item" href="../../zhishi/">命理知识</a></nav>
     </aside>
     <main class="main">
       <header class="page-header">
@@ -51,5 +77,11 @@
   <script src="../../js/yili/quiz.js"></script>
   <script src="../../js/nav-transition.js"></script>
   <script src="../../js/mobile-nav.js"></script>
+<footer class="archive-foot">
+  <div class="foot-brand"><strong>庸善文化</strong><p>探五术之理，溯万法之源。</p></div>
+  <nav class="foot-nav"><a href="../../">首页</a><a href="../../bazi/">八字命理</a><a href="../../ziwei/">紫微斗数</a><a href="../../yinyuan/">姻缘桃花</a><a href="../../caiyun/">财运事业</a><a href="../../zhouyi/">周易占卜</a><a href="../../zhishi/">命理知识</a><a href="../../collection/">五术典藏</a><a href="../../yili/">易理明辨</a><a href="../../xuanji/">五术玄机</a></nav>
+  <p class="foot-copy">© 庸善文化</p>
+</footer>
+<script src="../../js/site/frame.js"></script>
 </body>
 </html>
