@@ -1,7 +1,7 @@
 /* 典藏、明辨、玄机换馆藏底，并收起旧侧栏。条目本身不删。 */
 
-body { background: #E6DFD2 !important; color: #252923 !important; }
-.app { display: block !important; background: #E6DFD2 !important; }
+body { background: #11131C !important; color: #E9E4DC !important; }
+.app { display: block !important; background: #11131C !important; }
 .sidebar, .nav-toggle, .menu-btn, .brand-line { display: none !important; }
 .main {
   margin: 0 auto !important;
@@ -14,7 +14,7 @@ body { background: #E6DFD2 !important; color: #252923 !important; }
   font-family: "Noto Serif SC", "Songti SC", serif !important;
   font-weight: 400 !important;
   letter-spacing: 0.08em;
-  color: #252923 !important;
+  color: #E9E4DC !important;
 }
 .search-box {
   max-width: none !important;
@@ -26,10 +26,10 @@ body { background: #E6DFD2 !important; color: #252923 !important; }
 .search-box input {
   background: transparent !important;
   border: 0 !important;
-  border-bottom: 1px solid #252923 !important;
+  border-bottom: 1px solid rgba(233,228,220,0.28) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  color: #252923 !important;
+  color: #E9E4DC !important;
 }
 #categoryGrid { max-width: 880px; }
 .category-card {
@@ -53,7 +53,7 @@ body { background: #E6DFD2 !important; color: #252923 !important; }
 }
 .btn, .btn-primary, .btn:hover, .btn.active {
   background: transparent !important;
-  color: #252923 !important;
+  color: #E9E4DC !important;
   border: 0 !important;
   border-bottom: 1px solid #998367 !important;
   border-radius: 0 !important;
@@ -68,6 +68,6 @@ body { background: #E6DFD2 !important; color: #252923 !important; }
   background: rgba(37, 41, 35, 0.06);
 }
 .switch .btn { border-bottom: 0 !important; border-radius: 999px !important; padding: 8px 16px !important; }
-.switch .btn.active { background: #252923 !important; color: #E6DFD2 !important; }
+.switch .btn.active { background: #E9E4DC !important; color: #11131C !important; }
 .teach-bar { max-width: 28em; }
 .teach-step { font-family: "Noto Serif SC", "Songti SC", serif; letter-spacing: 0.16em; }

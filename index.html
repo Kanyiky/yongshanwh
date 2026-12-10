@@ -4,74 +4,106 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>庸善文化_知命而行观势而为</title>
-  <meta name="description" content="庸善文化，东方观象馆。探五术之理，溯万法之源。知命而行，观势而为。" />
+  <meta name="description" content="庸善文化。探五术之理，溯万法之源。知命而行，观势而为。" />
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/observatory.css" />
 </head>
 <body class="hall" data-here="home">
-<a class="seal" href="./">庸</a>
-<button class="index-btn" type="button" data-open-index>索引</button>
-<nav class="index" id="index" hidden>
-  <div>
-    <p>术数谱系</p>
-    <a data-nav="home" href="./">序厅</a>
-    <a data-nav="bazi" href="bazi/">八字命理</a>
-    <a data-nav="ziwei" href="ziwei/">紫微斗数</a>
-    <a data-nav="yinyuan" href="yinyuan/">姻缘桃花</a>
-    <a data-nav="caiyun" href="caiyun/">财运事业</a>
-    <a data-nav="zhouyi" href="zhouyi/">周易占卜</a>
-    <a data-nav="zonghe" href="zonghe/">综合命理</a>
-  </div>
-  <div class="index-side">
-    <p>馆藏</p>
-    <a data-nav="zhishi" href="zhishi/">知识</a>
-    <a data-nav="about" href="about/">关于</a>
-    <a data-nav="collection" href="collection/">五术典藏</a>
-    <a data-nav="yili" href="yili/">易理明辨</a>
-    <a data-nav="xuanji" href="xuanji/">五术玄机</a>
-    <button class="index-close" type="button" data-close-index>关闭</button>
-  </div>
-</nav>
+<header class="moon-nav">
+  <a class="brand" href="./"><strong>庸善文化</strong><small>YONG SHAN CULTURE</small></a>
+  <nav class="moon-links">
+    <a class="is-here" href="./">观象首页</a>
+    <a href="#spectrum">测算体系</a>
+    <a href="#archive">文化典籍</a>
+    <a href="about/">关于庸善</a>
+  </nav>
+  <a class="explore" href="#spectrum">开始探索 ↗</a>
+  <button class="menu-open" type="button" data-open-index>菜单</button>
+</header>
+<div class="moon-drawer" id="index" hidden>
+  <button type="button" data-close-index>关闭</button>
+  <a data-nav="home" href="./">观象首页</a>
+  <a href="#spectrum">测算体系</a>
+  <a href="bazi/">八字命理</a>
+  <a href="ziwei/">紫微斗数</a>
+  <a href="yinyuan/">姻缘桃花</a>
+  <a href="caiyun/">财运事业</a>
+  <a href="zhouyi/">周易占卜</a>
+  <a href="zonghe/">综合命理</a>
+  <p class="quiet">文化典籍</p>
+  <a href="zhishi/">知识</a>
+  <a href="collection/">五术典藏</a>
+  <a href="yili/">易理明辨</a>
+  <a href="xuanji/">五术玄机</a>
+  <a href="about/">关于庸善</a>
+</div>
 <main>
-  <section class="foyer">
-    <div class="stage">
-      <p class="foyer-slogan">探五术之理，溯万法之源。</p>
-      <div class="stage-main">
-        <h1><span>知命而行，</span><span class="foyer-b">观势而为。</span></h1>
-        <div class="plaque visual-wrap">
-          <div class="gz" id="gz"></div>
-          <svg id="compass" class="compass" viewBox="-400 -400 800 800" aria-label="镂空罗盘"></svg>
-        </div>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">ORIENTAL ASTROLOGY / 001</p>
+      <h1><span>知命而行，</span><span>观势而为。</span></h1>
+      <p class="slogan">探五术之理，溯万法之源。</p>
+      <p class="lead">以东方传统术数为基础，探索命理格局、人生关系与岁运变化。</p>
+      <div class="hero-actions">
+        <a class="text-btn" href="#spectrum">开启探索</a>
+        <a class="text-btn" href="#method">了解术数体系</a>
       </div>
-      <div class="stage-foot">
-        <a class="threshold" href="#spectrum">入馆 · 术数谱系</a>
-        <div class="foyer-time" id="today"><p>正在取当日历法。</p></div>
-      </div>
+    </div>
+    <div class="hero-compass visual-wrap">
+      <div class="gz" id="gz"></div>
+      <svg id="compass" class="compass" viewBox="-400 -400 800 800" aria-label="镂空罗盘"></svg>
     </div>
   </section>
-  <section class="spectrum" id="spectrum">
-    <div class="measure">
-    <p class="spectrum-kicker">谱系</p>
-    <h2>六种看法，各走各的门</h2>
-    <ol class="spec-list">
-      <li><a href="bazi/"><em>01</em><strong>八字命理</strong><span>四柱、五行、大运、流年</span></a></li>
-      <li><a href="ziwei/"><em>02</em><strong>紫微斗数</strong><span>十二宫与主星</span></a></li>
-      <li><a href="yinyuan/"><em>03</em><strong>姻缘桃花</strong><span>一个人，或左右两张盘</span></a></li>
-      <li><a href="caiyun/"><em>04</em><strong>财运事业</strong><span>财星、格局与岁运</span></a></li>
-      <li><a href="zhouyi/"><em>05</em><strong>周易占卜</strong><span>手填六爻，或记下铜钱</span></a></li>
-      <li><a href="zonghe/"><em>06</em><strong>综合命理</strong><span>尚未有总论</span></a></li>
-    </ol>
+  <section class="info-strip">
+    <span>THE STUDY OF TIME</span>
+    <span>天时 · 命局 · 星曜 · 卦象</span>
+    <a href="#archive">EXPLORE THE ARCHIVE ↗</a>
+  </section>
+  <section class="path" id="spectrum">
+    <div>
+      <p class="en">THE PATH OF ORIENTAL ARTS</p>
+      <h2>循术而入</h2>
     </div>
+    <ol class="path-list">
+      <li><a href="bazi/"><em>01</em><span><strong>八字命理</strong>四柱 · 五行 · 岁运</span><i>↗</i></a></li>
+      <li><a href="ziwei/"><em>02</em><span><strong>紫微斗数</strong>星曜 · 宫位 · 运限</span><i>↗</i></a></li>
+      <li><a href="yinyuan/"><em>03</em><span><strong>姻缘桃花</strong>情感 · 缘分 · 关系</span><i>↗</i></a></li>
+      <li><a href="caiyun/"><em>04</em><span><strong>财运事业</strong>财势 · 事业 · 机遇</span><i>↗</i></a></li>
+      <li><a href="zhouyi/"><em>05</em><span><strong>周易占卜</strong>卦象 · 变化 · 趋势</span><i>↗</i></a></li>
+      <li><a href="zonghe/"><em>06</em><span><strong>综合命理</strong>多体系综合参考</span><i>↗</i></a></li>
+    </ol>
+  </section>
+  <section class="method" id="method">
+    <p class="en">THE ART OF ORIENTAL METAPHYSICS</p>
+    <h2>观象之法</h2>
+    <div class="concepts">
+      <article><b>01</b><h3>天时</h3><p>历法、节气和干支，只取站内历算能给出的结果。</p></article>
+      <article><b>02</b><h3>命局</h3><p>四柱、五行、十神、大运、流年，按既定规则排出。</p></article>
+      <article><b>03</b><h3>星曜</h3><p>紫微十二宫与主星，沿用现有排盘，不另立流派。</p></article>
+      <article><b>04</b><h3>卦象</h3><p>卦来自手填的六爻或记下的铜钱，不由句子自动生成。</p></article>
+    </div>
+  </section>
+  <section class="knowledge" id="archive">
+    <p class="en">ARCHIVE &amp; KNOWLEDGE</p>
+    <h2>典籍与注疏</h2>
+    <ul class="know-list">
+      <li><a href="yili/gua/"><b>六十四卦</b><span>卦画、经文、错综互变</span></a></li>
+      <li><a href="yili/wuxing/"><b>五行</b><span>生克、旺相休囚死</span></a></li>
+      <li><a href="yili/ganzhi/"><b>天干地支</b><span>六十甲子</span></a></li>
+      <li><a href="yili/dianji/"><b>典籍进阶</b><span>站内已有的分阶阅读</span></a></li>
+      <li><a href="collection/"><b>五术典藏</b><span>263 条，九类，供查阅</span></a></li>
+      <li><a href="zhishi/"><b>知识中心</b><span>只链已有页面</span></a></li>
+    </ul>
   </section>
 </main>
-<footer class="colophon">
-  <div><h2>庸善文化</h2><p>探五术之理，溯万法之源。</p></div>
-  <div><h2>说明</h2><p><a href="about/">关于我们</a><a href="disclaimer/">免责声明</a><a href="privacy/">隐私政策</a></p></div>
-  <div><h2>馆藏</h2><p><a href="collection/">五术典藏</a><a href="yili/">易理明辨</a><a href="xuanji/">五术玄机</a></p></div>
+<footer class="moon-foot">
+  <strong>庸善文化</strong>
+  <span>探五术之理，溯万法之源。</span>
+  <span><a href="about/">关于</a><a href="disclaimer/">声明</a><a href="privacy/">隐私</a><a href="collection/">典藏</a><a href="yili/">明辨</a><a href="xuanji/">玄机</a></span>
 </footer>
 <script src="vendor/lunar-javascript/lunar.js"></script>
-<script src="js/site/today.js"></script>
 <script src="js/site/compass.js"></script>
 <script src="js/site/frame.js"></script>
+<script src="js/site/chrome.js"></script>
 </body>
 </html>

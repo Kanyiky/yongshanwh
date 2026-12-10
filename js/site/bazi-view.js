@@ -55,7 +55,7 @@ var BaziReport = (function () {
       return;
     }
     var title = mode === "wealth" ? "财运与事业" : mode === "love" ? "个人感情" : "八字报告";
-    var html = '<h2 class="report-title" tabindex="-1">' + title + '</h2><div class="report-head">';
+    var html = '<header class="report-cover"><p class="report-en">BAZI ARCHIVE</p><h2 class="report-title" tabindex="-1">' + title + '</h2><div class="report-head">';
     if (result.name) html += "<p>称呼：" + esc(result.name) + "</p>";
     html += "<p>性别：" + esc(result.genderLabel) + "</p><p>" + esc(result.calendarNote) + "</p>";
     if (result.trueSun.note) html += "<p>" + esc(result.trueSun.note) + "</p>";
@@ -63,7 +63,7 @@ var BaziReport = (function () {
     if (mode === "wealth") html += "<p>这里只根据财星、格局、大运和流年来写。不是投资建议，也不保证财富。</p>";
     if (mode === "love") html += "<p>个人感情只看这张盘里的配偶星：男命看财星，女命看官星。不按生肖下判断。</p>";
     result.warnings.forEach(function (warning) { html += '<p class="warn">' + esc(warning) + "</p>"; });
-    html += "</div>";
+    html += "</div></header><div class=\"report-body\">";
     result.variants.forEach(function (variant, index) {
       if (result.variants.length > 1 || result.hourUnknown) {
         html += "<h3>" + esc((result.variants.length > 1 ? "时段 " + (index + 1) + " " : "") + variant.label) + "</h3>";
@@ -83,7 +83,7 @@ var BaziReport = (function () {
     });
     html += '<div class="report-actions no-print"><button class="act copy-report" type="button">复制结果</button><button class="act print-report" type="button">打印 / 保存 PDF</button></div><p class="basis no-print copy-status"></p>';
     html += '<p class="no-print"><button class="reopen" type="button">重新填写</button></p>';
-    html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
+    html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p></div>";
     out.innerHTML = html;
     var jump = document.createElement("details");
     jump.className = "toc-jump";

@@ -1,6 +1,6 @@
 /* 顶栏滚动和重新填写。尊重减少动态。 */
 (function () {
-  var bar = document.querySelector(".topbar, .sidebar");
+  var bar = document.querySelector(".moon-nav, .topbar, .sidebar");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (bar) {
     var onScroll = function () {
