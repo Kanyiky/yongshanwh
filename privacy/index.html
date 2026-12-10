@@ -6,47 +6,50 @@
   <title>隐私政策_庸善文化</title>
   <meta name="description" content="出生资料只留在当前页面，不进入网址，本站也不接收这些资料。" />
   <link rel="stylesheet" href="../css/fonts.css" />
-  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/observatory.css" />
 </head>
-<body class="site">
-  <header class="topbar">
-    <a class="logo" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M9 22.5 16 11l7 11.5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16.5" r="1.3" fill="currentColor"/></svg><span>庸善文化</span></a>
-    <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
-    <label class="menu-btn" for="nav-toggle"><span></span><span></span><span class="sr">菜单</span></label>
-    <nav class="menu">
-      <a href="../">首页</a><a href="../bazi/">八字命理</a><a href="../ziwei/">紫微斗数</a><a href="../yinyuan/">姻缘桃花</a><a href="../caiyun/">财运事业</a><a href="../zhouyi/">周易占卜</a><a href="../zhishi/">命理知识</a>
-    </nav>
-  </header>
-  <main class="wrap">
-    <article class="sheet">
-
-      <p class="eyebrow">隐私政策</p>
-      <h1>出生资料不进网址</h1>
-      <div class="prose">
-        <p>出生日期、时间、地点和称呼只留在这台设备的当前页面里，用来当场计算。</p>
-        <p>这些资料不会写进网址。表单字段不带名称，因此即使页面被提交，出生资料也不会出现在地址里。本站没有账户，也没有服务器接收测算表单。</p>
-        <p>本阶段不做分享链接。一份不暴露出生资料、又能在另一台设备打开同一份报告的链接，需要把资料存到别处。本站没有这种存储。若要留下报告，请使用复制，或用浏览器的打印功能保存 PDF。</p>
-        <p>易理明辨的自测进度写在本机 localStorage，和测算资料不是一回事。清除网站数据后，进度会消失。</p>
-      </div>
-
-    </article>
-  </main>
-  <footer class="site-foot">
-    <div class="wrap foot-grid">
-      <div>
-        <h2>庸善文化</h2>
-        
-      </div>
-      <div>
-        <h2>说明</h2>
-        <p><a href="../about/">关于我们</a><a href="../disclaimer/">免责声明</a><a href="../privacy/">隐私政策</a></p>
-      </div>
-      <div>
-        <h2>原有栏目</h2>
-        <p><a href="../collection/">五术典藏</a><a href="../yili/">易理明辨</a><a href="../xuanji/">五术玄机</a></p>
-      </div>
-    </div>
-  </footer>
-<script src="../js/site/chrome.js"></script>
+<body class="read">
+<header class="moon-nav">
+  <a class="brand" href="../"><strong>庸善文化</strong><small>YONG SHAN CULTURE</small></a>
+  <nav class="moon-links">
+    <a data-nav="home" href="../">观象首页</a>
+    <a href="../#spectrum">测算体系</a>
+    <a data-nav="zhishi" href="../zhishi/">文化典籍</a>
+    <a data-nav="about" href="../about/">关于庸善</a>
+  </nav>
+  <a class="explore" href="../#spectrum">开始探索 ↗</a>
+  <button class="menu-open" type="button" data-open-index>菜单</button>
+</header>
+<div class="moon-drawer" id="index" hidden>
+  <button type="button" data-close-index>关闭</button>
+  <a data-nav="home" href="../">观象首页</a>
+  <a href="../#spectrum">测算体系</a>
+  <a data-nav="bazi" href="../bazi/">八字命理</a>
+  <a data-nav="ziwei" href="../ziwei/">紫微斗数</a>
+  <a data-nav="yinyuan" href="../yinyuan/">姻缘桃花</a>
+  <a data-nav="caiyun" href="../caiyun/">财运事业</a>
+  <a data-nav="zhouyi" href="../zhouyi/">周易占卜</a>
+  <a data-nav="zonghe" href="../zonghe/">综合命理</a>
+  <p class="quiet">文化典籍</p>
+  <a href="../zhishi/">知识</a>
+  <a href="../collection/">五术典藏</a>
+  <a href="../yili/">易理明辨</a>
+  <a href="../xuanji/">五术玄机</a>
+  <a data-nav="about" href="../about/">关于庸善</a>
+</div>
+<main class="reading">
+  <p class="reading-mark">隐私政策</p>
+  <h1>出生资料不进网址</h1>
+  <p>出生日期、时间、地点和称呼只留在这台设备的当前页面里，用来当场计算。</p>
+  <p>这些资料不会写进网址。表单字段不带名称，因此即使页面被提交，出生资料也不会出现在地址里。本站没有账户，也没有服务器接收测算表单。</p>
+  <p>本阶段不做分享链接。一份不暴露出生资料、又能在另一台设备打开同一份报告的链接，需要把资料存到别处。本站没有这种存储。若要留下报告，请使用复制，或用浏览器的打印功能保存 PDF。</p>
+  <p>易理明辨的自测进度写在本机 localStorage，和测算资料不是一回事。清除网站数据后，进度会消失。</p>
+</main>
+<footer class="colophon">
+  <div><h2>庸善文化</h2><p>探五术之理，溯万法之源。</p></div>
+  <div><h2>说明</h2><p><a href="../about/">关于我们</a><a href="../disclaimer/">免责声明</a><a href="../privacy/">隐私政策</a></p></div>
+  <div><h2>馆藏</h2><p><a href="../collection/">五术典藏</a><a href="../yili/">易理明辨</a><a href="../xuanji/">五术玄机</a></p></div>
+</footer>
+<script src="../js/site/frame.js"></script>
 </body>
 </html>

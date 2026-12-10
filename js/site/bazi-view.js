@@ -17,8 +17,8 @@ var BaziReport = (function () {
     var order = [["year", "年柱"], ["month", "月柱"], ["day", "日柱"], ["time", "时柱"]];
     return '<ol class="stems">' + order.map(function (item) {
       var pillar = variant.pillars[item[0]];
-      if (!pillar) return "<li><em>时</em><strong>未知</strong><span>不使用默认时辰</span></li>";
-      return "<li><em>" + item[1].slice(0, 1) + "</em><strong>" + esc(pillar.gz) + "</strong><span>" + esc(pillar.stemGod) + " · 藏干 " + esc(pillar.hide.join(" ")) + " · " + esc(pillar.nayin) + "</span></li>";
+      if (!pillar) return '<li class="stem"><em>时</em><strong>未知</strong><span class="pillar-note">不使用默认时辰</span></li>';
+      return '<li class="stem"><em>' + item[1].slice(0, 1) + "</em><strong>" + esc(pillar.gz) + '</strong><span class="pillar-note">' + esc(pillar.stemGod) + " · 藏干 " + esc(pillar.hide.join(" ")) + " · " + esc(pillar.nayin) + "</span></li>";
     }).join("") + "</ol>";
   }
 
@@ -63,7 +63,9 @@ var BaziReport = (function () {
     if (mode === "wealth") html += "<p>这里只根据财星、格局、大运和流年来写。不是投资建议，也不保证财富。</p>";
     if (mode === "love") html += "<p>个人感情只看这张盘里的配偶星：男命看财星，女命看官星。不按生肖下判断。</p>";
     result.warnings.forEach(function (warning) { html += '<p class="warn">' + esc(warning) + "</p>"; });
-    html += "</div></header><div class=\"report-body\">";
+    html += "</div>";
+    if (result.variants[0]) html += pillars(result.variants[0]);
+    html += "</header><div class=\"report-body\">";
     result.variants.forEach(function (variant, index) {
       if (result.variants.length > 1 || result.hourUnknown) {
         html += "<h3>" + esc((result.variants.length > 1 ? "时段 " + (index + 1) + " " : "") + variant.label) + "</h3>";
@@ -85,22 +87,33 @@ var BaziReport = (function () {
     html += '<p class="no-print"><button class="reopen" type="button">重新填写</button></p>';
     html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p></div>";
     out.innerHTML = html;
-    var jump = document.createElement("details");
-    jump.className = "toc-jump";
-    jump.innerHTML = "<summary>章节</summary>";
+    var rail = document.createElement("aside");
+    rail.className = "chapter-rail";
     var nav = document.createElement("nav");
     nav.className = "chapter-nav";
+    var shortName = {
+      "四柱命盘": "命盘",
+      "五行分布": "五行",
+      "十神关系": "十神",
+      "命局格局": "格局"
+    };
     out.querySelectorAll("h3, .ms-fold > summary").forEach(function (node, i) {
+      var text = (node.textContent || "").trim();
+      if (!text || text.indexOf("时段") === 0) return;
       var target = node.closest(".ms-fold") || node;
-      target.id = "sec-" + i;
+      if (target.id && document.getElementById(target.id) !== target) target.id = "";
+      if (!target.id) target.id = "sec-" + i;
       var link = document.createElement("a");
-      link.href = "#sec-" + i;
-      link.textContent = node.textContent;
+      link.href = "#" + target.id;
+      link.textContent = shortName[text] || text;
       nav.appendChild(link);
     });
-    jump.appendChild(nav);
-    var head = out.querySelector(".report-head");
-    if (head && nav.childNodes.length) head.insertAdjacentElement("afterend", jump);
+    rail.appendChild(nav);
+    var layout = document.createElement("div");
+    layout.className = "report-layout";
+    layout.appendChild(rail);
+    while (out.firstChild) layout.appendChild(out.firstChild);
+    out.appendChild(layout);
     var tool = out.closest(".tool");
     if (tool) tool.classList.add("has-result");
     out.querySelector(".copy-report").addEventListener("click", function () {
