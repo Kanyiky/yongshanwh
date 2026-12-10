@@ -75,7 +75,11 @@
     sel.insertAdjacentElement("afterend", row);
     placePip(row);
   });
-  window.addEventListener("resize", function () {
+  function placeAll() {
     document.querySelectorAll(".choices").forEach(placePip);
+  }
+  window.addEventListener("resize", placeAll);
+  document.addEventListener("click", function () {
+    requestAnimationFrame(function () { requestAnimationFrame(placeAll); });
   });
 })();

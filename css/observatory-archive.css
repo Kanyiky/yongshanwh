@@ -4,7 +4,7 @@ body { background: #E6DFD2 !important; color: #252923 !important; }
 .app { display: block !important; background: #E6DFD2 !important; }
 .sidebar, .nav-toggle, .menu-btn, .brand-line { display: none !important; }
 .main {
-  margin: 0 !important;
+  margin: 0 auto !important;
   width: auto !important;
   max-width: 880px !important;
   padding: 112px 28px 72px !important;
@@ -17,7 +17,8 @@ body { background: #E6DFD2 !important; color: #252923 !important; }
   color: #252923 !important;
 }
 .search-box {
-  max-width: 16rem !important;
+  max-width: none !important;
+  width: 100% !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -30,6 +31,19 @@ body { background: #E6DFD2 !important; color: #252923 !important; }
   box-shadow: none !important;
   color: #252923 !important;
 }
+#categoryGrid { max-width: 880px; }
+.category-card {
+  display: grid !important;
+  grid-template-columns: 3em 4.2em 3em minmax(0, 1fr) auto !important;
+  align-items: baseline !important;
+  gap: 12px !important;
+  padding: 16px 0 !important;
+  min-height: 0 !important;
+}
+.category-top, .category-bottom, .category-bottom > div { display: contents !important; }
+.category-name { font-size: 22px !important; letter-spacing: 0.08em !important; }
+.category-desc { color: #788276; }
+.category-symbol { color: #998367; letter-spacing: 0.16em; font-size: 13px; }
 .visual-tile, .category-card, .resource-card {
   background: transparent !important;
   border: 0 !important;
