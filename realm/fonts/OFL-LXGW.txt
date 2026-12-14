@@ -1,0 +1,3 @@
+LXGW WenKai Regular, subset for the inscription only.
+Copyright (c) LXGW. Licensed under the SIL Open Font License 1.1.
+Source: https://github.com/lxgw/LxgwWenKai
