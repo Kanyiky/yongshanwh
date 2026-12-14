@@ -3,69 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>研习院_东方知识图谱_庸善文化</title>
-  <meta name="description" content="研习院列出站内已有的卦、五行、干支和典籍进阶。进度只写在这台设备，一开始是空的。" />
-  <link rel="canonical" href="https://yongshanwh.com/yili/" />
-  <link rel="stylesheet" href="../css/fonts.css" />
-  <link rel="stylesheet" href="../css/oi.css" />
+  <title>研习院_东方星历档案馆_庸善文化</title>
+  <meta name="description" content="以站内已有课程建立术数路径。没有写成的章节标明未收录，不编造进度。" />
+  <link rel="stylesheet" href="../css/ca-fonts.css" />
+  <link rel="stylesheet" href="../css/ca.css" />
 </head>
-<body class="oi-study">
-<header class="oi-bar">
-  <a class="oi-mark" href="../">庸善文化</a>
-  <span></span>
-  <button class="oi-menu" type="button">菜单</button>
-  <nav class="oi-links">
+<body class="ca-study">
+<header class="ca-nav">
+  <a class="ca-brand" href="../"><strong>庸善文化</strong><small>YONG SHAN CULTURE</small></a>
+  <button class="ca-menu" type="button" aria-expanded="false">菜单</button>
+  <nav class="ca-nav-links">
+    <a href="../">首页</a>
     <a href="../library/">典籍库</a>
     <a class="is-here" href="./">研习院</a>
     <a href="../guanxiang/">观象台</a>
-    <a href="../collection/">资源书目</a>
+    <a class="ca-enter" href="../library/">进入探索 ↗</a>
   </nav>
 </header>
-<main class="oi-path">
-  <p class="oi-en">THE STUDY</p>
-  <h1>研习院</h1>
-  <p class="study-note">路径只连站内已经写好的页面。进度只存在这台浏览器里，打开时是空的，不会显示编造的完成题数。</p>
-  <p id="study-status" class="study-note"></p>
-  <a class="path-node" href="gua/"><em>01</em><span><strong>六十四卦</strong><br>卦画、经文、错综互变。经文与典籍库同源。</span><i data-id="gua">未记</i></a>
-  <a class="path-node" href="wuxing/"><em>02</em><span><strong>五行</strong><br>生克、旺相休囚死。点图查看，不推断人事。</span><i data-id="wuxing">未记</i></a>
-  <a class="path-node" href="ganzhi/"><em>03</em><span><strong>天干地支</strong><br>六十甲子。观象台排盘用的就是这套干支。</span><i data-id="ganzhi">未记</i></a>
-  <a class="path-node" href="dianji/"><em>04</em><span><strong>典籍进阶</strong><br>站内已有的分阶阅读，没有新编课程。</span><i data-id="dianji">未记</i></a>
-  <a class="path-node" href="shishen/"><em>05</em><span><strong>十神</strong><br>由本站排盘引擎当场算出年干十神，再判对错。</span><i data-id="shishen">未记</i></a>
-  <a class="path-node" href="../library/zhouyi/?n=1"><em>06</em><span><strong>打开乾卦原文</strong><br>维基文库《周易》，与研习页分开存放。</span><i></i></a>
-</main>
-<footer class="oi-foot">
-  <span>标记已读只写在本机。</span>
-  <button type="button" id="mark-gua">记下：六十四卦</button>
-  <button type="button" id="mark-wuxing">记下：五行</button>
-  <button type="button" id="mark-ganzhi">记下：干支</button>
-  <button type="button" id="mark-dianji">记下：进阶</button>
-</footer>
-<script src="../js/site/oi.js"></script>
-<script>
-(function () {
-  var key = "yongshan-study-v1";
-  function read() {
-    try { return JSON.parse(localStorage.getItem(key) || "{}"); }
-    catch (e) { return {}; }
-  }
-  function paint() {
-    var data = read();
-    var n = Object.keys(data).length;
-    document.getElementById("study-status").textContent = n ? ("本机已记下 " + n + " 节。") : "本机还没有阅读记录。";
-    document.querySelectorAll("[data-id]").forEach(function (node) {
-      node.textContent = data[node.getAttribute("data-id")] ? "已记" : "未记";
-    });
-  }
-  ["gua", "wuxing", "ganzhi", "dianji"].forEach(function (id) {
-    document.getElementById("mark-" + id).addEventListener("click", function () {
-      var data = read();
-      data[id] = Date.now();
-      localStorage.setItem(key, JSON.stringify(data));
-      paint();
-    });
-  });
-  paint();
-})();
-</script>
+<div class="ca-wrap">
+  <header class="ca-study-head">
+    <p class="ca-en">LEARNING STUDIO / 02</p>
+    <h1>由知而学，<br>由学而研。</h1>
+    <p>以传统典籍为依据，建立系统、可追溯的术数知识体系。</p>
+  </header>
+  <div class="ca-map">
+    <div>
+      <a href="bazi/"><em class="ca-num">01</em> <strong>八字命理</strong></a>
+      <a href="../ziwei/"><em class="ca-num">02</em> <strong>紫微斗数</strong><small> 课程正文未收录，可进入排盘</small></a>
+      <a href="gua/"><em class="ca-num">03</em> <strong>周易</strong></a>
+      <a href="wuxing/"><em class="ca-num">04</em> <strong>阴阳五行</strong></a>
+      <a href="ganzhi/"><em class="ca-num">05</em> <strong>干支历法</strong></a>
+    </div>
+    <div>
+      <a class="ca-node" href="bazi/"><em>01</em><strong>八字路径</strong><small> 从五行到大运，已写成的章节才可打开。</small></a>
+      <a class="ca-node" href="gua/"><strong>六十四卦</strong><small> 卦画、经文、错综互变。</small></a>
+      <a class="ca-node" href="shishen/"><strong>十神</strong><small> 由排盘当场算出年干十神。</small></a>
+      <a class="ca-node" href="dianji/"><strong>典籍进阶</strong><small> 站内已有的分阶阅读。</small></a>
+      <a class="ca-node" href="../library/zhouyi/?n=1"><strong>乾卦原文</strong><small> 维基文库《周易》。</small></a>
+    </div>
+  </div>
+</div>
+<footer class="ca-foot"><span>进度只记在这台浏览器，打开时是空的。</span></footer>
+<script src="../js/site/ca.js"></script>
 </body>
 </html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>八字命理_研习路径_庸善文化</title>
+  <link rel="stylesheet" href="../../css/ca-fonts.css" />
+  <link rel="stylesheet" href="../../css/ca.css" />
+</head>
+<body class="ca-study">
+<header class="ca-nav">
+  <a class="ca-brand" href="../../"><strong>庸善文化</strong><small>YONG SHAN CULTURE</small></a>
+  <button class="ca-menu" type="button" aria-expanded="false">菜单</button>
+  <nav class="ca-nav-links">
+    <a href="../../">首页</a>
+    <a href="../../library/">典籍库</a>
+    <a class="is-here" href="../">研习院</a>
+    <a href="../../guanxiang/">观象台</a>
+    <a class="ca-enter" href="../../library/">进入探索 ↗</a>
+  </nav>
+</header>
+<div class="ca-wrap">
+  <header class="ca-study-head">
+    <p class="ca-en">八字命理 / LEARNING PATH</p>
+    <h1>从四柱开始，理解命理结构。</h1>
+  </header>
+  <div class="ca-path">
+    <aside>
+      <p>已写成正文的节点可以打开。没有写成的标为未收录，不显示完成进度。</p>
+      <p id="path-status"></p>
+    </aside>
+    <div class="ca-rail" id="nodes"></div>
+    <aside class="ca-note">
+      <h2>资料</h2>
+      <p>五行、干支、十神有站内课程。四柱、格局、大运的计算在观象台，短句来自本站固定表，不是经文。</p>
+      <p><a href="../../library/?q=乾">典籍库 · 周易</a></p>
+      <p><a href="../../bazi/">观象台 · 八字</a></p>
+      <p>子平类书目没有收录原文。</p>
+    </aside>
+  </div>
+</div>
+<footer class="ca-foot"><a href="../">返回研习院</a></footer>
+<script src="../../js/site/ca.js"></script>
+<script>
+(function () {
+  var nodes = [
+    { id: "wuxing", n: "01", name: "阴阳与五行", href: "../wuxing/", state: "open" },
+    { id: "ganzhi", n: "02", name: "天干与地支", href: "../ganzhi/", state: "open" },
+    { id: "sizhu", n: "03", name: "四柱结构", href: "../../bazi/", state: "tool" },
+    { id: "shishen", n: "04", name: "十神体系", href: "../shishen/", state: "open" },
+    { id: "cang", n: "05", name: "藏干与关系", href: "../ganzhi/", state: "open" },
+    { id: "geju", n: "06", name: "格局与旺衰", href: "", state: "empty" },
+    { id: "dayun", n: "07", name: "大运与流年", href: "../../bazi/", state: "tool" }
+  ];
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem("yongshan-study-v1") || "{}"); } catch (e) {}
+  var html = "";
+  nodes.forEach(function (node) {
+    var cls = "ca-node";
+    var label = "未学";
+    if (node.state === "empty") { cls += " is-empty"; label = "课程正文未收录"; }
+    else if (saved[node.id]) { cls += " is-done"; label = "已记下"; }
+    else if (node.state === "tool") label = "计算在观象台，此处无课文";
+    var inner = '<em>' + node.n + '</em><strong>' + node.name + '</strong><small> ' + label + '</small>';
+    html += node.href ? '<a class="' + cls + '" href="' + node.href + '">' + inner + '</a>' : '<div class="' + cls + '">' + inner + '</div>';
+  });
+  document.getElementById("nodes").innerHTML = html;
+  document.getElementById("path-status").textContent = "记下的章节来自各课页的「记下本节」。没有记录就是未学。";
+})();
+</script>
+</body>
+</html>
