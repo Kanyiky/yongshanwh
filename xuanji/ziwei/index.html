@@ -4,29 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>紫微斗数_十二宫排盘_五术玄机_庸善文化</title>
-  <meta name="description" content="按出生年月日时排紫微斗数十二宫，列出主星、辅星、四化、大限和流年。排盘用开源库 iztro。" />
+  <meta name="description" content="按出生年月日时排紫微斗数十二宫，列出主星、辅星、四化、大限和流年。排盘用本站排盘库。" />
   <link rel="canonical" href="https://yongshanwh.com/xuanji/ziwei/" />
   <link rel="stylesheet" href="../../css/fonts.css" />
   <link rel="stylesheet" href="../../css/style.css" />
   <link rel="stylesheet" href="../../css/nav-transition.css" />
   <link rel="stylesheet" href="../../css/modules.css" />
   <link rel="stylesheet" href="../../css/mobile.css" />
+  <link rel="stylesheet" href="../../css/neo-archive.css" />
+<link rel="stylesheet" href="../../css/observatory.css" />
+<link rel="stylesheet" href="../../css/observatory-archive.css" />
+<link rel="stylesheet" href="../../css/oi.css" />
 </head>
-<body>
-  <div class="app">
+<body class="oi-desk" data-here="xuanji">
+  <header class="oi-bar">
+  <a class="oi-mark" href="../../">庸善文化</a>
+  <button class="oi-menu" type="button">菜单</button>
+  <nav class="oi-links">
+    <a href="../../library/">典籍库</a>
+    <a href="../../yili/">研习院</a>
+    <a href="../../guanxiang/">观象台</a>
+    <a href="../../collection/">资源书目</a>
+  </nav>
+</header>
+<div class="app">
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-name">庸善文化</div>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M9 22.5 16 11l7 11.5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16.5" r="1.3" fill="currentColor"/></svg><div class="brand-name">庸善文化</div>
         <div class="brand-line"></div>
       </div>
       <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
       <label class="menu-btn" for="nav-toggle"><span></span><span></span><span class="sr">菜单</span></label>
-      <nav class="nav">
-        <a class="nav-item" href="../../">首页</a>
-        <a class="nav-item" href="../../collection/">五术典藏</a>
-        <a class="nav-item" href="../../yili/">易理明辨</a>
-        <a class="nav-item active" href="../../xuanji/">五术玄机</a>
-      </nav>
+      <nav class="nav"><a class="nav-item" href="../../">首页</a><a class="nav-item" href="../../bazi/">八字命理</a><a class="nav-item" href="../../ziwei/">紫微斗数</a><a class="nav-item" href="../../yinyuan/">姻缘桃花</a><a class="nav-item" href="../../caiyun/">财运事业</a><a class="nav-item" href="../../zhouyi/">周易占卜</a><a class="nav-item" href="../../zhishi/">命理知识</a></nav>
     </aside>
     <main class="main">
       <header class="page-header">
@@ -34,9 +43,10 @@
         <p class="subtitle">十二宫 · 四化 · 大限</p>
       </header>
       <p class="disclaimer">结果属传统文化解释体系，非科学预测。</p>
+      <p><a href="../../ziwei/">测算平台的紫微页</a>也可以排十二宫。这一页的排盘仍然可用。</p>
       <details class="fold">
         <summary>说明</summary>
-        <p>星盘由 iztro 计算。宫位说明里的一句，只说明这一宫传统上主管什么。</p>
+        <p>星盘由本站排盘库计算。宫位说明里的一句，只说明这一宫传统上主管什么。</p>
       </details>
       <form id="zw-form" class="tool-form">
         <label class="field">公历<input id="date" type="date" required></label>
@@ -59,5 +69,7 @@
   <script src="../../js/xuanji/ziwei-view.js"></script>
   <script src="../../js/nav-transition.js"></script>
   <script src="../../js/mobile-nav.js"></script>
+<script src="../../js/site/frame.js"></script>
+<script src="../../js/site/oi.js"></script>
 </body>
 </html>

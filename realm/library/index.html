@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寻典_东方秘境_庸善文化</title>
+  <meta name="description" content="从一段原文、一个术语，检索站内《周易》和五术典藏书目。没有收录的原文会写明。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1EEE5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%2329332D' font-family='serif'%3E%E5%BA%B8%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../css/fonts.css" />
+  <link rel="stylesheet" href="../css/realm.css" />
+  <link rel="stylesheet" href="../css/library.css" />
+</head>
+<body class="rlm rlm-lib">
+<header class="rlm-top rlm-lib-top">
+  <a class="rlm-brand" href="../"><strong>庸善文化</strong><small>YONG SHAN CULTURE</small></a>
+  <button class="rlm-menu" type="button" aria-expanded="false">菜单</button>
+</header>
+<nav class="rlm-drawer" id="rlm-drawer">
+  <a href="./">典籍库<small>CLASSICAL ARCHIVE</small></a>
+  <a href="../../yili/">研习院<small>LEARNING STUDIO</small></a>
+  <a href="../../guanxiang/">观象台<small>OBSERVATORY</small></a>
+  <a href="../../about/">关于</a>
+  <a href="../../disclaimer/">声明</a>
+  <a href="../../privacy/">隐私</a>
+</nav>
+<main class="rlm-lib-main">
+  <h1>寻典。</h1>
+  <p class="rlm-sub">从一段原文、一个术语，追溯东方传统知识。</p>
+  <form class="rlm-find" id="find" role="search">
+    <label class="rlm-sr" for="q">检索原文、书名或术语</label>
+    <input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" autocomplete="off" placeholder="书名、原文、术语或卦名">
+    <div class="rlm-suggest" id="suggest" hidden></div>
+  </form>
+  <div class="rlm-cats" id="cats"></div>
+  <p id="count"></p>
+  <div class="rlm-index" id="hits"></div>
+</main>
+<aside class="rlm-preview" id="preview" hidden>
+  <button class="rlm-x" type="button" id="preview-close">关闭</button>
+  <div id="preview-body"></div>
+</aside>
+<script src="../../js/yili/zhouyi-text.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../js/terms.js"></script>
+<script src="../js/library.js"></script>
+</body>
+</html>

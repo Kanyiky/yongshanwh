@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>典籍库_东方秘境_庸善文化</title>
+  <meta name="description" content="左侧是部类，中间检索原文，右侧阅读整段经文。没有收录的书只列出书目。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1EEE5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%2329332D' font-family='serif'%3E%E5%BA%B8%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../css/fonts.css" />
+  <link rel="stylesheet" href="../css/archive.css" />
+</head>
+<body class="arc">
+  <div class="arc-desk">
+    <nav class="arc-rail" id="arc-rail" aria-label="部类"></nav>
+    <main class="arc-stage">
+      <form class="arc-seek" id="arc-form" role="search">
+        <label for="arc-q">检索</label>
+        <input id="arc-q" type="text" role="combobox" aria-expanded="false" aria-controls="arc-suggest" aria-autocomplete="list" autocomplete="off" placeholder="原文、卦名或书名" />
+        <div class="arc-suggest" id="arc-suggest" hidden></div>
+      </form>
+      <p class="arc-count" id="arc-count"></p>
+      <div class="arc-index" id="arc-index"></div>
+    </main>
+    <section class="arc-pane" id="arc-pane" aria-label="阅读">
+      <div class="arc-tools">
+        <label>版本
+          <select id="arc-ver"></select>
+        </label>
+        <button type="button" id="arc-chap-btn" aria-expanded="false">章节</button>
+        <button type="button" id="arc-note-btn" aria-pressed="false">注释</button>
+        <div class="arc-chapmenu" id="arc-chapmenu" hidden></div>
+      </div>
+      <div class="arc-text" id="arc-text"></div>
+      <div class="arc-gloss" id="arc-gloss"></div>
+    </section>
+  </div>
+
+  <div class="arc-hand">
+    <header class="arc-bar">
+      <a href="../">返回</a>
+      <form id="arc-form-m" role="search">
+        <label class="arc-sr" for="arc-qm">检索</label>
+        <input id="arc-qm" type="text" role="combobox" aria-expanded="false" aria-controls="arc-suggest-m" autocomplete="off" placeholder="原文、卦名或书名" />
+        <div class="arc-suggest" id="arc-suggest-m" hidden></div>
+      </form>
+    </header>
+    <div class="arc-strip" id="arc-strip" aria-label="部类"></div>
+    <p class="arc-count" id="arc-count-m"></p>
+    <div class="arc-blocks" id="arc-blocks"></div>
+    <section class="arc-immerse" id="arc-immerse" aria-label="阅读">
+      <header class="arc-immerse-bar">
+        <button type="button" id="arc-back">返回</button>
+        <h1 id="arc-read-title">阅读</h1>
+        <label>版本 <select id="arc-ver-m"></select></label>
+        <button type="button" id="arc-open-chap">章节</button>
+        <button type="button" id="arc-open-note">注释</button>
+      </header>
+      <div class="arc-immerse-body" id="arc-immerse-body"></div>
+    </section>
+    <div class="arc-veil" id="arc-veil" hidden></div>
+    <div class="arc-drawer is-chap" id="arc-drawer-chap">
+      <div class="arc-grip" id="arc-grip-chap" aria-hidden="true"></div>
+      <div class="arc-drawer-bar">
+        <button type="button" class="arc-close" id="arc-close-chap">关闭</button>
+        <button type="button" class="arc-expand" id="arc-expand-chap">展开</button>
+      </div>
+      <label class="arc-sr" for="arc-gua-q">找卦名</label>
+      <input id="arc-gua-q" type="text" placeholder="找卦名" autocomplete="off" />
+      <div class="arc-drawer-body" id="arc-chap-body"></div>
+    </div>
+    <div class="arc-drawer is-note" id="arc-drawer-note">
+      <div class="arc-grip" id="arc-grip-note" aria-hidden="true"></div>
+      <div class="arc-drawer-bar">
+        <button type="button" class="arc-close" id="arc-close-note">关闭</button>
+        <button type="button" class="arc-expand" id="arc-expand-note">展开</button>
+      </div>
+      <div class="arc-drawer-body" id="arc-note-body"></div>
+    </div>
+  </div>
+  <div class="arc-pop" id="arc-pop" hidden></div>
+  <script src="../../js/yili/zhouyi-text.js"></script>
+  <script src="../../js/yili/baihua.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../js/archive.js"></script>
+</body>
+</html>

@@ -3,70 +3,109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>五行解析_生克制化与旺相休囚_易理明辨_庸善文化</title>
-  <meta name="description" content="交互五行图。点一个五行，看生我、我生、克我、我克，并对照颜色、方位、季节、脏腑和旺相休囚死。" />
+  <title>五行生克_研习院_庸善文化</title>
   <link rel="canonical" href="https://yongshanwh.com/yili/wuxing/" />
-  <link rel="stylesheet" href="../../css/fonts.css" />
-  <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="../../css/nav-transition.css" />
-  <link rel="stylesheet" href="../../css/modules.css" />
-  <link rel="stylesheet" href="../../css/teach.css" />
-  <link rel="stylesheet" href="../../css/mobile.css" />
+      <link rel="stylesheet" href="../../css/ca-fonts.css" />
+  <link rel="stylesheet" href="../../css/ca.css" />
+  <link rel="stylesheet" href="../../css/ca-widgets.css" />
 </head>
-<body>
-  <div class="app">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-name">庸善文化</div>
-        <div class="brand-line"></div>
-      </div>
-      <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
-      <label class="menu-btn" for="nav-toggle"><span></span><span></span><span class="sr">菜单</span></label>
-      <nav class="nav">
-        <a class="nav-item" href="../../">首页</a>
-        <a class="nav-item" href="../../collection/">五术典藏</a>
-        <a class="nav-item active" href="../../yili/">易理明辨</a>
-        <a class="nav-item" href="../../xuanji/">五术玄机</a>
-      </nav>
-    </aside>
-    <main class="main">
-      <header class="page-header">
-        <h1>五行解析</h1>
-        <p class="subtitle">生克 · 对应 · 旺相休囚死</p>
-      </header>
-      <details class="fold">
-        <summary>说明</summary>
-        <p>实线顺着生，虚线是克。点一个字，相关的线会加重。</p>
-        <p class="classic">生和克同时看，叫制化。只生不克会过，只克不生会绝。例如木克土，火是木所生，又能生土，火就把木的克泄出去，土也不至于被克尽。水克火时，土能克水，又能被火所生，同样是一边制约、一边接住。</p>
-        <p>这里只说明这个关系，不据此推断人事吉凶。</p>
-      </details>
+<body class="ca-study">
+<header class="ca-nav">
+  <a class="ca-brand" href="../../"><strong>庸善文化</strong><small>YONG SHAN CULTURE</small></a>
+  <button class="ca-menu" type="button" aria-expanded="false">菜单</button>
+  <nav class="ca-nav-links">
+    <a href="../../">首页</a>
+    <a href="../../library/">典籍库</a>
+    <a class="is-here" href="../">研习院</a>
+    <a href="../../guanxiang/">观象台</a>
+    <a class="ca-enter" href="../../library/">进入探索 ↗</a>
+  </nav>
+</header>
+<div class="ca-course">
+
+  <article class="ca-prose">
+    <h1>五行生克</h1>
+    <nav class="ca-toc">
+      <a href="#concept">概念解释</a>
+      <a href="#source">古籍原文</a>
+      <a href="#gloss">现代释义</a>
+      <a href="#case">实际案例</a>
+      <a href="#quiz">练习题</a>
+      <a href="#more">延伸阅读</a>
+    </nav>
+    <section id="concept">
+      <h2>概念解释</h2>
+      <p>本站五行对照来自本站固定对照表：木生火、火生土、土生金、金生水、水生木；木克土、土克水、水克火、火克金、金克木。当令为旺，我生为相，生我为休，克我为囚，我克为死。这里不据此推断人事吉凶。</p>
+    </section>
+    <section id="source">
+      <h2>古籍原文</h2>
+      <p class="tag-orig">原文 · 周易 · 说卦 · 本站未收录说卦全文</p>
+      <p>仓库里可以逐字核对的古籍正文是维基文库《周易》的卦辞、爻辞、彖传、象传。五行生克的专篇不在这份文本里，所以这里不摘编说卦句子。</p>
+      <p>可核对的经文例子：<a href="../../library/zhouyi/?n=1#guaci">乾 · 卦辞</a>「乾：元亨。利贞。」出处：维基文库《周易》，<a href="https://zh.wikisource.org/wiki/周易">zh.wikisource.org/wiki/周易</a>。</p>
+    </section>
+    <section id="gloss">
+      <h2>现代释义</h2>
+      <p class="tag-note">本站整理 / 释义</p>
+      <p>生是顺着传，克是制约。只看一边会偏：木克土时，火是木所生、又能生土。页面上的图用实线表示生、虚线表示克，点一个字会加重相关的线。</p>
+    </section>
+    <section id="case">
+      <h2>实际案例</h2>
       <div class="wuxing-layout">
         <div id="wx-svg"></div>
         <p class="wx-legend"><span><i></i>相生</span><span><i class="ke-key"></i>相克</span></p>
-        <div id="wx-text" class="explain"></div>
+        <div id="wx-text"></div>
       </div>
-      <section class="panel wx-quiz" aria-live="polite">
-        <h2>试一试</h2>
-        <p class="wx-q" id="wx-q"></p>
-        <div class="wx-choices" id="wx-choices"></div>
-        <p class="wx-feedback" id="wx-feedback"></p>
-      </section>
-      <section class="panel">
-        <h2>旺相休囚死</h2>
-        <div class="season-slider">
-          <p class="season-now" id="season-now">春</p>
-          <input class="season-range" id="season" type="range" min="0" max="4" step="1" value="0" aria-label="季节">
-          <div class="season-scale"><span>春</span><span>夏</span><span>秋</span><span>冬</span><span>四季</span></div>
-        </div>
-        <div id="wang"></div>
-        <details class="fold"><summary>说明</summary><p>当令的为旺，我生的为相，生我的为休，克我的为囚，我克的为死。春指寅卯月，夏巳午月，秋申酉月，冬亥子月。四季指辰戌丑未月，土旺。</p></details>
-      </section>
-      <a class="back-link" href="../">← 返回易理明辨</a>
-    </main>
-  </div>
-  <script src="../../js/yili/tables.js"></script>
-  <script src="../../js/yili/wuxing-view.js"></script>
-  <script src="../../js/nav-transition.js"></script>
-  <script src="../../js/mobile-nav.js"></script>
+      <p id="wx-q"></p>
+      <div id="wx-choices"></div>
+      <p id="wx-feedback"></p>
+      <p id="season-now">春</p>
+      <input id="season" type="range" min="0" max="4" step="1" value="0" aria-label="季节">
+      <div id="wang"></div>
+    </section>
+    <section id="quiz">
+      <h2>练习题</h2>
+      <p>木生什么？答案对照站内生克表。</p>
+      <div class="quiz-row" id="q1">
+        <button type="button" data-ok="0">土</button>
+        <button type="button" data-ok="1">火</button>
+        <button type="button" data-ok="0">金</button>
+      </div>
+      <p id="q1-out"></p>
+    </section>
+    <section id="more">
+      <h2>延伸阅读</h2>
+      <p><a href="../ganzhi/">天干地支</a> · <a href="../shishen/">十神</a> · <a href="../../guanxiang/">观象台</a> · <a href="../../bazi/">八字排盘</a></p>
+      <button class="mark-read" type="button" id="mark-read">记下本节（只写本机）</button>
+    </section>
+  </article>
+  <aside class="ca-note">
+    <details>
+      <summary>术语与原文</summary>
+      <h2>术语</h2>
+      <p><a href="../../library/zhouyi/?n=1#xiang">乾 · 象传</a></p>
+      <p>天行健，君子以自强不息。</p>
+      <p class="tag-orig">维基文库《周易》象传</p>
+      <p><a href="../../collection/ming/">书目 · 命</a></p>
+    </details>
+  </aside>
+</div>
+<script src="../../js/yili/tables.js"></script>
+<script src="../../js/yili/wuxing-view.js"></script>
+<script src="../../js/site/ca.js"></script>
+<script>
+document.getElementById("q1").addEventListener("click", function (event) {
+  var btn = event.target.closest("button");
+  if (!btn) return;
+  var expect = YiliTables.SHENG["木"];
+  document.getElementById("q1-out").textContent = btn.getAttribute("data-ok") === "1" && btn.textContent === expect ? "对。木生火。" : "不对。表内木生" + expect + "。";
+});
+document.getElementById("mark-read").addEventListener("click", function () {
+  var data = {};
+  try { data = JSON.parse(localStorage.getItem("yongshan-study-v1") || "{}"); } catch (e) {}
+  data.wuxing = Date.now();
+  localStorage.setItem("yongshan-study-v1", JSON.stringify(data));
+  this.textContent = "已记在本机";
+});
+</script>
 </body>
 </html>

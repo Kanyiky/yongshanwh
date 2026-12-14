@@ -1,0 +1,125 @@
+/* 典藏、明辨、玄机换上 2.0 的浅色编辑排版。内容与计算不改。 */
+
+:root {
+  --bg: #F3F0E8;
+  --paper: #F3F0E8;
+  --card: #E8E3D9;
+  --text: #292A25;
+  --text-secondary: #5c5a52;
+  --text-aux: #8a867c;
+  --accent: #8E493E;
+  --seal: #8E493E;
+  --gold: #B49A72;
+  --border: #D9D1C2;
+  --hairline: rgba(41, 42, 37, 0.14);
+  --font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+body {
+  background: #F3F0E8;
+  color: #292A25;
+  font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+.page-header h1,
+.brand-name,
+.visual-tile .tile-title {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+}
+
+.sidebar {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  border: 0;
+  border-bottom: 1px solid rgba(41, 42, 37, 0.14);
+  border-radius: 0;
+  background: rgba(243, 240, 232, 0.94);
+}
+
+.sidebar::before { background: transparent; }
+
+.brand::after, .sidebar .nav::before, .sidebar .nav::after { display: none !important; }
+.page-header, .page-header h1, .pillar-table th:first-child { writing-mode: horizontal-tb !important; }
+.page-header { display: block !important; }
+.page-header h1 { font-size: 40px !important; letter-spacing: 0.08em !important; line-height: 1.25 !important; }
+.brand svg { width: 22px; height: 22px; color: #8E493E; flex: none; }
+.resource-card { border-radius: 0 !important; box-shadow: none !important; }
+.category-grid { display: block !important; }
+.category-card {
+  display: block !important;
+  min-height: 0 !important;
+  padding: 16px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(41, 42, 37, 0.14) !important;
+  background: transparent !important;
+}
+.category-bottom { margin-top: 4px !important; }
+.menu-btn, .sidebar .menu-btn {
+  border: 0 !important;
+  background: transparent !important;
+  width: 44px;
+  height: 44px;
+}
+
+.nav-item { color: #5c5a52; letter-spacing: 0.04em; }
+.nav-item.active { color: #292A25; box-shadow: inset 0 -2px 0 #8E493E; }
+
+.main { padding-top: 96px; }
+
+.visual-grid, .visual-grid.five {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.visual-tile {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  min-height: 72px;
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(41, 42, 37, 0.14);
+  background: transparent;
+  text-align: left;
+}
+
+.visual-tile .tile-art { display: none; }
+
+.btn, .btn-primary {
+  border-color: #8E493E;
+  background: #8E493E;
+  color: #F3F0E8;
+}
+
+.resource-card, input, select {
+  background: transparent;
+  border-color: #D9D1C2;
+  color: #292A25;
+}
+.search-box {
+  max-width: 16rem !important;
+  margin: 12px 0 28px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.search-box input {
+  height: 40px !important;
+  padding: 0 0 6px 1.6em !important;
+  border: 0 !important;
+  border-bottom: 1px solid #292A25 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.search-box input:focus { background: transparent !important; border-bottom-color: #8E493E !important; }
+
+.archive-foot {
+  border-top-color: rgba(41, 42, 37, 0.14);
+  color: #5c5a52;
+}
+
+.archive-foot a { color: #292A25; }

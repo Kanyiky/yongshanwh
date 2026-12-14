@@ -1,0 +1,242 @@
+/* 典籍库自己的档案台。不使用全站顶栏、三栏列表或 observatory 表单。 */
+
+:root {
+  --paper: #E8E4DA;
+  --ink: #171A20;
+  --cinnabar: #9A5B50;
+  --serif: "Noto Serif SC", "Songti SC", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --latin: "Cormorant Garamond", "Noto Serif SC", serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+}
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.arc-spine {
+  position: fixed;
+  left: 18px;
+  top: 92px;
+  margin: 0;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.42em;
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--cinnabar);
+}
+
+.arc-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 20px 0 72px;
+}
+.arc-mark {
+  font-family: var(--serif);
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  font-size: 15px;
+}
+.arc-menu {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 6px 0 6px 16px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--cinnabar);
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+.arc-menu.is-open { position: relative; z-index: 40; color: var(--paper); }
+.arc-links {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 32px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.arc-links[hidden] { display: none; }
+.arc-links a {
+  font-family: var(--serif);
+  font-size: 28px;
+  text-decoration: none;
+}
+
+.arc-book {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: start;
+  width: calc(100% - 72px);
+  margin-left: 72px;
+  min-height: calc(100vh - 56px);
+}
+.arc-find { min-width: 0; padding: 8px 28px 48px 8px; }
+.arc-kicker {
+  margin: 0;
+  font-family: var(--latin);
+  letter-spacing: 0.28em;
+  font-size: 13px;
+  color: var(--cinnabar);
+}
+.arc-q {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 8px 0 18px;
+  padding: 6px 0 10px;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 60px);
+  line-height: 1.2;
+}
+.arc-q:focus { outline: 1px solid var(--cinnabar); outline-offset: 8px; }
+.arc-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 12px;
+}
+.arc-cats button {
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  font-size: 14px;
+  cursor: pointer;
+}
+.arc-cats button.is-on { border-bottom-color: var(--cinnabar); color: var(--cinnabar); }
+.arc-count { margin: 0 0 8px; font-size: 14px; }
+.arc-hits { min-width: 0; }
+.arc-slip {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 8px 12px;
+  width: 100%;
+  padding: 12px 0;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 1px solid rgba(23, 26, 32, 0.14);
+  cursor: pointer;
+}
+.arc-slip em {
+  font-family: var(--latin);
+  font-style: normal;
+  font-size: 22px;
+  color: var(--cinnabar);
+}
+.arc-slip span { min-width: 0; }
+.arc-slip b { display: block; font-family: var(--serif); font-weight: 400; font-size: 18px; }
+.arc-slip small { display: block; letter-spacing: 0.08em; font-size: 12px; }
+.arc-slip p { margin: 4px 0 0; font-size: 14px; }
+.arc-slip mark, .arc-leaf mark { background: transparent; color: var(--cinnabar); }
+
+.arc-read {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  min-width: 0;
+  min-height: calc(100vh - 56px);
+  border-left: 1px solid rgba(23, 26, 32, 0.16);
+}
+.arc-leaf { min-width: 0; padding: 18px 22px 72px; }
+.arc-margin {
+  min-width: 0;
+  padding: 18px 14px 48px;
+  border-left: 1px solid rgba(154, 91, 80, 0.45);
+  font-size: 13px;
+}
+.arc-wait { margin-top: 48px; font-family: var(--serif); font-size: 22px; }
+.arc-no { margin: 0; font-family: var(--latin); letter-spacing: 0.18em; color: var(--cinnabar); }
+.arc-title { margin: 6px 0 12px; font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.2; }
+.layer { padding: 14px 0; border-top: 1px solid rgba(23, 26, 32, 0.12); }
+.tag { margin: 0 0 6px; letter-spacing: 0.14em; font-size: 12px; }
+.tag-orig { color: var(--cinnabar); }
+.arc-margin h2 { margin: 18px 0 6px; font-family: var(--serif); font-weight: 400; font-size: 16px; }
+.arc-margin p { margin: 0 0 8px; }
+.arc-back { font-size: 14px; }
+
+.arc-sheet, .arc-drawer { display: none; }
+
+@media (max-width: 800px) {
+  .arc-spine { display: none; }
+  .arc-top { padding: 0 16px; }
+  .arc-book {
+    display: block;
+    width: 100%;
+    margin-left: 0;
+  }
+  .arc-find { padding: 4px 16px 40px; }
+  .arc-q { font-size: 32px; }
+  .arc-cats { flex-wrap: nowrap; overflow-x: auto; gap: 18px; }
+  .arc-cats button { flex: none; white-space: nowrap; }
+  .arc-read { display: none; }
+  .arc-title { font-size: 32px; }
+  .arc-sheet.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow: auto;
+    padding: 12px 16px 40px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .arc-sheet-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+  }
+  .arc-sheet-bar button {
+    padding: 6px 0;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--cinnabar);
+    font-size: 15px;
+    cursor: pointer;
+  }
+  #sheet-notes { margin-left: auto; }
+  .arc-drawer.is-open {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 24;
+    max-height: 68vh;
+    overflow: auto;
+    padding: 16px 16px 28px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .arc-drawer .tag-orig { color: #e7b2aa; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
