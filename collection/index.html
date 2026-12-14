@@ -521,8 +521,8 @@
       typeof resources === "undefined"
     ) {
       document.getElementById("resourceList").innerHTML =
-        '<div class="empty-state">资源数据加载失败，请检查 data.js 文件路径。</div>';
-      throw new Error("资源数据未正确加载，请检查 data.js");
+        '<div class="empty-state">资源数据没有载入。</div>';
+      throw new Error("资源数据没有载入");
     }
 
     // 渲染分类

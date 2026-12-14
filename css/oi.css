@@ -24,18 +24,31 @@ button, input, select { font: inherit; color: inherit; }
 .oi-num { font-family: var(--latin); font-weight: 400; }
 
 .oi-bar {
-  display: grid;
-  grid-template-columns: max-content 1fr auto;
+  display: flex;
   align-items: center;
-  gap: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 12px;
   min-height: 64px;
-  padding: 0 4vw;
+  padding: 0 16px;
 }
-.oi-mark { text-decoration: none; font-family: var(--serif); letter-spacing: 0.18em; font-size: 15px; }
-.oi-links { display: flex; gap: 22px; justify-content: flex-end; }
+.oi-bar > span:empty { display: none; }
+.oi-mark { flex: 0 0 auto; margin-right: auto; text-decoration: none; font-family: var(--serif); letter-spacing: 0.18em; font-size: 15px; }
+.oi-links { display: flex; gap: 22px; justify-content: flex-end; margin-left: 0; }
 .oi-links a { text-decoration: none; font-size: 14px; letter-spacing: 0.08em; border-bottom: 1px solid transparent; }
 .oi-links a.is-here, .oi-links a:hover { border-bottom-color: currentColor; }
-.oi-menu { display: none; background: none; border: 0; letter-spacing: 0.14em; cursor: pointer; }
+.oi-menu {
+  display: none;
+  flex: 0 0 auto;
+  width: auto;
+  margin-left: auto;
+  padding: 8px 0 8px 16px;
+  background: none;
+  border: 0;
+  letter-spacing: 0.14em;
+  text-align: right;
+  cursor: pointer;
+}
 
 /* 首页：星夜封面，左文右罗盘，下方三个不等宽入口 */
 body.oi-home { background: var(--night); color: var(--paper); }
@@ -187,6 +200,7 @@ body.oi-desk .oi-bar { color: var(--paper); }
   text-decoration: none;
   transition: transform 180ms var(--ease);
 }
+.oi-catalog a.row span { color: var(--moon); font-size: 14px; }
 .oi-catalog a.row:hover { transform: translateX(5px); }
 .oi-catalog em { font-family: var(--latin); font-style: normal; font-size: 26px; color: var(--cyan); }
 .oi-catalog strong { font-family: var(--serif); font-weight: 400; font-size: 28px; }
@@ -220,10 +234,13 @@ body.oi-course .oi-bar { background: var(--pine); color: var(--paper); }
   width: min(1180px, 94vw);
   margin: 20px auto 64px;
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr) 220px;
+  grid-template-columns: minmax(0, 1fr) 220px;
   gap: 28px;
   align-items: start;
 }
+.course-main { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: 28px; align-items: start; }
+.course-toc { grid-column: 1; grid-row: 1 / span 12; }
+.course-main > h1, .course-main > section { grid-column: 2; }
 .course-toc { position: sticky; top: 12px; }
 .course-toc a { display: block; text-decoration: none; padding: 6px 0; border-bottom: 1px solid rgba(23,26,32,.1); }
 .course-main h1 { font-family: var(--serif); font-weight: 400; font-size: 40px; margin: 0 0 12px; }
@@ -231,6 +248,21 @@ body.oi-course .oi-bar { background: var(--pine); color: var(--paper); }
 .course-main h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; }
 .course-side { position: sticky; top: 12px; font-size: 14px; }
 .course-side h2 { font-family: var(--serif); font-weight: 400; font-size: 18px; }
+.course-side summary { display: none; }
+.course-side details > *:not(summary) { display: block !important; }
+.oi-foot button {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 4px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+body.oi-home, body.oi-lib, body.oi-study, body.oi-desk, body.oi-course, body.oi-report {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
 .quiz-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .quiz-row button, .mark-read { background: transparent; border: 0; border-bottom: 1px solid var(--cinnabar); cursor: pointer; padding: 6px 0; }
 body.oi-report { background: var(--night); color: var(--paper); }
@@ -255,16 +287,70 @@ body.is-report .report, body.is-report #love-report, body.is-report #hehun-repor
     font-family: var(--serif);
     font-size: 28px;
   }
-  .oi-menu { display: inline-block; background: none; color: inherit; }
+  .oi-menu { display: inline-block; position: relative; z-index: 40; background: none; color: inherit; }
   .oi-cover, .oi-spaces, .oi-lib-grid, .read-sheet, .oi-split { display: block; width: calc(100% - 32px); }
   .oi-dial { width: min(100%, 360px); margin: 12px auto; }
   .oi-cover h1 { font-size: 36px; }
   .path-node:nth-child(even) { margin-left: 0; }
   .oi-spaces a { margin: 0 !important; }
-  .course { display: block; width: calc(100% - 28px); }
-  .course-toc, .course-side { position: static; }
-  .oi-split { display: block; }
-  body.oi-desk main.folio { display: block; width: calc(100% - 28px); margin: 0 auto 32px; }
+  .oi-catalog, .oi-path, .oi-lib-grid, .course, .read-sheet { width: calc(100% - 28px); max-width: none; }
+  .oi-catalog h1, .oi-path h1, .course-main h1, .read-main h1 { font-size: 36px; line-height: 1.25; }
+  .oi-catalog a.row {
+    grid-template-columns: 3.2em minmax(0, 1fr);
+    grid-template-areas: "num title" "num note";
+    gap: 2px 12px;
+    width: 100%;
+  }
+  .oi-catalog a.row em { grid-area: num; }
+  .oi-catalog a.row strong { grid-area: title; display: block; white-space: nowrap; font-size: 26px; }
+  .oi-catalog a.row span { grid-area: note; display: block; white-space: normal; }
+  body.oi-report, body.oi-report main { width: 100%; max-width: 100%; min-width: 0; }
+  body.oi-report .report {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 16px 36px;
+    box-sizing: border-box;
+  }
+  body.oi-report .report-layout { display: flex !important; flex-direction: column !important; width: 100% !important; max-width: 100% !important; }
+  body.oi-report .report-cover, body.oi-report .report-body, body.oi-report .chapter-rail { width: 100% !important; max-width: 100% !important; min-width: 0; box-sizing: border-box; }
+  body.oi-report .chapter-rail {
+    position: static !important;
+    order: 2;
+    margin: 0 0 14px;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(232, 228, 218, 0.2);
+  }
+  body.oi-report .chapter-nav { display: flex !important; flex-direction: row !important; gap: 16px; width: max-content; padding-bottom: 8px; }
+  body.oi-report .chapter-rail a { display: inline-block; white-space: nowrap; line-height: 1.4; }
+  body.oi-report .report-cover { order: 1; }
+  body.oi-report .report-body { order: 3; display: block !important; background: #E8E4DA !important; color: #171A20 !important; padding: 20px 16px 36px; }
+  body.oi-report .stems { display: grid !important; grid-template-columns: 1fr 1fr !important; width: 100%; gap: 0 16px; }
+  body.oi-report .stems li { display: block !important; width: auto !important; min-width: 0; padding: 12px 0; border-bottom: 1px solid rgba(232, 228, 218, 0.16); }
+  body.oi-report .stems strong { font-size: 32px; }
+  body.oi-report .stems span, body.oi-report .pillar-note {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .course-main svg, .course-main img, .course-main canvas, .wuxing-layout, .teach { max-width: 100%; }
+  body.oi-report .report-title { font-size: 34px; white-space: nowrap; }
+  body.oi-report .zw-read, body.oi-report .zw-card { width: 100%; }
+  .course { display: flex; flex-direction: column; }
+  .course-main { display: flex; flex-direction: column; width: 100%; min-width: 0; }
+  .course-main > h1, .course-main > section, .course-toc { grid-column: auto; width: 100%; }
+  .course-main > h1 { order: 1; white-space: nowrap; }
+  .course-toc { display: flex; gap: 16px; overflow-x: auto; order: 2; position: static; margin: 4px 0 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(23, 26, 32, 0.12); }
+  .course-toc a { flex: none; white-space: nowrap; border-bottom: 0; padding: 4px 0; }
+  .course-main > section { order: 3; }
+  .course-side { position: static; width: 100%; order: 4; }
+  .course-side summary { display: block; cursor: pointer; font-family: var(--serif); font-size: 18px; padding: 12px 0; }
+  .course-side details:not([open]) > *:not(summary) { display: none !important; }
+  .oi-split, body.oi-desk main.folio { display: block; width: calc(100% - 28px); margin: 0 auto 32px; }
+  .path-node { grid-template-columns: 3em minmax(0, 1fr); }
+  .path-node i { grid-column: 2; }
+  .oi-foot button { min-height: 36px; }
 }
 @media (min-width: 801px) {
   body.oi-desk main.folio {

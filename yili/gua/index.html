@@ -22,26 +22,26 @@
   </nav>
 </header>
 <div class="course">
-  <nav class="course-toc">
-    <a href="#concept">概念解释</a>
-    <a href="#source">古籍原文</a>
-    <a href="#gloss">现代释义</a>
-    <a href="#case">实际案例</a>
-    <a href="#quiz">练习题</a>
-    <a href="#more">延伸阅读</a>
-  </nav>
   <article class="course-main">
     <h1>八卦与六十四卦</h1>
+    <nav class="course-toc">
+      <a href="#concept">概念解释</a>
+      <a href="#source">古籍原文</a>
+      <a href="#gloss">现代释义</a>
+      <a href="#case">实际案例</a>
+      <a href="#quiz">练习题</a>
+      <a href="#more">延伸阅读</a>
+    </nav>
     <section id="concept">
       <h2>概念解释</h2>
-      <p>八卦由三爻组成，六十四卦由上下卦组成。错卦、综卦、互卦按 <code>js/yili/gua-logic.js</code> 计算。经文与白话分开。</p>
+      <p>八卦由三爻组成，六十四卦由上下卦组成。错卦、综卦、互卦按本站固定规则计算。经文与白话分开。</p>
     </section>
     <section id="source">
       <h2>古籍原文</h2>
       <p class="tag-orig">原文 · 周易 · 乾 · 卦辞 · 初九</p>
       <p><a href="../../library/zhouyi/?n=1#guaci">乾：元亨。利贞。</a></p>
       <p><a href="../../library/zhouyi/?n=1#yao-0">初九：潜龙勿用。</a></p>
-      <p>出处：维基文库《周易》，<a href="https://zh.wikisource.org/wiki/周易">zh.wikisource.org/wiki/周易</a>。本站文件 <code>js/yili/zhouyi-text.js</code>。</p>
+      <p>出处：维基文库《周易》，<a href="https://zh.wikisource.org/wiki/周易">zh.wikisource.org/wiki/周易</a>。</p>
     </section>
     <section id="gloss">
       <h2>现代释义</h2>
@@ -79,8 +79,11 @@
     </section>
   </article>
   <aside class="course-side">
-    <h2>这一卦</h2>
-    <p>点全图里的卦，经文在下方展开。白话若空着，页面写「待补」。</p>
+    <details>
+      <summary>术语与原文</summary>
+      <h2>这一卦</h2>
+      <p>点全图里的卦，经文在下方展开。白话若空着，页面写「待补」。</p>
+    </details>
   </aside>
 </div>
 <script src="../../js/yili/zhouyi-text.js"></script>

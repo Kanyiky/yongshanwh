@@ -83,7 +83,7 @@ var BaziText = (function () {
         { text: STRENGTH[variant.strength.label], basis: ratioText(variant.strength) }
       ] },
       { title: "十神关系", paragraphs: [
-        { text: stemLine(variant), basis: "十神以日干 " + variant.pillars.day.gan + " 为基准，取 lunar-javascript 的天干十神。" }
+        { text: stemLine(variant), basis: "十神以日干 " + variant.pillars.day.gan + " 为基准，取本站排盘引擎标出的天干十神。" }
       ] },
       { title: "命局格局", paragraphs: [
         { text: "格局取" + variant.pattern.name + "。", basis: variant.pattern.basis }
@@ -119,7 +119,7 @@ var BaziText = (function () {
       variant.dayun.steps.forEach(function (step) { lines.push(step.gz); });
       return lines;
     }
-    var lines = ["起运 " + variant.dayun.startText + "。" + (variant.dayun.forward ? "顺行。" : "逆行。") + "起运用 lunar-javascript getYun 的默认折算（三天折一年）。"];
+    var lines = ["起运 " + variant.dayun.startText + "。" + (variant.dayun.forward ? "顺行。" : "逆行。") + "起运用本站排盘引擎的默认折算（三天折一年）。"];
     variant.dayun.steps.forEach(function (step) {
       lines.push(step.gz + "  " + step.startYear + "–" + step.endYear + "  " + step.startAge + "–" + step.endAge + "岁");
     });

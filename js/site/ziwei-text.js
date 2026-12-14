@@ -36,10 +36,10 @@ var ZiweiText = (function () {
     chart.palaces.forEach(function (palace) {
       list.push({
         text: PALACE[palace.name] || palace.name,
-        basis: "iztro 把" + palace.name + "排在" + palace.stem + palace.branch + "。"
+        basis: "本站排盘库把" + palace.name + "排在" + palace.stem + palace.branch + "。"
       });
       if (!palace.major.length) {
-        list.push({ text: palace.name + "无主星。", basis: "该宫 majorStars 为空，不另借对宫主星写句子。" });
+        list.push({ text: palace.name + "无主星。", basis: "该宫没有主星，不另借对宫主星写句子。" });
       }
       palace.major.forEach(function (star) {
         list.push({
