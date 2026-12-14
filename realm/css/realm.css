@@ -149,10 +149,15 @@ button { font: inherit; color: inherit; }
 .rlm-dial::before {
   content: "";
   position: absolute;
-  inset: -90px;
   z-index: -1;
+  left: 50%;
+  bottom: 8px;
+  width: 440px;
+  height: 440px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(226, 221, 207, 0.95) 0%, rgba(241, 238, 229, 0) 68%);
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(226, 221, 207, 0.28) 0%, rgba(241, 238, 229, 0) 68%);
+  pointer-events: none;
 }
 .rlm-dial .gz {
   display: flex;
@@ -292,15 +297,17 @@ button { font: inherit; color: inherit; }
   :root { --pad: 20px; }
   .rlm-top {
     position: sticky;
+    top: 0;
+    z-index: 30;
     min-height: 56px;
-    height: calc(56px + env(safe-area-inset-top));
-    padding: env(safe-area-inset-top) var(--pad) 0;
+    height: auto;
+    padding: calc(8px + env(safe-area-inset-top)) var(--pad) 10px;
     background: var(--paper);
   }
   .rlm-stage { min-height: 0; overflow: visible; }
   .rlm-lead {
-    min-height: calc(100svh - 56px - env(safe-area-inset-top));
-    padding: 12px var(--pad) 24px;
+    min-height: calc(100svh - 72px - env(safe-area-inset-top));
+    padding: 8px var(--pad) 24px;
   }
   .rlm-verse, .rlm-verse-sub, .rlm-epigraph, .rlm-kicker, .rlm-dial, .rlm-node {
     position: static;
@@ -315,7 +322,7 @@ button { font: inherit; color: inherit; }
   .rlm-epigraph { margin-top: 18px; letter-spacing: 0.28em; }
   .rlm-kicker { margin-top: 4px; }
   .rlm-dial { width: min(280px, 78vw); margin: 28px auto 0; }
-  .rlm-dial::before { inset: 0; }
+  .rlm-dial::before { display: none; }
   .rlm-dial .compass { width: min(280px, 78vw); height: auto; }
   .rlm-traces, .rlm-ring { display: none; }
   .rlm-nodes { padding: 8px var(--pad) 28px; }
