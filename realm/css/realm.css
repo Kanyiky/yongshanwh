@@ -92,7 +92,7 @@ button { font: inherit; color: inherit; }
   position: absolute;
   z-index: 2;
   left: 7%;
-  top: 18%;
+  top: 22%;
   margin: 0;
   max-width: 7em;
   font-family: var(--serif);
@@ -107,17 +107,18 @@ button { font: inherit; color: inherit; }
   left: 7.4%;
   top: 46%;
   margin: 0;
-  max-width: 14em;
+  max-width: 22em;
   font-family: var(--serif);
   font-size: 18px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
   color: var(--dai);
 }
 .rlm-epigraph {
   position: absolute;
   z-index: 2;
-  right: 8%;
-  top: 14%;
+  left: 7%;
+  top: 12%;
   margin: 0;
   font-family: var(--note);
   font-size: 20px;
@@ -126,8 +127,8 @@ button { font: inherit; color: inherit; }
 }
 .rlm-kicker {
   position: absolute;
-  right: 8%;
-  top: 20%;
+  left: 7%;
+  top: 16%;
   margin: 0;
   font-family: var(--mono);
   font-size: 11px;
@@ -224,7 +225,7 @@ button { font: inherit; color: inherit; }
   letter-spacing: 0.12em;
   border-bottom: 1px solid var(--cinnabar);
 }
-.rlm-node-lib { left: 62%; top: 14%; max-width: 280px; }
+.rlm-node-lib { right: 5%; top: 12%; left: auto; max-width: 280px; }
 .rlm-node-lib strong { font-size: 40px; }
 .rlm-node-study { left: 8%; top: 62%; }
 .rlm-node-study .rlm-idx { font-family: var(--serif); font-size: 28px; color: var(--celadon); letter-spacing: 0; }
@@ -237,15 +238,16 @@ button { font: inherit; color: inherit; }
 
 .rlm-veil {
   position: fixed;
-  inset: -20%;
   z-index: 60;
+  width: 120px;
+  height: 120px;
   background: var(--paper);
   border-radius: 50%;
-  transform: scale(0);
+  transform: translate(-50%, -50%) scale(0);
   pointer-events: none;
   transition: transform 360ms var(--ease);
 }
-.rlm-veil.is-on { transform: scale(1.35); }
+.rlm-veil.is-on { transform: translate(-50%, -50%) scale(28); }
 
 .rlm-story { padding: 8vh 8vw 12vh; }
 .rlm-chapter {
@@ -309,10 +311,11 @@ button { font: inherit; color: inherit; }
     bottom: auto;
   }
   .rlm-verse { max-width: 8em; font-size: clamp(36px, 9vw, 48px); }
-  .rlm-verse-sub { margin-top: 12px; font-size: 15px; letter-spacing: 0.08em; }
+  .rlm-verse-sub { margin-top: 12px; max-width: none; font-size: 15px; letter-spacing: 0.06em; white-space: normal; }
   .rlm-epigraph { margin-top: 18px; letter-spacing: 0.28em; }
   .rlm-kicker { margin-top: 4px; }
   .rlm-dial { width: min(280px, 78vw); margin: 28px auto 0; }
+  .rlm-dial::before { inset: 0; }
   .rlm-dial .compass { width: min(280px, 78vw); height: auto; }
   .rlm-traces, .rlm-ring { display: none; }
   .rlm-nodes { padding: 8px var(--pad) 28px; }
