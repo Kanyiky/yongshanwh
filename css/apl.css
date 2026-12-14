@@ -209,6 +209,56 @@ body.ca-home .apl-caption { color: var(--bronze); }
   .apl-actions .apl-btn { flex: 1; }
 }
 
+/* 典籍：检索是主操作，结果用分组列表，预览单独一栏。颜色仍用页面已有变量。 */
+body.ca-lib .ca-wrap { width: min(1080px, calc(100% - 40px)); }
+body.ca-lib .ca-lib-head { min-height: 0; padding: 20px 0 8px; grid-template-columns: 1fr; align-items: start; }
+body.ca-lib .ca-lib-head h1 { font-size: 34px; line-height: 41px; }
+body.ca-lib .ca-lib-head p { justify-self: start; max-width: 36em; font-size: 17px; line-height: 22px; margin-top: 8px; }
+body.ca-lib .ca-search {
+  height: auto;
+  min-height: 52px;
+  max-width: none;
+  border: 1px solid var(--ink);
+  border-radius: var(--apl-radius);
+  padding: 0 8px 0 12px;
+  background: var(--paper-2);
+}
+body.ca-lib .ca-search input { height: 52px; font-size: 17px; line-height: 22px; font-family: var(--apl-ui); }
+body.ca-lib .ca-search button {
+  min-height: 48px;
+  min-width: 64px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--apl-radius);
+  background: var(--ink);
+  color: var(--paper);
+}
+body.ca-lib .ca-search button:active { opacity: 0.72; }
+body.ca-lib .ca-cats { gap: 8px; }
+body.ca-lib .ca-cats button { min-height: 44px; padding: 0 12px; border-radius: var(--apl-radius); }
+body.ca-lib .ca-lib-grid { grid-template-columns: 180px minmax(0, 1fr) minmax(220px, 300px); gap: 16px; }
+body.ca-lib .ca-slip { min-height: 48px; padding: 12px; background: var(--paper-2); border: 0; border-top: 1px solid rgba(39, 41, 35, 0.12); }
+body.ca-lib .ca-slip:first-child { border-radius: var(--apl-radius-lg) var(--apl-radius-lg) 0 0; }
+body.ca-lib .ca-index button, body.ca-lib .ca-index a { min-height: 44px; display: flex; align-items: center; }
+body.ca-lib .ca-preview { border-radius: var(--apl-radius-lg); background: var(--paper-2); padding: 16px; border-left: 0; }
+body.oi-lib .search-box input, .search-box input {
+  min-height: 52px;
+  font-size: 17px;
+  border-radius: var(--apl-radius);
+}
+body.oi-lib .resource-card, .resource-card {
+  min-height: 48px;
+  border-radius: var(--apl-radius-lg);
+  padding: 12px 16px;
+}
+body.oi-lib .resource-actions a, body.oi-lib .resource-actions button { min-height: 44px; }
+
+@media (max-width: 899px) {
+  body.ca-lib .ca-wrap { width: calc(100% - 32px); }
+  body.ca-lib .ca-lib-grid { grid-template-columns: 1fr; }
+  body.ca-lib .ca-preview { position: static; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body.apl-ready, .apl-side { transition: none; }
 }
