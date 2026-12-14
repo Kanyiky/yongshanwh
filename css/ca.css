@@ -248,7 +248,9 @@ body.ca-lib .ca-form input, body.ca-lib .ca-form select { background: transparen
   .ca-search input { font-size: 18px; }
   .ca-stems { grid-template-columns: 1fr 1fr; }
   .ca-sheet { padding: 20px 16px 40px; }
-  .ca-preview, .ca-side, .ca-read-side { display: none; }
+  .ca-preview, #margin { display: none; }
+  #toc { display: flex; gap: 14px; overflow-x: auto; position: static; }
+  #toc a { flex: none; white-space: nowrap; border-bottom: 0; }
   .ca-fold { display: block; }
   .ca-tool-row { min-height: 72px; grid-template-columns: 3rem minmax(0, 1fr); }
   .ca-tool-row span { grid-column: 2; }
