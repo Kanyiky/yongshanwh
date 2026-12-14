@@ -153,9 +153,9 @@
   function gather(q) {
     var groups = {
       "术语": termHits(q),
-      "书名": bookHits(q).slice(0, 8),
+      "书名": bookHits(q),
       "章节": chapterHits(q),
-      "卷次": juanHits(q).slice(0, 8),
+      "卷次": juanHits(q),
       "原文": textHits(q)
     };
     var seen = {};
