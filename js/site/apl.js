@@ -16,7 +16,7 @@
   var homeHref = root || "./";
   var items = [
     { key: "home", label: "首页", href: homeHref },
-    { key: "books", label: "典籍", href: root + "library/" },
+    { key: "books", label: "典籍", href: root + "realm/archive/" },
     { key: "study", label: "研习", href: root + "yili/" },
     { key: "watch", label: "观象", href: root + "guanxiang/" },
     { key: "about", label: "关于", href: root + "about/" }

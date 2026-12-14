@@ -12,13 +12,16 @@
 </head>
 <body class="arc">
   <div class="arc-desk">
-    <nav class="arc-rail" id="arc-rail" aria-label="部类"></nav>
-    <main class="arc-stage">
+    <header class="arc-toolbar">
+      <button type="button" id="arc-scopes" aria-expanded="false" aria-controls="arc-rail">部类</button>
       <form class="arc-seek" id="arc-form" role="search">
         <label for="arc-q">检索</label>
         <input id="arc-q" type="text" role="combobox" aria-expanded="false" aria-controls="arc-suggest" aria-autocomplete="list" autocomplete="off" placeholder="原文、卦名或书名" />
         <div class="arc-suggest" id="arc-suggest" hidden></div>
       </form>
+    </header>
+    <div class="arc-split">
+    <main class="arc-stage">
       <p class="arc-count" id="arc-count"></p>
       <div class="arc-index" id="arc-index"></div>
     </main>
@@ -34,11 +37,12 @@
       <div class="arc-text" id="arc-text"></div>
       <div class="arc-gloss" id="arc-gloss"></div>
     </section>
+    </div>
   </div>
 
   <div class="arc-hand">
     <header class="arc-bar">
-      <a href="../">返回</a>
+      <button type="button" id="arc-scopes-m" aria-expanded="false" aria-controls="arc-rail">部类</button>
       <form id="arc-form-m" role="search">
         <label class="arc-sr" for="arc-qm">检索</label>
         <input id="arc-qm" type="text" role="combobox" aria-expanded="false" aria-controls="arc-suggest-m" autocomplete="off" placeholder="原文、卦名或书名" />
@@ -78,6 +82,7 @@
       <div class="arc-drawer-body" id="arc-note-body"></div>
     </div>
   </div>
+  <nav class="arc-rail" id="arc-rail" aria-label="部类" hidden></nav>
   <div class="arc-pop" id="arc-pop" hidden></div>
   <script src="../../js/yili/zhouyi-text.js"></script>
   <script src="../../js/yili/baihua.js"></script>

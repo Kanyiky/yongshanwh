@@ -112,6 +112,16 @@ body.ca-home { background: var(--night); color: var(--moon); }
 .ca-space:hover i { opacity: 1; }
 
 body.ca-lib { background: var(--paper); color: var(--ink); }
+.ca-lib-app { width: min(1100px, calc(100% - 40px)); margin: 0 auto; padding-bottom: 48px; }
+.ca-lib-toolbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: end; padding-top: 16px; }
+.ca-lib-toolbar h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 34px; }
+.ca-lib-toolbar .ca-search { max-width: none; }
+.ca-scopes summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; }
+.ca-lib-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); gap: 16px; align-items: start; margin-top: 12px; }
+@media (max-width: 899px) {
+  .ca-lib-toolbar, .ca-lib-split { grid-template-columns: 1fr; }
+  .ca-lib-app { width: calc(100% - 32px); }
+}
 .ca-wrap { width: min(1320px, calc(100% - 120px)); margin: 0 auto; }
 .ca-lib-head { min-height: 220px; display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 24px; align-items: end; padding: 36px 0 12px; }
 .ca-lib-head h1, .ca-study-head h1, .ca-desk-head h1, .ca-page h1 { margin: 8px 0 0; font-family: var(--serif); font-weight: 400; font-size: 54px; line-height: 1.25; letter-spacing: 0.04em; }
@@ -145,6 +155,12 @@ body.ca-lib { background: var(--paper); color: var(--ink); }
 .tag-note { color: #5c635c; letter-spacing: 0.12em; font-size: 12px; }
 
 body.ca-study { background: var(--pine); color: #f3efe6; --text: #CBCBD0; --text-secondary: #82918A; --bg: #293D36; --border: rgba(203,203,208,.22); }
+.study-split { width: min(1080px, calc(100% - 40px)); margin: 16px auto 48px; display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.study-outline a { display: grid; gap: 2px; min-height: 48px; padding: 10px 0; text-decoration: none; border-top: 1px solid rgba(203,203,208,.25); }
+.study-outline strong { font-family: var(--serif); font-weight: 400; font-size: 20px; }
+.study-read h1 { margin: 0 0 12px; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 41px; }
+.study-read p { font-size: 17px; line-height: 22px; max-width: 36em; }
+@media (max-width: 899px) { .study-split { grid-template-columns: 1fr; width: calc(100% - 32px); } }
 .ca-study-head { min-height: 220px; padding-top: 48px; }
 .ca-study-head h1 { color: #f6f1e8; }
 .ca-study-head p { max-width: 36em; color: var(--mist); }
@@ -157,7 +173,8 @@ body.ca-study { background: var(--pine); color: #f3efe6; --text: #CBCBD0; --text
 .ca-node.is-now strong { border-bottom: 1px solid var(--moon); }
 .ca-node.is-done { opacity: 0.55; }
 .ca-node.is-empty small { color: var(--mist); }
-.ca-course { display: grid; grid-template-columns: 210px minmax(0, 780px) 250px; gap: 28px; width: min(1320px, calc(100% - 120px)); margin: 12px auto 72px; }
+.ca-course { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; width: min(1080px, calc(100% - 40px)); margin: 12px auto 72px; align-items: start; }
+.ca-course > .ca-toc { position: sticky; top: 16px; }
 body.ca-study .ca-course { color: #f6f1e8; }
 .ca-toc a { display: block; text-decoration: none; padding: 6px 0; border-bottom: 1px solid rgba(203,203,208,.2); }
 .ca-prose h1 { font-family: var(--serif); font-weight: 400; font-size: 52px; margin: 0 0 12px; }

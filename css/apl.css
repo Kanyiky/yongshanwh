@@ -272,6 +272,29 @@ body.ca-study .ca-course, body.ca-study .ca-path { width: min(1080px, calc(100% 
   body.ca-study .ca-course, body.ca-study .ca-path, body.ca-study .ca-map { grid-template-columns: 1fr; width: calc(100% - 32px); }
 }
 
+/* 观象与说明页：表单控件达到触控高度，标题回到字号阶梯。不改表单字段和计算。 */
+body.ca-desk .ca-desk-head h1, body.ca-desk .ca-tool h1, .reading h1, .page-header h1 {
+  font-size: 34px;
+  line-height: 41px;
+}
+body.ca-desk .ca-tool-row { min-height: 48px; }
+body.oi-desk input, body.oi-desk select, .field input, .field select, .date-field input, .date-field select, .tool-form input, .tool-form select {
+  min-height: 52px;
+  font-size: 17px;
+}
+.tool-note summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+button.sample-link, form button[type="submit"], .ca-form button {
+  min-height: 48px;
+  padding: 0 16px;
+}
+.reading { width: min(720px, calc(100% - 40px)); margin: 24px auto 48px; }
+.reading-copy, .reading p { font-size: 17px; line-height: 22px; }
+
+@media (max-width: 899px) {
+  body.ca-desk .ca-desk-layout, body.ca-desk .ca-tool { grid-template-columns: 1fr; width: calc(100% - 32px); }
+  .reading { width: calc(100% - 32px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body.apl-ready, .apl-side { transition: none; }
 }

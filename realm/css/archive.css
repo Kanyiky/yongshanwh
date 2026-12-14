@@ -33,11 +33,29 @@ a { color: inherit; }
 }
 
 .arc-desk {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) minmax(340px, 42%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100vh;
   height: 100dvh;
 }
+.arc-toolbar, .arc-bar { display: flex; align-items: flex-end; gap: 12px; }
+.arc-toolbar { flex: none; padding: 8px 16px; border-bottom: 1px solid rgba(41, 51, 45, 0.12); }
+.arc-toolbar .arc-seek, .arc-bar form { flex: 1; min-width: 0; padding: 0; }
+#arc-scopes, #arc-scopes-m { min-height: 48px; min-width: 44px; padding: 0 12px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; }
+.arc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 42%); flex: 1; min-height: 0; }
+.arc-rail {
+  position: absolute;
+  z-index: 12;
+  top: 72px;
+  left: 16px;
+  width: min(280px, calc(100% - 32px));
+  max-height: min(70vh, 70dvh);
+  border-radius: 14px;
+  border: 1px solid rgba(41, 51, 45, 0.16);
+}
+.arc-rail[hidden] { display: none; }
+.arc-strip { display: none; }
 .arc-rail, .arc-stage, .arc-pane { min-width: 0; min-height: 0; }
 .arc-rail {
   overflow: auto;
@@ -248,7 +266,9 @@ a { color: inherit; }
   }
   .arc-bar a { flex: none; min-height: 52px; display: flex; align-items: center; text-decoration: none; }
   .arc-bar form { flex: 1; min-width: 0; position: relative; }
-  .arc-strip {
+  .arc-strip { display: none; }
+  .arc-rail { top: auto; bottom: calc(72px + env(safe-area-inset-bottom)); left: 8px; width: calc(100% - 16px); }
+  .arc-strip-off {
     display: flex;
     gap: 8px;
     overflow-x: auto;

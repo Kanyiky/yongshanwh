@@ -22,7 +22,7 @@
     <a href="../collection/">资源书目</a>
   </nav>
 </header>
-<main class="oi-split">
+<main class="tool-sheet">
   <div>
   <form id="bazi-form" class="paper-form no-print" data-wizard data-sheet method="post" autocomplete="off">
     <div data-step="1"><div class="band">
@@ -74,14 +74,13 @@
     </div>
   </form>
   <div id="bazi-report" class="report" aria-live="polite"></div>
-  </div>
-  <aside class="oi-note">
-    <p class="oi-en">BAZI</p>
-    <h1>四柱</h1>
-    <p>信息结构：性别、历法、年月日为一组；时分为一组；闰月、未知时辰、日界、真太阳时是开关。真太阳时才出现城市和东经。</p>
-    <p>提交后打开单独的报告地址，参数在网址里，不送到服务器。封面是深色，正文是浅纸。</p>
+  <details class="tool-note">
+    <summary>填写说明</summary>
+    <p>性别、历法、年月日为一组；时分为一组；闰月、未知时辰、日界、真太阳时是开关。真太阳时才出现城市和东经。</p>
+    <p>提交后打开单独的报告地址，参数在网址里，不送到服务器。</p>
     <p>规则：东八区钟点；23 点到 24 点默认日柱仍算当天；未知时辰不补时柱。十神短句来自固定表，不是经文。可接着看 <a href="../yili/shishen/">十神</a>、<a href="../yili/ganzhi/">干支</a>。</p>
-  </aside>
+  </details>
+  </div>
 </main>
 <script src="../vendor/lunar-javascript/lunar.js"></script>
 <script src="../js/site/bazi-core.js"></script>
