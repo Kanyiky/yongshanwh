@@ -293,6 +293,32 @@ button { font: inherit; color: inherit; }
 }
 .rlm-foot a { text-decoration: none; margin-right: 14px; }
 
+.rlm-stage { min-height: 0; height: auto; overflow: visible; }
+.rlm-mast { position: relative; z-index: 3; padding: 28px 6% 8px; }
+.rlm-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+}
+.rlm-well { position: relative; display: flex; justify-content: center; padding: 12px; }
+.rlm-nodes { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: center; padding: 12px 24px 24px 8px; }
+.rlm-mast .rlm-verse, .rlm-mast .rlm-verse-sub, .rlm-mast .rlm-epigraph,
+.rlm-board .rlm-dial, .rlm-board .rlm-node, .rlm-node-lib, .rlm-node-study, .rlm-node-obs {
+  position: static;
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  transform: none;
+}
+.rlm-mast .rlm-verse { max-width: 8em; margin: 0; font-size: 40px; }
+.rlm-mast .rlm-verse-sub, .rlm-mast .rlm-epigraph { margin: 12px 0 0; }
+.rlm-board .rlm-dial { width: min(400px, 100%); margin: 0 auto; }
+.rlm-board .rlm-dial .compass { width: min(400px, 100%); height: auto; }
+.rlm-node { max-width: none; width: 100%; padding: 12px 0; border-top: 1px solid rgba(41, 51, 45, 0.16); }
+
 @media (max-width: 800px) {
   :root { --pad: 20px; }
   .rlm-top {
@@ -305,6 +331,7 @@ button { font: inherit; color: inherit; }
     background: var(--paper);
   }
   .rlm-stage { min-height: 0; overflow: visible; }
+  .rlm-board { display: block; min-height: 0; }
   .rlm-lead {
     min-height: calc(100svh - 72px - env(safe-area-inset-top));
     padding: 8px var(--pad) 24px;

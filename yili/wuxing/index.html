@@ -8,6 +8,7 @@
       <link rel="stylesheet" href="../../css/ca-fonts.css" />
   <link rel="stylesheet" href="../../css/ca.css" />
   <link rel="stylesheet" href="../../css/ca-widgets.css" />
+  <link rel="stylesheet" href="../../css/apl.css" />
 </head>
 <body class="ca-study">
 <header class="ca-nav">
@@ -22,10 +23,7 @@
   </nav>
 </header>
 <div class="ca-course">
-
-  <article class="ca-prose">
-    <h1>五行生克</h1>
-    <nav class="ca-toc">
+  <nav class="ca-toc">
       <a href="#concept">概念解释</a>
       <a href="#source">古籍原文</a>
       <a href="#gloss">现代释义</a>
@@ -33,6 +31,9 @@
       <a href="#quiz">练习题</a>
       <a href="#more">延伸阅读</a>
     </nav>
+
+  <article class="ca-prose">
+    <h1>五行生克</h1>
     <section id="concept">
       <h2>概念解释</h2>
       <p>本站五行对照来自本站固定对照表：木生火、火生土、土生金、金生水、水生木；木克土、土克水、水克火、火克金、金克木。当令为旺，我生为相，生我为休，克我为囚，我克为死。这里不据此推断人事吉凶。</p>
@@ -77,8 +78,7 @@
       <p><a href="../ganzhi/">天干地支</a> · <a href="../shishen/">十神</a> · <a href="../../guanxiang/">观象台</a> · <a href="../../bazi/">八字排盘</a></p>
       <button class="mark-read" type="button" id="mark-read">记下本节（只写本机）</button>
     </section>
-  </article>
-  <aside class="ca-note">
+    <aside class="ca-note">
     <details>
       <summary>术语与原文</summary>
       <h2>术语</h2>
@@ -88,6 +88,7 @@
       <p><a href="../../collection/ming/">书目 · 命</a></p>
     </details>
   </aside>
+  </article>
 </div>
 <script src="../../js/yili/tables.js"></script>
 <script src="../../js/yili/wuxing-view.js"></script>
@@ -107,5 +108,6 @@ document.getElementById("mark-read").addEventListener("click", function () {
   this.textContent = "已记在本机";
 });
 </script>
+  <script src="../../js/site/apl.js"></script>
 </body>
 </html>

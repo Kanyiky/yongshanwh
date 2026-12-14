@@ -94,3 +94,12 @@
 .back-link:hover {
   color: var(--text);
 }
+
+.col-split { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: start; }
+.col-side .category-grid { display: flex; flex-direction: column; gap: 0; }
+.col-siblings { display: flex; flex-direction: column; margin-bottom: 16px; }
+.col-siblings a { min-height: 44px; display: flex; align-items: center; text-decoration: none; }
+@media (max-width: 899px) {
+  .col-split { grid-template-columns: 1fr; }
+  .col-siblings { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+}

@@ -430,6 +430,7 @@
 <link rel="stylesheet" href="../css/observatory.css" />
 <link rel="stylesheet" href="../css/observatory-archive.css" />
 <link rel="stylesheet" href="../css/oi.css" />
+  <link rel="stylesheet" href="../css/apl.css" />
 </head>
 
 <body class="oi-lib" data-here="collection">
@@ -446,10 +447,16 @@
 </header>
 
 <div class="app">
-<main class="main">
-
-      <!-- 页面介绍 -->
-<!-- 搜索 -->
+<main class="main col-split">
+      <aside class="col-side">
+      <section class="category-section">
+        <div class="section-heading">
+          <h2>部类</h2>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+      </aside>
+      <div class="col-main">
       <div class="search-box with-icon">
         <input
           type="text"
@@ -459,18 +466,6 @@
         />
       </div>
 
-      <!-- 分类 -->
-      <section class="category-section">
-
-        <div class="section-heading">
-          <h2>资源分类</h2>
-        </div>
-
-        <div class="category-grid" id="categoryGrid"></div>
-
-      </section>
-
-      <!-- 全部资源 -->
       <section class="resource-section">
 
         <div class="resource-section-title">
@@ -481,6 +476,7 @@
         <div class="resource-list" id="resourceList"></div>
 
       </section>
+      </div>
 
     </main>
   </div>
@@ -623,5 +619,6 @@
     renderResources(resources);
   </script>
 <script src="../js/site/oi.js"></script>
+  <script src="../js/site/apl.js"></script>
 </body>
 </html>

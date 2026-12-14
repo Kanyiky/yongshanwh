@@ -267,6 +267,7 @@
       renderResults();
       renderSuggest();
       writeUrl();
+      if (rail) rail.hidden = true;
     });
     return button;
   }
@@ -806,4 +807,16 @@
   renderResults();
   renderSuggest();
   renderReading();
+  function toggleScopes() {
+    rail.hidden = !rail.hidden;
+    var open = rail.hidden ? "false" : "true";
+    var deskBtn = document.getElementById("arc-scopes");
+    var handBtn = document.getElementById("arc-scopes-m");
+    if (deskBtn) deskBtn.setAttribute("aria-expanded", open);
+    if (handBtn) handBtn.setAttribute("aria-expanded", open);
+  }
+  var scopeBtn = document.getElementById("arc-scopes");
+  var scopeBtnM = document.getElementById("arc-scopes-m");
+  if (scopeBtn) scopeBtn.addEventListener("click", toggleScopes);
+  if (scopeBtnM) scopeBtnM.addEventListener("click", toggleScopes);
 })();

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../css/fonts.css" />
   <link rel="stylesheet" href="../css/realm.css" />
   <link rel="stylesheet" href="../css/library.css" />
+  <link rel="stylesheet" href="../../css/apl.css" />
 </head>
 <body class="rlm rlm-lib">
 <header class="rlm-top rlm-lib-top">
@@ -24,14 +25,16 @@
   <a href="../../privacy/">隐私</a>
 </nav>
 <main class="rlm-lib-main">
-  <h1>寻典。</h1>
   <p class="rlm-sub">从一段原文、一个术语，追溯东方传统知识。</p>
   <form class="rlm-find" id="find" role="search">
     <label class="rlm-sr" for="q">检索原文、书名或术语</label>
     <input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" autocomplete="off" placeholder="书名、原文、术语或卦名">
     <div class="rlm-suggest" id="suggest" hidden></div>
   </form>
-  <div class="rlm-cats" id="cats"></div>
+  <details class="rlm-scopes">
+    <summary>部类</summary>
+    <div class="rlm-cats" id="cats"></div>
+  </details>
   <p id="count"></p>
   <div class="rlm-index" id="hits"></div>
 </main>
@@ -43,5 +46,6 @@
 <script src="../../js/data.js"></script>
 <script src="../js/terms.js"></script>
 <script src="../js/library.js"></script>
+  <script src="../../js/site/apl.js"></script>
 </body>
 </html>
