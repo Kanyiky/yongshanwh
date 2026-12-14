@@ -85,7 +85,8 @@ var BaziReport = (function () {
     });
     html += '<div class="report-actions no-print"><button class="act copy-report" type="button">复制结果</button><button class="act print-report" type="button">打印 / 保存 PDF</button></div><p class="basis no-print copy-status"></p>';
     html += '<p class="no-print"><button class="reopen" type="button">重新填写</button></p>';
-    html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p></div>";
+    html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。十神与格局短句来自本站固定表，不是古籍原文。</p>";
+    html += '<p class="basis">延伸：<a href="../yili/ganzhi/">干支</a> · <a href="../yili/wuxing/">五行</a> · <a href="../library/">典籍库</a></p></div>';
     out.innerHTML = html;
     var rail = document.createElement("aside");
     rail.className = "chapter-rail";
