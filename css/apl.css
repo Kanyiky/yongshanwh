@@ -259,6 +259,19 @@ body.oi-lib .resource-actions a, body.oi-lib .resource-actions button { min-heig
   body.ca-lib .ca-preview { position: static; }
 }
 
+/* 研习：课文用字号阶梯，目录和路径行达到触控高度。 */
+body.ca-study .ca-study-head { min-height: 0; padding-top: 20px; }
+body.ca-study .ca-study-head h1, body.ca-study .ca-prose h1 { font-size: 34px; line-height: 41px; }
+body.ca-study .ca-prose h2 { font-size: 22px; line-height: 28px; }
+body.ca-study .ca-prose, body.ca-study .ca-prose p { font-size: 17px; line-height: 22px; }
+body.ca-study .ca-map a, body.ca-study .ca-node { min-height: 48px; padding: 12px 0; }
+body.ca-study .ca-toc a { min-height: 44px; display: flex; align-items: center; }
+body.ca-study .ca-course, body.ca-study .ca-path { width: min(1080px, calc(100% - 40px)); }
+
+@media (max-width: 899px) {
+  body.ca-study .ca-course, body.ca-study .ca-path, body.ca-study .ca-map { grid-template-columns: 1fr; width: calc(100% - 32px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body.apl-ready, .apl-side { transition: none; }
 }
