@@ -1,0 +1,214 @@
+/* 全站排版层。控件用系统字体；颜色只取各页已经声明的背景和文字。
+   间距 4/8/12/16/20/24/32、圆角 10/14、侧栏从 900px 起，是技能建议，不是苹果正文里的数字。
+   动效 0.35s cubic-bezier(0.32, 0.72, 0, 1)，同样是技能建议。 */
+
+:root {
+  --apl-space-1: 4px;
+  --apl-space-2: 8px;
+  --apl-space-3: 12px;
+  --apl-space-4: 16px;
+  --apl-space-5: 20px;
+  --apl-space-6: 24px;
+  --apl-space-8: 32px;
+  --apl-radius: 10px;
+  --apl-radius-lg: 14px;
+  --apl-side: 220px;
+  --apl-move: 0.35s;
+  --apl-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --apl-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+.apl-side, .apl-tab, .apl-show, .apl-btn, .apl-group, .apl-home-main {
+  font-family: var(--apl-ui);
+}
+
+body.apl-ready { overflow-x: clip; }
+
+@media (min-width: 900px) {
+  body.apl-ready { padding-left: var(--apl-side); transition: padding-left var(--apl-move) var(--apl-ease); }
+  body.apl-ready.apl-side-off { padding-left: 0; }
+  .apl-tab { display: none; }
+  .apl-side {
+    position: fixed;
+    z-index: 40;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--apl-side);
+    display: flex;
+    flex-direction: column;
+    padding: var(--apl-space-5) var(--apl-space-3) calc(var(--apl-space-4) + env(safe-area-inset-bottom));
+    background: var(--apl-bg, Canvas);
+    color: var(--apl-fg, CanvasText);
+    border-right: 1px solid color-mix(in srgb, var(--apl-fg, CanvasText) 18%, transparent);
+    transform: none;
+  }
+  body.apl-side-off .apl-side { transform: translateX(-100%); }
+  .apl-show { display: none; }
+  body.apl-side-off .apl-show { display: inline-flex; }
+}
+
+@media (max-width: 899px) {
+  body.apl-ready { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .apl-side, .apl-show { display: none; }
+  .apl-tab {
+    position: fixed;
+    z-index: 40;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    background: var(--apl-bg, Canvas);
+    color: var(--apl-fg, CanvasText);
+    border-top: 1px solid color-mix(in srgb, var(--apl-fg, CanvasText) 18%, transparent);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+.ca-nav, .rlm-top, .rlm-drawer, .oi-bar { display: none !important; }
+
+.apl-brand {
+  display: block;
+  margin: 0 var(--apl-space-2) var(--apl-space-4);
+  color: inherit;
+  text-decoration: none;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.apl-side a, .apl-tab a {
+  color: inherit;
+  text-decoration: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.apl-side nav a {
+  padding: 0 var(--apl-space-3);
+  border-radius: var(--apl-radius);
+  font-size: 17px;
+  line-height: 22px;
+  border-left: 3px solid transparent;
+}
+.apl-side nav a[aria-current="page"] {
+  font-weight: 600;
+  border-left-color: var(--apl-fg, CanvasText);
+  background: color-mix(in srgb, var(--apl-fg, CanvasText) 10%, transparent);
+}
+.apl-side nav a:hover { background: color-mix(in srgb, var(--apl-fg, CanvasText) 8%, transparent); }
+.apl-hide {
+  margin-top: auto;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  padding: 0 var(--apl-space-3);
+  cursor: pointer;
+  font-size: 15px;
+}
+.apl-show {
+  position: fixed;
+  z-index: 41;
+  top: 12px;
+  left: 12px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border-radius: var(--apl-radius);
+  border: 1px solid color-mix(in srgb, var(--apl-fg, CanvasText) 35%, transparent);
+  background: var(--apl-bg, Canvas);
+  color: var(--apl-fg, CanvasText);
+  cursor: pointer;
+}
+.apl-tab a {
+  flex: 1;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  line-height: 13px;
+  min-width: 0;
+}
+.apl-tab a[aria-current="page"] { font-weight: 600; box-shadow: inset 0 -2px 0 var(--apl-fg, CanvasText); }
+.apl-tab a:focus-visible, .apl-side a:focus-visible, .apl-btn:focus-visible, .apl-hide:focus-visible, .apl-show:focus-visible {
+  outline: 2px solid var(--apl-fg, CanvasText);
+  outline-offset: 2px;
+}
+
+.apl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: var(--apl-radius);
+  border: 1px solid color-mix(in srgb, var(--apl-fg, currentColor) 55%, transparent);
+  background: transparent;
+  color: inherit;
+  font-size: 17px;
+  line-height: 22px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.apl-btn-primary {
+  background: var(--apl-fg, CanvasText);
+  color: var(--apl-bg, Canvas);
+  border-color: transparent;
+}
+.apl-btn:hover { opacity: 0.88; }
+.apl-btn:active, .apl-side nav a:active, .apl-tab a:active { opacity: 0.72; }
+.apl-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+.apl-largetitle { margin: 0; font-size: 34px; line-height: 41px; font-weight: 400; letter-spacing: 0.02em; }
+.apl-title2 { margin: 0 0 8px; font-size: 22px; line-height: 28px; font-weight: 400; }
+.apl-title3 { margin: 8px 0 0; font-size: 20px; line-height: 25px; }
+.apl-body { margin: 12px 0 0; font-size: 17px; line-height: 22px; max-width: 36em; }
+.apl-caption { margin: 0 0 8px; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; }
+
+.apl-group {
+  margin-top: 24px;
+  border-radius: var(--apl-radius-lg);
+  background: color-mix(in srgb, var(--apl-fg, CanvasText) 8%, var(--apl-bg, Canvas));
+  overflow: hidden;
+}
+.apl-group h2 { padding: 16px 16px 0; }
+.apl-row {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+  min-height: 48px;
+  color: inherit;
+  text-decoration: none;
+  border-top: 1px solid color-mix(in srgb, var(--apl-fg, CanvasText) 14%, transparent);
+}
+.apl-row strong { font-size: 17px; line-height: 22px; font-weight: 600; }
+.apl-row span { font-size: 15px; line-height: 20px; }
+.apl-row:active { opacity: 0.72; }
+
+body.ca-home.apl-home { background: var(--night); color: var(--moon); }
+.apl-home-main { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 48px; }
+.apl-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: 24px;
+  align-items: center;
+}
+.apl-hero .ca-dial { padding: 0; justify-self: center; }
+.apl-hero .apl-largetitle, .apl-hero .apl-title3 { font-family: var(--serif, "Songti SC", serif); }
+body.ca-home .apl-group { background: var(--sea); }
+body.ca-home .apl-btn-primary { background: var(--paper); color: var(--ink); }
+body.ca-home .apl-caption { color: var(--bronze); }
+
+@media (max-width: 899px) {
+  .apl-hero { grid-template-columns: 1fr; }
+  .apl-hero .ca-orbit, .apl-hero .ca-orbit .compass { width: min(280px, 100%); height: auto; }
+  .apl-home-main { width: calc(100% - 32px); padding-top: 16px; }
+  .apl-actions .apl-btn { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.apl-ready, .apl-side { transition: none; }
+}
