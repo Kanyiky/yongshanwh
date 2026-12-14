@@ -3,99 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>六十四卦_文王卦序与八宫_易理明辨_庸善文化</title>
-  <meta name="description" content="六十四卦按文王卦序或京房八宫排列。点开可见卦画、卦辞、彖传、象传、爻辞，以及错卦、综卦、互卦和变卦。" />
+  <title>六十四卦入门_研习院_庸善文化</title>
   <link rel="canonical" href="https://yongshanwh.com/yili/gua/" />
   <link rel="stylesheet" href="../../css/fonts.css" />
-  <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="../../css/nav-transition.css" />
   <link rel="stylesheet" href="../../css/modules.css" />
   <link rel="stylesheet" href="../../css/teach.css" />
-  <link rel="stylesheet" href="../../css/mobile.css" />
-  <link rel="stylesheet" href="../../css/neo-archive.css" />
-<link rel="stylesheet" href="../../css/observatory.css" />
-<link rel="stylesheet" href="../../css/observatory-archive.css" />
+  <link rel="stylesheet" href="../../css/oi.css" />
 </head>
-<body data-here="yili">
-  <header class="moon-nav">
-  <a class="brand" href="../../"><strong>庸善文化</strong><small>YONG SHAN CULTURE</small></a>
-  <nav class="moon-links">
-    <a data-nav="home" href="../../">观象首页</a>
-    <a href="../../#spectrum">测算体系</a>
-    <a data-nav="zhishi" href="../../zhishi/">文化典籍</a>
-    <a data-nav="about" href="../../about/">关于庸善</a>
+<body class="oi-course">
+<header class="oi-bar">
+  <a class="oi-mark" href="../../">庸善文化</a>
+  <button class="oi-menu" type="button">菜单</button>
+  <nav class="oi-links">
+    <a href="../../library/">典籍库</a>
+    <a class="is-here" href="../">研习院</a>
+    <a href="../../guanxiang/">观象台</a>
+    <a href="../../collection/">资源书目</a>
   </nav>
-  <a class="explore" href="../../#spectrum">开始探索 ↗</a>
-  <button class="menu-open" type="button" data-open-index>菜单</button>
 </header>
-<div class="moon-drawer" id="index" hidden>
-  <button type="button" data-close-index>关闭</button>
-  <a data-nav="home" href="../../">观象首页</a>
-  <a href="../../#spectrum">测算体系</a>
-  <a data-nav="bazi" href="../../bazi/">八字命理</a>
-  <a data-nav="ziwei" href="../../ziwei/">紫微斗数</a>
-  <a data-nav="yinyuan" href="../../yinyuan/">姻缘桃花</a>
-  <a data-nav="caiyun" href="../../caiyun/">财运事业</a>
-  <a data-nav="zhouyi" href="../../zhouyi/">周易占卜</a>
-  <a data-nav="zonghe" href="../../zonghe/">综合命理</a>
-  <p class="quiet">文化典籍</p>
-  <a href="../../zhishi/">知识</a>
-  <a href="../../collection/">五术典藏</a>
-  <a href="../../yili/">易理明辨</a>
-  <a href="../../xuanji/">五术玄机</a>
-  <a data-nav="about" href="../../about/">关于庸善</a>
-</div>
-<div class="app">
-    <aside class="sidebar">
-      <div class="brand">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M9 22.5 16 11l7 11.5" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16.5" r="1.3" fill="currentColor"/></svg><div class="brand-name">庸善文化</div>
-        <div class="brand-line"></div>
+<div class="course">
+  <nav class="course-toc">
+    <a href="#concept">概念解释</a>
+    <a href="#source">古籍原文</a>
+    <a href="#gloss">现代释义</a>
+    <a href="#case">实际案例</a>
+    <a href="#quiz">练习题</a>
+    <a href="#more">延伸阅读</a>
+  </nav>
+  <article class="course-main">
+    <h1>八卦与六十四卦</h1>
+    <section id="concept">
+      <h2>概念解释</h2>
+      <p>八卦由三爻组成，六十四卦由上下卦组成。错卦、综卦、互卦按 <code>js/yili/gua-logic.js</code> 计算。经文与白话分开。</p>
+    </section>
+    <section id="source">
+      <h2>古籍原文</h2>
+      <p class="tag-orig">原文 · 周易 · 乾 · 卦辞 · 初九</p>
+      <p><a href="../../library/zhouyi/?n=1#guaci">乾：元亨。利贞。</a></p>
+      <p><a href="../../library/zhouyi/?n=1#yao-0">初九：潜龙勿用。</a></p>
+      <p>出处：维基文库《周易》，<a href="https://zh.wikisource.org/wiki/周易">zh.wikisource.org/wiki/周易</a>。本站文件 <code>js/yili/zhouyi-text.js</code>。</p>
+    </section>
+    <section id="gloss">
+      <h2>现代释义</h2>
+      <p class="tag-note">本站整理 / 释义</p>
+      <p>卦辞说乾道能大通，也要守正。初九是龙还在下面，所以「勿用」。这是串讲，不是经文。</p>
+    </section>
+    <section id="case">
+      <h2>实际案例</h2>
+      <div class="teach-bar">
+        <button type="button" class="btn" id="gua-prev">上一步</button>
+        <p class="teach-step" id="gua-step">第1步 · 阴阳</p>
+        <button type="button" class="btn" id="gua-next">下一步</button>
       </div>
-      <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
-      <label class="menu-btn" for="nav-toggle"><span></span><span></span><span class="sr">菜单</span></label>
-      <nav class="nav"><a class="nav-item" href="../../">首页</a><a class="nav-item" href="../../bazi/">八字命理</a><a class="nav-item" href="../../ziwei/">紫微斗数</a><a class="nav-item" href="../../yinyuan/">姻缘桃花</a><a class="nav-item" href="../../caiyun/">财运事业</a><a class="nav-item" href="../../zhouyi/">周易占卜</a><a class="nav-item" href="../../zhishi/">命理知识</a></nav>
-    </aside>
-    <main class="main">
-      <header class="page-header">
-        <h1>六十四卦</h1>
-        <p class="subtitle">卦画 · 经文 · 错综互变</p>
-      </header>
-      <details class="fold">
-        <summary>说明</summary>
-        <p>经文用维基文库《周易》的公开文本，已改成简体。白话释义另写在下面，和经文分开。没有把握的白话会标成「待补」，不另编句子。</p>
-        <p>异文写在卦的末尾。革卦「己日」、损卦初九「已事」没有照抄维基文库的用字，原因也写在那里。</p>
-      </details>
-      <section class="teach" id="gua-teach" aria-label="卦象演练">
-        <div class="teach-bar">
-          <button type="button" class="btn" id="gua-prev">上一步</button>
-          <p class="teach-step" id="gua-step">第1步 · 阴阳</p>
-          <button type="button" class="btn" id="gua-next">下一步</button>
-        </div>
-        <div id="gua-stage"></div>
-      </section>
-      <h2 class="block-title">六十四卦全图</h2>
+      <div id="gua-stage"></div>
       <div class="switch">
         <button type="button" class="btn active" id="mode-wen">文王卦序</button>
         <button type="button" class="btn" id="mode-gong">八宫</button>
       </div>
       <div id="board"></div>
-      <div id="detail" class="panel" hidden></div>
-      <a class="back-link" href="../">← 返回易理明辨</a>
-    </main>
-  </div>
-  <script src="../../js/yili/zhouyi-text.js"></script>
-  <script src="../../js/yili/baihua.js"></script>
-  <script src="../../js/yili/gua-logic.js"></script>
-  <script src="../../js/draw-gua.js"></script>
-  <script src="../../js/yili/gua-teach.js"></script>
-  <script src="../../js/yili/gua-view.js"></script>
-  <script src="../../js/nav-transition.js"></script>
-  <script src="../../js/mobile-nav.js"></script>
-<footer class="archive-foot">
-  <div class="foot-brand"><strong>庸善文化</strong><p>探五术之理，溯万法之源。</p></div>
-  <nav class="foot-nav"><a href="../../">首页</a><a href="../../bazi/">八字命理</a><a href="../../ziwei/">紫微斗数</a><a href="../../yinyuan/">姻缘桃花</a><a href="../../caiyun/">财运事业</a><a href="../../zhouyi/">周易占卜</a><a href="../../zhishi/">命理知识</a><a href="../../collection/">五术典藏</a><a href="../../yili/">易理明辨</a><a href="../../xuanji/">五术玄机</a></nav>
-  <p class="foot-copy">© 庸善文化</p>
-</footer>
-<script src="../../js/site/frame.js"></script>
+      <div id="detail" hidden></div>
+    </section>
+    <section id="quiz">
+      <h2>练习题</h2>
+      <p>乾卦卦辞里有没有「元亨」？</p>
+      <div class="quiz-row" id="q1">
+        <button type="button" data-ok="1">有</button>
+        <button type="button" data-ok="0">没有</button>
+      </div>
+      <p id="q1-out"></p>
+    </section>
+    <section id="more">
+      <h2>延伸阅读</h2>
+      <p><a href="../../zhouyi/">观象台 · 起卦</a> · <a href="../../library/">典籍库检索</a></p>
+      <button class="mark-read" type="button" id="mark-read">记下本节（只写本机）</button>
+    </section>
+  </article>
+  <aside class="course-side">
+    <h2>这一卦</h2>
+    <p>点全图里的卦，经文在下方展开。白话若空着，页面写「待补」。</p>
+  </aside>
+</div>
+<script src="../../js/yili/zhouyi-text.js"></script>
+<script src="../../js/yili/baihua.js"></script>
+<script src="../../js/yili/gua-logic.js"></script>
+<script src="../../js/draw-gua.js"></script>
+<script src="../../js/yili/gua-teach.js"></script>
+<script src="../../js/yili/gua-view.js"></script>
+<script src="../../js/site/oi.js"></script>
+<script>
+document.getElementById("q1").addEventListener("click", function (event) {
+  var btn = event.target.closest("button");
+  if (!btn) return;
+  var has = ZHOUYI[0].guaci.indexOf("元亨") >= 0;
+  var ok = (btn.getAttribute("data-ok") === "1") === has;
+  document.getElementById("q1-out").textContent = ok ? "对。卦辞是「" + ZHOUYI[0].guaci + "」。" : "不对。请打开乾卦卦辞核对。";
+});
+document.getElementById("mark-read").addEventListener("click", function () {
+  var data = {};
+  try { data = JSON.parse(localStorage.getItem("yongshan-study-v1") || "{}"); } catch (e) {}
+  data.gua = Date.now();
+  localStorage.setItem("yongshan-study-v1", JSON.stringify(data));
+  this.textContent = "已记在本机";
+});
+</script>
 </body>
 </html>

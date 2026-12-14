@@ -145,11 +145,30 @@ var BaziReport = (function () {
   var mode = document.body.getAttribute("data-bazi-mode") || "full";
   BirthForm.bind(form);
 
-  function paint(persist) {
+  function reportHref(input) {
+    var q = new URLSearchParams();
+    q.set("mode", mode);
+    q.set("gender", input.gender || "");
+    q.set("cal", input.calendar || "solar");
+    q.set("y", input.year || "");
+    q.set("m", input.month || "");
+    q.set("d", input.day || "");
+    q.set("h", input.hour || "");
+    q.set("min", input.minute || "");
+    if (input.hourUnknown) q.set("hu", "1");
+    if (input.sect === 1) q.set("sect", "1");
+    if (input.leap) q.set("leap", "1");
+    if (input.trueSun) q.set("ts", "1");
+    if (input.longitude) q.set("lon", input.longitude);
+    var base = location.pathname.indexOf("caiyun") >= 0 ? "../bazi/report/" : "report/";
+    return base + "?" + q.toString();
+  }
+
+  function paint() {
     var input = BirthForm.read(form);
     var result = BaziCore.chart(input);
-    if (result.ok && persist !== false && window.BirthStore) BirthStore.save(input);
-    BaziReport.render(result, out, mode);
+    if (result.ok && window.BirthStore) BirthStore.save(input);
+    location.href = reportHref(input);
   }
 
   form.addEventListener("submit", function (event) {

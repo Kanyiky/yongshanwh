@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>十神_研习院_庸善文化</title>
+  <link rel="stylesheet" href="../../css/fonts.css" />
+  <link rel="stylesheet" href="../../css/oi.css" />
+</head>
+<body class="oi-course">
+<header class="oi-bar">
+  <a class="oi-mark" href="../../">庸善文化</a>
+  <button class="oi-menu" type="button">菜单</button>
+  <nav class="oi-links">
+    <a href="../../library/">典籍库</a>
+    <a class="is-here" href="../">研习院</a>
+    <a href="../../guanxiang/">观象台</a>
+    <a href="../../collection/">资源书目</a>
+  </nav>
+</header>
+<div class="course">
+  <nav class="course-toc">
+    <a href="#concept">概念解释</a>
+    <a href="#source">古籍原文</a>
+    <a href="#gloss">现代释义</a>
+    <a href="#case">实际案例</a>
+    <a href="#quiz">练习题</a>
+    <a href="#more">延伸阅读</a>
+  </nav>
+  <article class="course-main">
+    <h1>十神</h1>
+    <section id="concept">
+      <h2>概念解释</h2>
+      <p>十神是日干和其他干的关系：比肩、劫财、食神、伤官、偏财、正财、七杀、正官、偏印、正印。本站八字报告里的十神，来自 lunar-javascript 对排出的干支的标注，再配 <code>js/site/bazi-text.js</code> 的固定短句。</p>
+    </section>
+    <section id="source">
+      <h2>古籍原文</h2>
+      <p>十神专书原文本站没有收录，不编造引文。</p>
+      <p class="tag-orig">原文 · 周易 · 坤 · 卦辞</p>
+      <p><a href="../../library/zhouyi/?n=2#guaci">打开坤卦卦辞</a>。出处：维基文库《周易》，<a href="https://zh.wikisource.org/wiki/周易">zh.wikisource.org/wiki/周易</a>。</p>
+    </section>
+    <section id="gloss">
+      <h2>现代释义</h2>
+      <p class="tag-note">本站整理 / 释义</p>
+      <p>男命看财星为配偶星，女命看官星。这是本站姻缘页写明的规则，不是经文。财运页只根据财星、格局、大运和流年，并声明不是投资建议。</p>
+    </section>
+    <section id="case">
+      <h2>实际案例</h2>
+      <p>样例 2005-12-23 08:37 男。下面的十神由八字引擎当场算出，不手写答案。</p>
+      <p id="case-out">正在计算…</p>
+    </section>
+    <section id="quiz">
+      <h2>练习题</h2>
+      <p>上面这张盘，年干对日主的十神是？</p>
+      <div class="quiz-row" id="q1">
+        <button type="button">正印</button>
+        <button type="button">偏财</button>
+        <button type="button">比肩</button>
+      </div>
+      <p id="q1-out"></p>
+    </section>
+    <section id="more">
+      <h2>延伸阅读</h2>
+      <p><a href="../../bazi/report/?gender=male&cal=solar&y=2005&m=12&d=23&h=8&min=37">打开这张八字报告</a> · <a href="../ganzhi/">干支</a></p>
+      <button class="mark-read" type="button" id="mark-read">记下本节（只写本机）</button>
+    </section>
+  </article>
+  <aside class="course-side">
+    <h2>规则</h2>
+    <p>判分使用 <code>BaziCore.chart</code> 的年柱 <code>stemGod</code>，与报告同一结果。</p>
+  </aside>
+</div>
+<script src="../../vendor/lunar-javascript/lunar.js"></script>
+<script src="../../js/xuanji/truesun.js"></script>
+<script src="../../js/site/bazi-core.js"></script>
+<script src="../../js/site/oi.js"></script>
+<script>
+var sample = BaziCore.chart({ gender: "male", calendar: "solar", year: 2005, month: 12, day: 23, hour: 8, minute: 37, hourUnknown: false, sect: 2, trueSun: false });
+var god = sample.ok ? sample.variants[0].pillars.year.stemGod : "";
+document.getElementById("case-out").textContent = sample.ok
+  ? "四柱 " + ["year","month","day","time"].map(function (k) { return sample.variants[0].pillars[k].gz; }).join(" ") + "。年干十神：" + god + "。"
+  : sample.error;
+document.getElementById("q1").addEventListener("click", function (event) {
+  var btn = event.target.closest("button");
+  if (!btn) return;
+  document.getElementById("q1-out").textContent = btn.textContent === god ? "对。引擎给出的是" + god + "。" : "不对。引擎给出的是" + god + "。";
+});
+document.getElementById("mark-read").addEventListener("click", function () {
+  var data = {};
+  try { data = JSON.parse(localStorage.getItem("yongshan-study-v1") || "{}"); } catch (e) {}
+  data.shishen = Date.now();
+  localStorage.setItem("yongshan-study-v1", JSON.stringify(data));
+  this.textContent = "已记在本机";
+});
+</script>
+</body>
+</html>

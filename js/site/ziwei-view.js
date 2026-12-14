@@ -2,6 +2,17 @@
 (function () {
   var form = document.getElementById("ziwei-form");
   var out = document.getElementById("ziwei-report");
+  if (document.body.classList.contains("oi-report") && out && !form) {
+    var params = new URLSearchParams(location.search);
+    render(ZiweiCore.chart({
+      year: params.get("y"),
+      month: params.get("m"),
+      day: params.get("d"),
+      timeIndex: params.get("t"),
+      gender: params.get("g")
+    }));
+    return;
+  }
   if (!form || !out) return;
 
   function esc(value) {
@@ -37,15 +48,25 @@
     if (tool) tool.classList.add("has-result");
   }
 
+  function go(input) {
+    var q = new URLSearchParams();
+    q.set("y", input.year);
+    q.set("m", input.month);
+    q.set("d", input.day);
+    q.set("t", input.timeIndex);
+    q.set("g", input.gender);
+    location.href = "report/?" + q.toString();
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    render(ZiweiCore.chart({
+    go({
       year: document.getElementById("zw-year").value,
       month: document.getElementById("zw-month").value,
       day: document.getElementById("zw-day").value,
       timeIndex: document.getElementById("zw-time").value,
       gender: document.getElementById("zw-gender").value
-    }));
+    });
   });
 
   document.getElementById("zw-sample-1").addEventListener("click", function () {
@@ -54,7 +75,7 @@
     document.getElementById("zw-day").value = 16;
     document.getElementById("zw-time").value = "2";
     document.getElementById("zw-gender").value = "女";
-    render(ZiweiCore.chart({ year: 2000, month: 8, day: 16, timeIndex: 2, gender: "女" }));
+    go({ year: 2000, month: 8, day: 16, timeIndex: 2, gender: "女" });
   });
   document.getElementById("zw-sample-2").addEventListener("click", function () {
     document.getElementById("zw-year").value = 1984;

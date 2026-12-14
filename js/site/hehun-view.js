@@ -35,7 +35,18 @@
       var input = BirthForm.read(loveForm);
       var result = BaziCore.chart(input);
       if (result.ok && window.BirthStore) BirthStore.save(input);
-      BaziReport.render(result, loveOut, "love");
+      var q = new URLSearchParams();
+      q.set("mode", "love");
+      q.set("gender", input.gender || "");
+      q.set("cal", input.calendar || "solar");
+      q.set("y", input.year || "");
+      q.set("m", input.month || "");
+      q.set("d", input.day || "");
+      q.set("h", input.hour || "");
+      q.set("min", input.minute || "");
+      if (input.hourUnknown) q.set("hu", "1");
+      if (input.sect === 1) q.set("sect", "1");
+      location.href = "../bazi/report/?" + q.toString();
     });
   }
 
@@ -72,6 +83,7 @@
       html += "<p class=\"disclaimer\">结果属传统文化解释体系，非科学预测。</p>";
       html += '<div class="report-actions no-print"><button class="act" type="button" id="copy-hehun">复制结果</button></div><p class="basis" id="copy-hehun-status"></p>';
       heOut.innerHTML = html;
+      document.body.classList.add("is-report");
       var tool = heOut.closest(".tool");
       if (tool) tool.classList.add("has-result");
       document.getElementById("copy-hehun").addEventListener("click", function () {

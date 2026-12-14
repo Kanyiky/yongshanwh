@@ -214,6 +214,31 @@ body.oi-desk .report-body { background: var(--paper); color: var(--ink); }
 .oi-foot { width: min(1100px, 92vw); margin: 0 auto; padding: 28px 0 40px; border-top: 1px solid rgba(127, 124, 112, 0.35); display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
 .oi-foot a { text-decoration: none; margin-right: 12px; }
 
+body.oi-course { background: var(--paper); color: var(--ink); }
+body.oi-course .oi-bar { background: var(--pine); color: var(--paper); }
+.course {
+  width: min(1180px, 94vw);
+  margin: 20px auto 64px;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) 220px;
+  gap: 28px;
+  align-items: start;
+}
+.course-toc { position: sticky; top: 12px; }
+.course-toc a { display: block; text-decoration: none; padding: 6px 0; border-bottom: 1px solid rgba(23,26,32,.1); }
+.course-main h1 { font-family: var(--serif); font-weight: 400; font-size: 40px; margin: 0 0 12px; }
+.course-main section { padding: 16px 0; border-top: 1px solid rgba(23,26,32,.12); }
+.course-main h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; }
+.course-side { position: sticky; top: 12px; font-size: 14px; }
+.course-side h2 { font-family: var(--serif); font-weight: 400; font-size: 18px; }
+.quiz-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.quiz-row button, .mark-read { background: transparent; border: 0; border-bottom: 1px solid var(--cinnabar); cursor: pointer; padding: 6px 0; }
+body.oi-report { background: var(--night); color: var(--paper); }
+body.oi-report .report { width: min(1100px, calc(100% - 32px)); margin: 12px auto 48px; }
+body.oi-report .report-body { background: #E8E4DA; color: #171A20; }
+body.is-report form, body.is-report .mode-row, body.is-report .folio-kicker, body.is-report .wizard-bar, body.is-report .confirm-card { display: none !important; }
+body.is-report .report, body.is-report #love-report, body.is-report #hehun-report, body.is-report #ziwei-report, body.is-report #zhouyi-report { display: block; }
+
 @media (max-width: 800px) {
   .oi-links { display: none; }
   .oi-links.is-open {
@@ -236,6 +261,29 @@ body.oi-desk .report-body { background: var(--paper); color: var(--ink); }
   .oi-cover h1 { font-size: 36px; }
   .path-node:nth-child(even) { margin-left: 0; }
   .oi-spaces a { margin: 0 !important; }
+  .course { display: block; width: calc(100% - 28px); }
+  .course-toc, .course-side { position: static; }
+  .oi-split { display: block; }
+  body.oi-desk main.folio { display: block; width: calc(100% - 28px); margin: 0 auto 32px; }
+}
+@media (min-width: 801px) {
+  body.oi-desk main.folio {
+    width: min(1100px, 94vw);
+    margin: 8px auto 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(16em, 0.75fr);
+    gap: 28px 36px;
+    align-items: start;
+  }
+  body.oi-desk main.folio > .folio-kicker,
+  body.oi-desk main.folio > h1,
+  body.oi-desk main.folio > .folio-lead { grid-column: 2; }
+  body.oi-desk main.folio > form,
+  body.oi-desk main.folio > .mode-row,
+  body.oi-desk main.folio > .report,
+  body.oi-desk main.folio > #love-report,
+  body.oi-desk main.folio > #hehun-report,
+  body.oi-desk main.folio > #hehun-block { grid-column: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

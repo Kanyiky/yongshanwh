@@ -74,6 +74,12 @@
       out.innerHTML = '<p class="warn">请把六爻的铜钱结果记全。</p>';
       return;
     }
+    var q = new URLSearchParams();
+    q.set("lines", types.join(","));
+    q.set("stem", document.getElementById("day-stem").value || "");
+    q.set("ask", question);
+    location.href = "report/?" + q.toString();
+    return;
     var stem = document.getElementById("day-stem").value;
     var cast;
     try {
