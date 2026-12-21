@@ -199,7 +199,8 @@
     node.addEventListener("pointerenter", function () { if (!narrow()) setHot(id); });
     node.addEventListener("focusin", function () { if (!narrow()) setHot(id); });
     node.addEventListener("click", function (event) {
-      var link = event.target.closest ? event.target.closest(".rlm-go") : null;
+      var link = event.target.closest ? event.target.closest("a") : null;
+      if (link && !link.classList.contains("rlm-go")) return;
       if (link) {
         event.preventDefault();
         go(link.getAttribute("href"), id, link);

@@ -7,6 +7,7 @@
   <meta name="description" content="检索站内《周易》经文和五术典藏书目。没有原文的书标明未收录，不编造经文。" />
   <link rel="stylesheet" href="../css/ca-fonts.css" />
   <link rel="stylesheet" href="../css/ca.css" />
+  <link rel="stylesheet" href="../css/apl.css" />
 </head>
 <body class="ca-lib">
 <header class="ca-nav">
@@ -20,29 +21,30 @@
     <a class="ca-enter" href="./">进入探索 ↗</a>
   </nav>
 </header>
-<div class="ca-wrap">
-  <header class="ca-lib-head">
+<div class="ca-lib-app">
+  <header class="ca-lib-toolbar">
     <div>
-      <p class="ca-en">ARCHIVE / 01</p>
       <h1>典籍，始于一次寻索。</h1>
+      <p>收录、检索与阅读东方传统术数典籍。</p>
     </div>
-    <p>收录、检索与阅读东方传统术数典籍。</p>
+    <form class="ca-search" id="search-form">
+      <label class="sr" for="q">搜索书名、术语、原文或章节</label>
+      <input id="q" type="search" placeholder="搜索书名、术语、原文或章节" autocomplete="off">
+      <button type="submit">检索</button>
+    </form>
+    <div class="ca-scopes">
+      <p>部类</p>
+      <div class="ca-cats" id="shelves"></div>
+      <div class="ca-index" id="index"></div>
+    </div>
   </header>
-  <form class="ca-search" id="search-form">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M15 15l5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-    <label class="sr" for="q">搜索书名、术语、原文或章节</label>
-    <input id="q" type="search" placeholder="搜索书名、术语、原文或章节……" autocomplete="off">
-    <button type="submit">检索</button>
-  </form>
-  <div class="ca-cats" id="shelves"></div>
-  <div class="ca-lib-grid">
-    <aside class="ca-index" id="index"></aside>
-    <div>
+  <div class="ca-lib-split">
+    <div class="ca-lib-list">
       <p id="hit-count"></p>
       <div id="hits"></div>
     </div>
     <aside class="ca-preview" id="preview">
-      <h2>预览</h2>
+      <h2>阅读</h2>
       <p>选中一条之后，这里显示卷次、出处，以及能不能打开原文。</p>
     </aside>
   </div>
@@ -56,5 +58,6 @@
 <script src="../js/data.js"></script>
 <script src="../js/site/library.js"></script>
 <script src="../js/site/ca.js"></script>
+  <script src="../js/site/apl.js"></script>
 </body>
 </html>

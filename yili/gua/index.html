@@ -8,6 +8,7 @@
         <link rel="stylesheet" href="../../css/ca-fonts.css" />
   <link rel="stylesheet" href="../../css/ca.css" />
   <link rel="stylesheet" href="../../css/ca-widgets.css" />
+  <link rel="stylesheet" href="../../css/apl.css" />
 </head>
 <body class="ca-study">
 <header class="ca-nav">
@@ -22,10 +23,7 @@
   </nav>
 </header>
 <div class="ca-course">
-
-  <article class="ca-prose">
-    <h1>八卦与六十四卦</h1>
-    <nav class="ca-toc">
+  <nav class="ca-toc">
       <a href="#concept">概念解释</a>
       <a href="#source">古籍原文</a>
       <a href="#gloss">现代释义</a>
@@ -33,6 +31,9 @@
       <a href="#quiz">练习题</a>
       <a href="#more">延伸阅读</a>
     </nav>
+
+  <article class="ca-prose">
+    <h1>八卦与六十四卦</h1>
     <section id="concept">
       <h2>概念解释</h2>
       <p>八卦由三爻组成，六十四卦由上下卦组成。错卦、综卦、互卦按本站固定规则计算。经文与白话分开。</p>
@@ -78,14 +79,14 @@
       <p><a href="../../zhouyi/">观象台 · 起卦</a> · <a href="../../library/">典籍库检索</a></p>
       <button class="mark-read" type="button" id="mark-read">记下本节（只写本机）</button>
     </section>
-  </article>
-  <aside class="ca-note">
+    <aside class="ca-note">
     <details>
       <summary>术语与原文</summary>
       <h2>这一卦</h2>
       <p>点全图里的卦，经文在下方展开。白话若空着，页面写「待补」。</p>
     </details>
   </aside>
+  </article>
 </div>
 <script src="../../js/yili/zhouyi-text.js"></script>
 <script src="../../js/yili/baihua.js"></script>
@@ -110,5 +111,6 @@ document.getElementById("mark-read").addEventListener("click", function () {
   this.textContent = "已记在本机";
 });
 </script>
+  <script src="../../js/site/apl.js"></script>
 </body>
 </html>

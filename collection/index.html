@@ -430,6 +430,8 @@
 <link rel="stylesheet" href="../css/observatory.css" />
 <link rel="stylesheet" href="../css/observatory-archive.css" />
 <link rel="stylesheet" href="../css/oi.css" />
+  <link rel="stylesheet" href="../css/collection-list.css" />
+  <link rel="stylesheet" href="../css/apl.css" />
 </head>
 
 <body class="oi-lib" data-here="collection">
@@ -446,10 +448,11 @@
 </header>
 
 <div class="app">
-<main class="main">
-
-      <!-- 页面介绍 -->
-<!-- 搜索 -->
+<main class="main shelf">
+      <header class="shelf-head">
+        <h1>五术典藏</h1>
+        <p>山、医、命、相、卜，以及技能教程、学习资料和创业副业。名称和链接保持原样。</p>
+      </header>
       <div class="search-box with-icon">
         <input
           type="text"
@@ -459,29 +462,9 @@
         />
       </div>
 
-      <!-- 分类 -->
-      <section class="category-section">
-
-        <div class="section-heading">
-          <h2>资源分类</h2>
-        </div>
-
-        <div class="category-grid" id="categoryGrid"></div>
-
-      </section>
-
-      <!-- 全部资源 -->
-      <section class="resource-section">
-
-        <div class="resource-section-title">
-          <span>全部资源</span>
-          <span class="resource-count" id="resourceCount"></span>
-        </div>
-
-        <div class="resource-list" id="resourceList"></div>
-
-      </section>
-
+      <nav class="shelf-jumps" id="categoryGrid" aria-label="部类"></nav>
+      <p class="resource-count" id="resourceCount"></p>
+      <div class="shelf-groups" id="resourceList"></div>
     </main>
   </div>
 
@@ -533,20 +516,8 @@
         .map(key => categories.find(cat => cat.key === key))
         .filter(Boolean);
 
-      container.innerHTML = sortedCategories.map((cat, index) => {
-        const number = String(index + 1).padStart(2, "0");
-        const description =
-          categoryDescriptions[cat.key] || "典藏资源 · 分类浏览";
-
-        return `
-          <a href="${cat.key}/" class="category-card">
-            <span class="category-number">${number}</span>
-            <span class="category-symbol">典藏</span>
-            <span class="category-name">${cat.name}</span>
-            <span class="category-desc">${description}</span>
-            <span class="category-arrow">→</span>
-          </a>
-        `;
+      container.innerHTML = sortedCategories.map((cat) => {
+        return `<a href="#cat-${cat.key}">${cat.name}</a>`;
       }).join("");
 
       if (sortedCategories.length === 0) {
@@ -568,26 +539,26 @@
         return;
       }
 
-      container.innerHTML = list.map(item => `
-        <div class="resource-card">
-
-          <div class="resource-info">
-            <h3>${item.title}</h3>
-            <div class="meta">${item.categoryName}</div>
-            <div class="desc">${item.desc}</div>
+      const groups = categoryOrder.map((key) => {
+        const cat = categories.find((item) => item.key === key);
+        if (!cat) return "";
+        const items = list.filter((item) => item.category === key);
+        if (!items.length) return "";
+        const cards = items.map((item) => `
+          <div class="resource-card">
+            <div class="resource-info">
+              <h3>${item.title}</h3>
+              <div class="meta">${item.categoryName}</div>
+              <div class="desc">${item.desc}</div>
+            </div>
+            <div class="resource-actions">
+              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">获取资源</a>
+            </div>
           </div>
-
-          <div class="resource-actions">
-            <a
-              href="${item.link}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary"
-            >获取资源</a>
-          </div>
-
-        </div>
-      `).join("");
+        `).join("");
+        return `<section class="shelf-group" id="cat-${key}"><h2><a href="${key}/">${cat.name}</a><span>${items.length}</span></h2><p>${categoryDescriptions[key] || ""}</p>${cards}</section>`;
+      }).join("");
+      container.innerHTML = groups;
     }
 
     // 搜索功能
@@ -623,5 +594,6 @@
     renderResources(resources);
   </script>
 <script src="../js/site/oi.js"></script>
+  <script src="../js/site/apl.js"></script>
 </body>
 </html>

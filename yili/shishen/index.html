@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../../css/ca-fonts.css" />
   <link rel="stylesheet" href="../../css/ca.css" />
   <link rel="stylesheet" href="../../css/ca-widgets.css" />
+  <link rel="stylesheet" href="../../css/apl.css" />
 </head>
 <body class="ca-study">
 <header class="ca-nav">
@@ -21,10 +22,7 @@
   </nav>
 </header>
 <div class="ca-course">
-
-  <article class="ca-prose">
-    <h1>十神</h1>
-    <nav class="ca-toc">
+  <nav class="ca-toc">
       <a href="#concept">概念解释</a>
       <a href="#source">古籍原文</a>
       <a href="#gloss">现代释义</a>
@@ -32,6 +30,9 @@
       <a href="#quiz">练习题</a>
       <a href="#more">延伸阅读</a>
     </nav>
+
+  <article class="ca-prose">
+    <h1>十神</h1>
     <section id="concept">
       <h2>概念解释</h2>
       <p>十神是日干和其他干的关系：比肩、劫财、食神、伤官、偏财、正财、七杀、正官、偏印、正印。本站八字报告里的十神，由本站排盘引擎标在干支上，再配本站固定短句。</p>
@@ -67,14 +68,14 @@
       <p><a href="../../bazi/report/?gender=male&cal=solar&y=2005&m=12&d=23&h=8&min=37">打开这张八字报告</a> · <a href="../ganzhi/">干支</a></p>
       <button class="mark-read" type="button" id="mark-read">记下本节（只写本机）</button>
     </section>
-  </article>
-  <aside class="ca-note">
+    <aside class="ca-note">
     <details>
       <summary>术语与原文</summary>
       <h2>规则</h2>
       <p>判分使用本站排盘引擎算出的年干十神，与报告是同一结果。</p>
     </details>
   </aside>
+  </article>
 </div>
 <script src="../../vendor/lunar-javascript/lunar.js"></script>
 <script src="../../js/xuanji/truesun.js"></script>
@@ -99,5 +100,6 @@ document.getElementById("mark-read").addEventListener("click", function () {
   this.textContent = "已记在本机";
 });
 </script>
+  <script src="../../js/site/apl.js"></script>
 </body>
 </html>

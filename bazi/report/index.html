@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../../css/fonts.css" />
   <link rel="stylesheet" href="../../css/observatory.css" />
   <link rel="stylesheet" href="../../css/oi.css" />
+  <link rel="stylesheet" href="../../css/apl.css" />
 </head>
 <body class="oi-report" data-report-page>
 <header class="oi-bar">
@@ -19,7 +20,8 @@
     <a href="../">返回填写</a>
   </nav>
 </header>
-<main>
+<main class="report-sheet">
+  <p class="report-back"><a href="../">返回填写</a></p>
   <div id="bazi-report" class="report" aria-live="polite"></div>
 </main>
 <script src="../../vendor/lunar-javascript/lunar.js"></script>
@@ -49,5 +51,6 @@
   BaziReport.render(result, document.getElementById("bazi-report"), q.get("mode") || "full");
 })();
 </script>
+  <script src="../../js/site/apl.js"></script>
 </body>
 </html>
