@@ -95,6 +95,17 @@
   color: var(--text);
 }
 
+.shelf { width: min(880px, calc(100% - 40px)); margin: 0 auto; }
+.shelf-head { margin: 8px 0 16px; }
+.shelf-head h1 { margin: 0; font-size: 34px; line-height: 41px; font-weight: 400; }
+.shelf-head p { margin: 8px 0 0; max-width: 36em; font-size: 17px; line-height: 22px; }
+.shelf-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+.shelf-jumps a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; text-decoration: none; border-bottom: 1px solid currentColor; }
+.shelf-group { margin: 0 0 28px; }
+.shelf-group h2 { display: flex; justify-content: space-between; align-items: center; margin: 0; font-weight: 400; }
+.shelf-group h2 a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.btn-primary { min-height: 48px; display: inline-flex; align-items: center; }
+
 .col-split { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: start; }
 .col-side .category-grid { display: flex; flex-direction: column; gap: 0; }
 .col-siblings { display: flex; flex-direction: column; margin-bottom: 16px; }

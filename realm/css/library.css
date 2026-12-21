@@ -41,8 +41,18 @@ body.rlm-lib { background: var(--paper); color: var(--ink); }
   cursor: pointer;
 }
 .rlm-suggest button.is-on { background: var(--ash); }
-.rlm-scopes { margin: 8px 0 12px; }
-.rlm-scopes summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; }
+.rlm-lib-split { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; }
+.rlm-lib-side h1 { margin: 0; font-size: 40px; }
+.rlm-lib-side .rlm-cats { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin: 16px 0 0; }
+.rlm-lib-side .rlm-cats button { width: 100%; text-align: left; min-height: 44px; }
+@media (max-width: 899px) {
+  .rlm-lib-split { display: flex; flex-direction: column; }
+  .rlm-lib-side { display: contents; }
+  .rlm-lib-side h1 { order: 1; }
+  .rlm-lib-side .rlm-sub { order: 2; }
+  .rlm-lib-results { order: 3; }
+  .rlm-lib-side .rlm-cats { order: 4; flex-direction: row; flex-wrap: wrap; }
+}
 .rlm-cats { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; margin: 8px 0; }
 .rlm-cats button {
   flex: none;

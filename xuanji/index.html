@@ -48,13 +48,39 @@
         <p>研其术，究其法。这一栏是计算，不是文章。八字和节气用本站排盘引擎，紫微斗数用本站排盘库。两个库都放在本站，许可证是 MIT。</p>
         <p>核对用例里有和历书、库文档对过的例子。</p>
       </details>
-      <nav class="desk-list" aria-label="玄机">
-        <a href="bazi/"><strong>八字排盘</strong><span>四柱 · 大运 · 流年</span></a>
-        <a href="ziwei/"><strong>紫微斗数</strong><span>十二宫 · 四化 · 大限</span></a>
-        <a href="liuyao/"><strong>六爻趋避</strong><span>本卦 · 变卦 · 纳甲</span></a>
-        <a href="liuren/"><strong>六壬明辨</strong><span>天地盘 · 四课 · 三传</span></a>
-        <a href="verify/"><strong>核对用例</strong><span>算过再显示</span></a>
-      </nav>
+      <div class="xj-split">
+        <div class="xj-list" role="listbox" aria-label="玄机">
+          <button type="button" data-href="bazi/" data-title="八字排盘" data-line="四柱 · 大运 · 流年">八字排盘</button>
+          <button type="button" data-href="ziwei/" data-title="紫微斗数" data-line="十二宫 · 四化 · 大限">紫微斗数</button>
+          <button type="button" data-href="liuyao/" data-title="六爻趋避" data-line="本卦 · 变卦 · 纳甲">六爻趋避</button>
+          <button type="button" data-href="liuren/" data-title="六壬明辨" data-line="天地盘 · 四课 · 三传">六壬明辨</button>
+          <button type="button" data-href="verify/" data-title="核对用例" data-line="算过再显示">核对用例</button>
+        </div>
+        <section class="xj-detail" aria-live="polite">
+          <h2 id="xj-title">八字排盘</h2>
+          <p id="xj-line">四柱 · 大运 · 流年</p>
+          <a class="apl-btn apl-btn-primary" id="xj-go" href="bazi/">进入八字排盘</a>
+        </section>
+      </div>
+      <script>
+        (function () {
+          var buttons = document.querySelectorAll(".xj-list button");
+          var title = document.getElementById("xj-title");
+          var line = document.getElementById("xj-line");
+          var go = document.getElementById("xj-go");
+          function pick(button) {
+            buttons.forEach(function (item) { item.classList.toggle("is-on", item === button); });
+            title.textContent = button.getAttribute("data-title");
+            line.textContent = button.getAttribute("data-line");
+            go.setAttribute("href", button.getAttribute("data-href"));
+            go.textContent = "进入" + button.getAttribute("data-title");
+          }
+          buttons.forEach(function (button) {
+            button.addEventListener("click", function () { pick(button); });
+          });
+          if (buttons[0]) pick(buttons[0]);
+        })();
+      </script>
       <p class="disclaimer footnote">结果属传统文化解释体系，非科学预测。</p>
       <a class="back-link" href="../">← 返回首页</a>
     </main>

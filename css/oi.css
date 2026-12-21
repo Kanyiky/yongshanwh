@@ -202,6 +202,12 @@ body.oi-desk .oi-bar { color: var(--paper); }
 }
 .oi-catalog a.row span { color: var(--moon); font-size: 14px; }
 .oi-catalog a.row:hover { transform: translateX(5px); }
+.xj-split { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 12px; }
+.xj-list { display: flex; flex-direction: column; }
+.xj-list button { min-height: 48px; text-align: left; border: 0; border-bottom: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.xj-list button.is-on { font-weight: 600; }
+.xj-detail h2 { margin: 0 0 8px; font-weight: 400; font-size: 28px; }
+@media (max-width: 899px) { .xj-split { grid-template-columns: 1fr; } }
 .desk-split { width: min(980px, calc(100% - 40px)); margin: 16px auto 48px; display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .desk-list a { display: grid; gap: 2px; min-height: 48px; padding: 10px 0; text-decoration: none; border-top: 1px solid rgba(203, 203, 208, 0.22); }
 .desk-list strong { font-size: 17px; line-height: 22px; }

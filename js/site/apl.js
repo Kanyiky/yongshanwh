@@ -47,6 +47,17 @@
   document.documentElement.style.setProperty("--apl-bg", bg);
   document.documentElement.style.setProperty("--apl-fg", fg);
   document.body.classList.add("apl-ready");
+  var wideNote = window.matchMedia("(min-width: 900px)");
+  document.querySelectorAll("details.tool-note").forEach(function (panel) {
+    panel.open = wideNote.matches;
+    panel.addEventListener("toggle", function () { panel.dataset.touched = "1"; });
+  });
+  wideNote.addEventListener("change", function () {
+    document.querySelectorAll("details.tool-note").forEach(function (panel) {
+      if (panel.dataset.touched) return;
+      panel.open = wideNote.matches;
+    });
+  });
   try { if (sessionStorage.getItem("apl-side") === "off") document.body.classList.add("apl-side-off"); } catch (e) {}
   function setOff(off) {
     document.body.classList.toggle("apl-side-off", off);
