@@ -1,0 +1,508 @@
+/* 观星演命独立样式。选择器全部落在 .oc-page 内，不改全站其它页面。 */
+
+.oc-page {
+  --oc-bg: #081323;
+  --oc-bg-2: #101e33;
+  --oc-card: #14243a;
+  --oc-text: #f0ebdd;
+  --oc-muted: #aab6c7;
+  --oc-gold: #b99a63;
+  --oc-line: #34445a;
+  --oc-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --oc-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --oc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--oc-text);
+  font-family: var(--oc-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  background: var(--oc-bg);
+  font-synthesis: none;
+}
+
+.oc-page *,
+.oc-page *::before,
+.oc-page *::after {
+  box-sizing: border-box;
+}
+
+.oc-page a {
+  color: inherit;
+}
+
+.oc-page img,
+.oc-page svg {
+  max-width: 100%;
+}
+
+.oc-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 22px 0 0;
+}
+
+.oc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.oc-mark {
+  width: 22px;
+  height: 22px;
+  color: var(--oc-gold);
+  flex: 0 0 auto;
+}
+
+.oc-brand span {
+  font-family: var(--oc-serif);
+  font-size: 16px;
+  letter-spacing: 0.18em;
+}
+
+.oc-top-label {
+  margin: 0;
+  color: var(--oc-gold);
+  font-size: 14px;
+  letter-spacing: 0.22em;
+}
+
+.oc-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: min(78vh, 740px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.oc-hero-media,
+.oc-hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.oc-hero-media img {
+  object-fit: cover;
+  object-position: 72% 58%;
+}
+
+.oc-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8, 19, 35, 0.82) 0%, rgba(8, 19, 35, 0.5) 38%, rgba(8, 19, 35, 0.12) 68%, rgba(8, 19, 35, 0.28) 100%),
+    linear-gradient(180deg, rgba(8, 19, 35, 0.42) 0%, rgba(8, 19, 35, 0.08) 26%, rgba(8, 19, 35, 0.18) 62%, #081323 100%);
+}
+
+.oc-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.oc-sky svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.oc-mist {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  opacity: 0.22;
+  background: radial-gradient(circle, rgba(170, 182, 199, 0.28), transparent 70%);
+}
+
+.oc-mist-a {
+  width: 42vw;
+  height: 18vw;
+  left: -8vw;
+  bottom: 18%;
+  animation: oc-drift 28s var(--oc-ease) infinite alternate;
+}
+
+.oc-mist-b {
+  width: 36vw;
+  height: 14vw;
+  right: -6vw;
+  bottom: 10%;
+  opacity: 0.16;
+  animation: oc-drift 34s var(--oc-ease) infinite alternate-reverse;
+}
+
+.oc-ray {
+  position: absolute;
+  top: 8%;
+  left: 18%;
+  width: 42%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185, 154, 99, 0.28), transparent);
+  transform: rotate(-18deg);
+  animation: oc-ray 16s linear infinite;
+}
+
+.oc-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #f0ebdd;
+  opacity: 0.45;
+  animation: oc-twinkle 5.6s ease-in-out infinite;
+}
+
+.oc-star:nth-child(3n) { animation-duration: 7.2s; animation-delay: 0.8s; }
+.oc-star:nth-child(3n + 1) { animation-duration: 4.8s; animation-delay: 1.4s; }
+.oc-star:nth-child(4n) { width: 1.5px; height: 1.5px; }
+
+.oc-hero-copy {
+  position: relative;
+  z-index: 3;
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 88px 0 72px;
+}
+
+.oc-hero-copy h1 {
+  margin: 0;
+  max-width: 12em;
+  font-family: var(--oc-serif);
+  font-size: clamp(36px, 3.4vw, 44px);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.16em;
+  text-shadow: 0 8px 28px rgba(8, 19, 35, 0.55);
+}
+
+.oc-hero-copy p {
+  margin: 18px 0 0;
+  max-width: 22em;
+  color: var(--oc-muted);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-shadow: 0 6px 20px rgba(8, 19, 35, 0.5);
+}
+
+.oc-grid-wrap {
+  position: relative;
+  z-index: 4;
+  width: min(1100px, calc(100% - 48px));
+  margin: -36px auto 0;
+  padding: 0 0 56px;
+}
+
+.oc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.oc-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 228px;
+  padding: 28px 20px 24px;
+  text-align: center;
+  text-decoration: none;
+  background: rgba(20, 36, 58, 0.82);
+  border: 1px solid var(--oc-line);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(4, 10, 20, 0.22);
+  transition:
+    transform 220ms var(--oc-ease),
+    border-color 220ms var(--oc-ease),
+    background-color 220ms var(--oc-ease);
+}
+
+.oc-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  color: var(--oc-gold);
+  opacity: 0.86;
+  transition: opacity 220ms var(--oc-ease), color 220ms var(--oc-ease);
+}
+
+.oc-card-icon svg {
+  width: 56px;
+  height: 56px;
+}
+
+.oc-card-name {
+  display: block;
+  font-family: var(--oc-serif);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+}
+
+.oc-card-desc {
+  display: block;
+  margin-top: 8px;
+  color: var(--oc-muted);
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+
+.oc-card:active {
+  transform: scale(0.985);
+}
+
+.oc-foot {
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 8px 0 36px;
+  color: var(--oc-muted);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+.oc-pending-main {
+  width: min(720px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 128px 0 72px;
+  text-align: center;
+}
+
+.oc-pending-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--oc-gold);
+}
+
+.oc-pending-icon svg {
+  width: 56px;
+  height: 56px;
+}
+
+.oc-pending-main h1 {
+  margin: 0;
+  font-family: var(--oc-serif);
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+}
+
+.oc-pending-main p {
+  margin: 14px 0 0;
+  color: var(--oc-muted);
+  letter-spacing: 0.08em;
+}
+
+.oc-pending-note {
+  margin-top: 28px !important;
+  color: var(--oc-text) !important;
+}
+
+.oc-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 32px;
+  padding: 0 22px;
+  border: 1px solid var(--oc-line);
+  border-radius: 999px;
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  transition: border-color 220ms var(--oc-ease), color 220ms var(--oc-ease);
+}
+
+.oc-back:active {
+  transform: scale(0.985);
+}
+
+.oc-page.oc-pending {
+  background:
+    radial-gradient(ellipse 50% 36% at 50% 0%, rgba(16, 30, 51, 0.9), transparent 70%),
+    var(--oc-bg);
+}
+
+.oc-page.oc-pending .oc-top {
+  position: relative;
+  padding-top: 22px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .oc-card:hover {
+    transform: translateY(-4px);
+    border-color: #8d7a52;
+    background: rgba(20, 36, 58, 0.92);
+  }
+
+  .oc-card:hover .oc-card-icon {
+    opacity: 1;
+    color: #d0b57a;
+  }
+
+  .oc-back:hover {
+    border-color: #8d7a52;
+    color: var(--oc-gold);
+  }
+}
+
+@media (max-width: 768px) {
+  .oc-top,
+  .oc-hero-copy,
+  .oc-grid-wrap,
+  .oc-foot,
+  .oc-pending-main {
+    width: min(1100px, calc(100% - 32px));
+  }
+
+  .oc-top {
+    padding-top: 14px;
+  }
+
+  .oc-brand span {
+    font-size: 15px;
+    letter-spacing: 0.14em;
+  }
+
+  .oc-top-label {
+    font-size: 13px;
+    letter-spacing: 0.16em;
+  }
+
+  .oc-hero {
+    min-height: 62vh;
+    align-items: flex-start;
+  }
+
+  .oc-hero-media img {
+    object-position: 50% 78%;
+  }
+
+  .oc-hero-veil {
+    background:
+      linear-gradient(180deg, rgba(8, 19, 35, 0.55) 0%, rgba(8, 19, 35, 0.18) 28%, rgba(8, 19, 35, 0.22) 58%, #081323 100%);
+  }
+
+  .oc-hero-copy {
+    padding: 92px 0 48px;
+  }
+
+  .oc-hero-copy h1 {
+    font-size: clamp(28px, 8vw, 32px);
+    letter-spacing: 0.12em;
+  }
+
+  .oc-hero-copy p {
+    margin-top: 12px;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  .oc-mist-b,
+  .oc-ray,
+  .oc-star:nth-child(n + 9) {
+    display: none;
+  }
+
+  .oc-mist-a {
+    animation-duration: 36s;
+    opacity: 0.16;
+  }
+
+  .oc-grid-wrap {
+    margin-top: -20px;
+    padding-bottom: 40px;
+  }
+
+  .oc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .oc-card {
+    min-height: 196px;
+    height: 100%;
+    padding: 20px 12px 18px;
+    border-radius: 12px;
+  }
+
+  .oc-card-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 12px;
+  }
+
+  .oc-card-icon svg {
+    width: 46px;
+    height: 46px;
+  }
+
+  .oc-card-name {
+    font-size: 17px;
+    letter-spacing: 0.14em;
+  }
+
+  .oc-card-desc {
+    font-size: 12.5px;
+  }
+
+  .oc-pending-main {
+    padding-top: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-page *,
+  .oc-page *::before,
+  .oc-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .oc-mist,
+  .oc-ray {
+    display: none;
+  }
+}
+
+@keyframes oc-twinkle {
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.78; }
+}
+
+@keyframes oc-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(4%, -3%, 0); }
+}
+
+@keyframes oc-ray {
+  0% { opacity: 0.12; transform: rotate(-18deg) translateX(-4%); }
+  50% { opacity: 0.34; }
+  100% { opacity: 0.12; transform: rotate(-18deg) translateX(6%); }
+}
